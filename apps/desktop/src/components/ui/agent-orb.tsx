@@ -5,10 +5,13 @@ import type { CSSProperties } from 'react'
 
 import avatarSheet from '@/assets/agent-avatars-sheet.avif'
 import { cn } from '@/lib/utils'
+import { $petPersonalization, miraAtlasUrl } from '@/store/pet-personalization'
 import {
   $portalAgentAvatars,
   $portalAgentPhotos,
+  parseOrbShape,
   PORTAL_AVATAR_GRID,
+  portalAgentAvatarKey,
   resolvePortalAgentAvatar
 } from '@/store/portal-agent-avatar'
 import { $profileColors } from '@/store/profile'
@@ -31,6 +34,12 @@ export interface AgentOrbProps {
   /** Edge in px; omit to let CSS class dimensions drive the circle size. */
   size?: number
   className?: string
+}
+
+function MiraAvatar() {
+  const { outfit } = useStore($petPersonalization)
+
+  return <img alt="" className="portal-agent-mira-face" draggable={false} src={miraAtlasUrl(outfit)} />
 }
 
 /** Circular cyanotype artwork orb with Figma's 8 duotone theme color masks (HADESK-232/233). */
@@ -61,6 +70,27 @@ export function AgentOrb({
     },
     connectionId
   )
+
+  // Only replace the stock local portrait. Picker cells and custom artwork keep their own image.
+  if (
+    portalAgentAvatarKey(profile ?? 'default', connectionId) === 'default' &&
+    index === undefined &&
+    storedAvatars.default?.index === undefined &&
+    !parseOrbShape(shape) &&
+    !resolved.inverted &&
+    !resolved.image
+  ) {
+    return (
+      <span
+        aria-hidden
+        className={cn('portal-agent-orb portal-agent-orb-mira', className)}
+        data-slot="agent-orb"
+        style={{ width: size, height: size }}
+      >
+        <MiraAvatar />
+      </span>
+    )
+  }
 
   const row = Math.floor(resolved.index / PORTAL_AVATAR_GRID)
   const col = resolved.index % PORTAL_AVATAR_GRID

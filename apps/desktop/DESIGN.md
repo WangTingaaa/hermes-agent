@@ -738,7 +738,9 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-raw-blue` | `#0000f2` | ″ | Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. |
+| `--portal-raw-wenjing` | `#10b5c8` | ″ | Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. |
+| `--portal-raw-wenjing-ink-light` | `#006775` | ″ |  |
+| `--portal-raw-blue` | `#0000f2` | ″ |  |
 | `--portal-raw-blue-ink-dark` | `#8585ff` | ″ | The blue lightened to AA for thin marks (rings, links, counts) on navy. |
 | `--portal-raw-loading-subtitle-light` | `#565883` | ″ | The loading screen's subtitle (HADESK-464): a cool slate, one step off the ink ladder so the brand headline keeps the eye. The light mode's slate is ~6:1 on #f2f2f2. |
 | `--portal-raw-loading-subtitle-dark` | `#9ea0c7` | ″ | The dark mode's slate: ~7.9:1 on the navy (#07071a). |
@@ -1365,7 +1367,7 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-agent-pad-end` | `1rem` | ″ | `(max-width: 639.98px)`: `0.25rem`. |
 | `--portal-sidebar-agent-gap` | `0.75rem` | ″ | `(max-width: 639.98px)`: `0.5rem`. |
 | `--portal-sidebar-agent-action-gap` | `0.25rem` | ″ | `(max-width: 639.98px)`: `0`. |
-| `--portal-sidebar-agent-avatar` | `2rem` | ″ | `(max-width: 639.98px)`: `1.75rem`. |
+| `--portal-sidebar-agent-avatar` | `2.5rem` | ″ | `(max-width: 639.98px)`: `2rem`. |
 | `--portal-sidebar-agent-avatar-radius` | `var(--portal-radius-round)` | ″ |  |
 | `--portal-sidebar-agent-shadow` | `inset 0 1px 0 var(--portal-raw-agent-idle-highlight), 0 1px 4px var(--portal-raw-shadow-20)` | `0 0 transparent` |  |
 | `--portal-sidebar-agent-fill` | `linear-gradient( 135deg, var(--portal-raw-agent-idle-from), var(--portal-raw-agent-idle-to) )` | `linear-gradient( color-mix(in srgb, var(--portal-raw-blue) 10%, color-mix(in srgb, var(--portal-raw-pure-white) 80%, transparent)), color-mix(in srgb, var(--portal-raw-blue) 10%, color-mix(in srgb, var(--portal-raw-pure-white) 80%, transparent)) )` | Light's cards are one flat blue .10 / white .80 wash: wrapped as a gradient so the card's ground can composite it as an image layer in every mode (HADESK-861). |

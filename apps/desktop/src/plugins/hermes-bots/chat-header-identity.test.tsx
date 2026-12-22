@@ -4,10 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChatHeader } from '@/app/chat/chat-header'
 import { registry } from '@/contrib'
 import { CHAT_HEADER_IDENTITY_AREA } from '@/lib/chat-header-identity'
+import { $petPersonalization, miraAtlasUrl } from '@/store/pet-personalization'
 import { $sessions } from '@/store/session'
 import { $botChatScopes } from '@/store/session-states'
 import { setPortalPreferred } from '@/store/shell-variant'
 
+import { BotChatEmpty } from './chat-empty'
 import { botChatHeaderIdentity, botChatHeaderIdentityContribution } from './chat-header-identity'
 import { $botMeta, $lastRoster } from './data'
 import type { RosterRow } from './types'
@@ -74,6 +76,41 @@ describe('bot chat header identity', () => {
     $botMeta.set({})
     $lastRoster.set([])
     $sessions.set([])
+  })
+
+  it('keeps the local default chat tab and empty state in sync with Mira’s outfit', () => {
+    setPortalPreferred(true)
+    const initial = $petPersonalization.get()
+    const sessionId = 'mira-chat'
+    const bot = { canonical_session: { id: sessionId }, name: 'default' }
+    $lastRoster.set([{ ...bot, connectionId: 'local' }])
+    const badge = () => botChatHeaderIdentity({ sessionId, title: 'Bot Chat' })?.badge
+    const view = () => (
+      <>
+        {badge()}
+        <BotChatEmpty sessionId={sessionId} />
+      </>
+    )
+    const { container, rerender } = render(view())
+    const faces = () => Array.from(container.querySelectorAll<HTMLElement>('[data-bot-face] [data-slot="agent-orb"]'))
+
+    try {
+      act(() => $petPersonalization.set({ ...initial, outfit: 'courier' }))
+      expect(faces()).toHaveLength(2)
+      for (const face of faces()) {
+        expect(face.querySelector('img')?.getAttribute('src')).toBe(miraAtlasUrl('courier'))
+      }
+
+      const route = { connectionId: 'remote', mode: 'remote', profile: 'default', targetProfile: 'default' } as const
+      act(() => $lastRoster.set([{ ...bot, route, sourceScoped: true }]))
+      rerender(view())
+      expect(faces()).toHaveLength(2)
+      for (const face of faces()) {
+        expect(face.querySelector('.portal-agent-orb-art')).toBeTruthy()
+      }
+    } finally {
+      act(() => $petPersonalization.set(initial))
+    }
   })
 
   it('shows the bot name and badge on a canonical bot chat that already has messages', () => {

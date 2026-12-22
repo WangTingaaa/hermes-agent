@@ -2,6 +2,8 @@ import type * as HermesSdk from '@hermes/plugin-sdk'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { $petPersonalization, miraAtlasUrl } from '@/store/pet-personalization'
+
 import { CANONICAL_GROUP_CAPABILITIES, localGatewaySdkMock } from './canonical-group-contract-test-utils'
 import { CANONICAL_GROUP_LOCALES } from './canonical-group-locales'
 import { CanonicalGroupWorkspace } from './canonical-group-workspace'
@@ -67,8 +69,10 @@ it('repaints an open room when a stored photo changes', () => {
   expect(container.querySelector('img')?.getAttribute('src')).toBe(remotePhoto)
 })
 
-it('keeps an unconfigured member on a generated face', () => {
-  const { container } = render(<RoomBotAvatar connectionId="local" member={member} name="default" />)
+it('uses Mira only for the unconfigured default member on this device', () => {
+  const { container, rerender } = render(<RoomBotAvatar connectionId="local" member={member} name="default" />)
+  expect(container.querySelector('img')?.getAttribute('src')).toBe(miraAtlasUrl($petPersonalization.get().outfit))
+  rerender(<RoomBotAvatar connectionId="local" member={{ ...member, profile: 'writer' }} name="writer" />)
   expect(container.querySelector('img')).toBeNull()
   expect(container.querySelector('[data-slot="agent-orb"]')).toBeTruthy()
 })

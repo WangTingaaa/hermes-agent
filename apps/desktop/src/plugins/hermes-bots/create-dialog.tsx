@@ -1828,6 +1828,7 @@ export function CreateGroupChatDialog({ open, roster, onClose, onCreated, seed }
                       color={avatarColor(color, bot.name)}
                       image={image && !isBackfilledFacePng(image) ? image : null}
                       name={bot.name}
+                      owner={bot}
                       shape={shape}
                       size={24}
                     />

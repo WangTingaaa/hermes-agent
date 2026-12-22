@@ -190,7 +190,14 @@ export function EditProfileDialog({ bot, open, onClose }: EditProfileDialogProps
         </DialogHeader>
         <div className="grid gap-4">
           <div className="flex justify-center py-1">
-            <AvatarEditorPreview color={color} image={image} name={bot.name} shape={shape} size={64} />
+            <AvatarEditorPreview
+              color={color}
+              connectionId={bot.route?.connectionId ?? bot.connectionId}
+              image={image}
+              name={bot.name}
+              shape={shape}
+              size={64}
+            />
           </div>
           <AvatarPicker
             color={color}

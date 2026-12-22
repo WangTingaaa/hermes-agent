@@ -165,6 +165,7 @@ export function DeliveryRow({ now, row, sender, roster }: DeliveryRowProps) {
         color={avatarColor(look.color, name)}
         image={look.image ?? null}
         name={name}
+        owner={teammate}
         shape={look.shape}
         size={18}
       />

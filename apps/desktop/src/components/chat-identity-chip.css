@@ -150,6 +150,11 @@
   block-size: 1.125rem !important;
 }
 
+:root[data-shell='portal'] .chat-agent-tab-avatar .portal-agent-orb-mira {
+  inline-size: 1.25rem !important;
+  block-size: 1.25rem !important;
+}
+
 /* Hide agent name leaves the tab's face and drops the label, the merged form
    of the chip's compact state. */
 :root[data-shell='portal']

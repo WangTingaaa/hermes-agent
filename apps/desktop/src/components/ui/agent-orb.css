@@ -18,6 +18,17 @@
   isolation: isolate;
 }
 
+/* Frame the eyes and smile in the top-left pose of Mira's wardrobe atlas. */
+.portal-agent-mira-face {
+  position: absolute;
+  top: -42%;
+  left: -78%;
+  width: 530%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
 .portal-agent-orb-art {
   position: absolute;
   inset: 0;

@@ -18,6 +18,7 @@ export function RoomBotAvatar({ connectionId, member, name, size = 24 }: RoomBot
   const meta = useValue($botMeta)
   const roster = useValue($lastRoster)
   const target = member?.target
+  let avatarConnection = connectionId
   let own: Parameters<typeof botAppearance>[1]
 
   if (target?.kind === 'peer') {
@@ -28,6 +29,7 @@ export function RoomBotAvatar({ connectionId, member, name, size = 24 }: RoomBot
       return route && `install:${row.installId}` === target.installation_id && route.targetProfile === target.profile
     })
 
+    avatarConnection = bot?.route?.connectionId ?? bot?.connectionId ?? String(target.installation_id)
     own = bot ? botRosterMeta(bot, meta) : undefined
   } else if (connectionId && member && (!target?.kind || target.kind === 'local')) {
     const profile = typeof target?.profile === 'string' && target.profile ? target.profile : member.profile
@@ -46,5 +48,14 @@ export function RoomBotAvatar({ connectionId, member, name, size = 24 }: RoomBot
   const appearance = botAppearance(name, own)
   const photo = appearance.image && !isBackfilledFacePng(appearance.image) ? appearance.image : null
 
-  return <BotBadge color={avatarColor(appearance.color, name)} image={photo} name={name} shape={appearance.shape} size={size} />
+  return (
+    <BotBadge
+      color={avatarColor(appearance.color, name)}
+      connectionId={avatarConnection}
+      image={photo}
+      name={name}
+      shape={appearance.shape}
+      size={size}
+    />
+  )
 }

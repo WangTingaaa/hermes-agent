@@ -1729,7 +1729,6 @@ button.portal-section-title:hover {
   border-radius: var(--portal-radius-round);
 }
 
-/* On a card the circular artwork orb fills Figma's 32px avatar slot (2326:21212). */
 [data-slot='agent-heading'] .portal-agent-avatar {
   width: var(--portal-sidebar-agent-avatar);
   height: var(--portal-sidebar-agent-avatar);

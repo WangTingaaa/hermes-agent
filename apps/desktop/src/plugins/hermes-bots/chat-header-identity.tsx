@@ -96,6 +96,7 @@ export function botChatHeaderIdentity(props: ChatHeaderIdentityProps): ChatHeade
   // metadata is scoped to the gateway it came from.
   const meta = botRosterMeta(bot, $botMeta.get())
   const name = displayName(bot, meta)
+  const connectionId = bot.route?.connectionId ?? bot.connectionId
   const { color, image, shape } = botAppearance(bot.name, meta)
   // Same rule the rows use: keep a real photo or pet, drop the SVG backfill so
   // the math face can animate.
@@ -106,6 +107,7 @@ export function botChatHeaderIdentity(props: ChatHeaderIdentityProps): ChatHeade
     badge: (
       <BotBadge
         color={avatarColor(color, bot.name)}
+        connectionId={connectionId}
         image={photo ? image : null}
         mood="idle"
         name={bot.name}
@@ -114,7 +116,7 @@ export function botChatHeaderIdentity(props: ChatHeaderIdentityProps): ChatHeade
       />
     ),
     profile: bot.targetProfile || bot.name,
-    connectionId: bot.connectionId
+    connectionId
   }
 }
 

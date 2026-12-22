@@ -111,7 +111,7 @@ function memberOrbProfile(member: CanonicalRoomMember): string {
 }
 
 function memberOrbConnection(member: CanonicalRoomMember, bindingConnectionId: string): string | undefined {
-  return member.target?.kind === 'peer' ? undefined : bindingConnectionId
+  return member.target?.kind === 'peer' ? String(member.target.installation_id) : bindingConnectionId
 }
 
 function fileMeta(kind: string, name: string): string {

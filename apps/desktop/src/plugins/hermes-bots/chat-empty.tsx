@@ -20,7 +20,7 @@ import type { RosterRow } from './types'
 
 const usePortalShell = typeof sdk !== 'undefined' && 'usePortalShell' in sdk ? sdk.usePortalShell : undefined
 
-const FACE_SIZE = 96
+const FACE_SIZE = 112
 const FACE_GAP = 16
 /** What the face costs the stack in height — the offset that puts the name on
  *  the center line is derived from it, so the two can never drift apart. */
@@ -101,6 +101,7 @@ export function BotChatEmpty({ sessionId }: { sessionId: string }) {
             image={photo ? image : null}
             mood="idle"
             name={bot.name}
+            owner={bot}
             shape={shape}
             size={FACE_SIZE}
           />

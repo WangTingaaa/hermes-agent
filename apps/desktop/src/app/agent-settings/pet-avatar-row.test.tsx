@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-import { en } from '@/i18n/en'
+import { translateNow } from '@/i18n'
 import { $portalAgentAvatars, $portalAgentPhotos, setPortalAgentAvatar } from '@/store/portal-agent-avatar'
 import type * as AvatarSync from '@/store/portal-agent-avatar-sync'
 import type * as ShellVariant from '@/store/shell-variant'
@@ -113,7 +113,7 @@ it('saves a chosen pet as the agent picture through the agent own backend', asyn
     </MemoryRouter>
   )
 
-  fireEvent.click(screen.getByRole('button', { name: en.settings.appearance.pet.chooseTitle }))
+  fireEvent.click(screen.getByRole('button', { name: translateNow('settings.appearance.pet.chooseTitle') }))
   fireEvent.click(await screen.findByRole('button', { name: 'Axolotl' }))
 
   await waitFor(() =>
@@ -150,7 +150,7 @@ it('drops a pet pick whose thumbnail arrives after the gallery closed', async ()
     </MemoryRouter>
   )
 
-  fireEvent.click(screen.getByRole('button', { name: en.settings.appearance.pet.chooseTitle }))
+  fireEvent.click(screen.getByRole('button', { name: translateNow('settings.appearance.pet.chooseTitle') }))
   fireEvent.click(await screen.findByRole('button', { name: 'Axolotl' }))
   fireEvent.click(screen.getByRole('button', { name: 'Choose artwork' }))
   expect(container.querySelector('[data-slot="agent-pet-avatar-picker"]')).toBeNull()

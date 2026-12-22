@@ -13,7 +13,6 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 
-import catalogWingRetro from '@/assets/catalog-wing-retro.svg'
 import figmaRobot from '@/assets/figma-rail-robot.svg'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
@@ -21,7 +20,7 @@ import { Tip, TipKeybindLabel } from '@/components/ui/tooltip'
 import { useContributions } from '@/contrib/react/use-contributions'
 import { useI18n } from '@/i18n'
 import { browserUiScale } from '@/lib/browser-zoom'
-import { Search } from '@/lib/icons'
+import { PanelLeftIcon, Search } from '@/lib/icons'
 import { lastInputModality } from '@/lib/input-modality'
 import { isEditableTarget } from '@/lib/keybinds/combo'
 import { cn } from '@/lib/utils'
@@ -221,10 +220,7 @@ function RailButton({
   )
 }
 
-/** Blue Hermes wing badge (HADESK-265 §2: 16×28 vertical badge centred on the 16px icon column).
- *  It doubles as the rail's collapse/expand control — except in compact, where the rail is always
- *  the icon strip and the badge is decoration, not a control. */
-function GlobalNavWingBadge({
+function GlobalNavBrand({
   collapsed,
   compact,
   navId,
@@ -236,23 +232,8 @@ function GlobalNavWingBadge({
   onToggle: () => void
 }) {
   const { t } = useI18n()
-  const glyph = (
-    <span
-      aria-hidden
-      className="portal-nav-wing-glyph"
-      style={{
-        WebkitMaskImage: `url(${catalogWingRetro})`,
-        maskImage: `url(${catalogWingRetro})`
-      }}
-    />
-  )
-
   if (compact) {
-    return (
-      <span aria-hidden className="portal-nav-wing-badge" data-slot="global-nav-badge">
-        {glyph}
-      </span>
-    )
+    return <span aria-hidden className="portal-nav-toggle" data-slot="global-nav-badge" />
   }
 
   return (
@@ -261,12 +242,12 @@ function GlobalNavWingBadge({
         aria-controls={navId}
         aria-expanded={!collapsed}
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        className="portal-nav-wing-badge"
+        className={collapsed ? 'portal-nav-toggle' : 'portal-nav-brand'}
         data-slot="global-nav-badge"
         onClick={onToggle}
         type="button"
       >
-        {glyph}
+        {collapsed ? <PanelLeftIcon aria-hidden size={16} /> : 'Mira Agent'}
       </button>
     </Tip>
   )
@@ -989,8 +970,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
       style={{ ...navProgressStyle(effectiveWidth, direction), width: `${effectiveWidth}px` }}
     >
       <div className="portal-nav-header" data-slot="global-nav-header" data-window-drag="">
-        <GlobalNavWingBadge collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
-        <span className="portal-nav-brand">Mira Agent</span>
+        <GlobalNavBrand collapsed={collapsed} compact={compact} navId={navId} onToggle={toggleNav} />
         <Tip label={t.titlebar.search}>
           <Button
             aria-hidden={progress < 1 ? true : undefined}

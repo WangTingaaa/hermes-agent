@@ -815,6 +815,23 @@ function GroupExecutionGate(props: GroupChatWorkspaceProps) {
   </div>
 }
 
+// Same appearance pipeline as the roster: custom image/pet, else the deterministic shape+color face.
+function speakerFace(name: string, meta: BotMeta | null | undefined, owner: Partial<RosterRow> | null) {
+  const appearance = botAppearance(name, meta)
+  const image = appearance.image ?? null
+
+  return (
+    <BotBadge
+      color={avatarColor(appearance.color, name)}
+      image={image && !isBackfilledFacePng(image) ? image : null}
+      name={name}
+      owner={owner}
+      shape={appearance.shape}
+      size={ROOM_AVATAR_SIZE}
+    />
+  )
+}
+
 function LegacyGroupChatWorkspace({ group, members, onBack, visible = true }: GroupChatWorkspaceProps) {
   const { locale } = useI18n()
   const b = useBots()
@@ -1431,22 +1448,6 @@ function LegacyGroupChatWorkspace({ group, members, onBack, visible = true }: Gr
     if (inThread) {setReplyDrafts(prev => ({ ...prev, [thread]: seed(prev[thread] || '') }))} else {setDraft(seed)}
   }
 
-  // Same appearance pipeline as the roster: custom image/pet, else the deterministic shape+color face.
-  const speakerFace = (name: string, meta: BotMeta | null | undefined) => {
-    const appearance = botAppearance(name, meta)
-    const image = appearance.image ?? null
-
-    return (
-      <BotBadge
-        color={avatarColor(appearance.color, name)}
-        image={image && !isBackfilledFacePng(image) ? image : null}
-        name={name}
-        shape={appearance.shape}
-        size={ROOM_AVATAR_SIZE}
-      />
-    )
-  }
-
   // One log entry, rendered exactly as before conversation folding existed.
   const renderEntry = (entry: GroupMessage, index: number) => {
     const isUser = entry.from.kind === 'user'
@@ -1513,7 +1514,7 @@ function LegacyGroupChatWorkspace({ group, members, onBack, visible = true }: Gr
       <RoomMessage
         actions={actions}
         author={author}
-        avatar={isUser ? undefined : speakerFace(entry.from.name, meta)}
+        avatar={isUser ? undefined : speakerFace(entry.from.name, meta, speaker)}
         isUser={isUser}
         key={entryKey}
         timestampMs={entry.at}
@@ -1684,7 +1685,7 @@ function LegacyGroupChatWorkspace({ group, members, onBack, visible = true }: Gr
           ))}
           <LegacyWorkingRow
             activity={activityEvents}
-            avatar={(turn: GroupMember) => speakerFace(turn.name, botRosterMeta(turn, allMeta))}
+            avatar={(turn: GroupMember) => speakerFace(turn.name, botRosterMeta(turn, allMeta), turn)}
             clarifying={roomClarifies.length > 0}
             key={'working'}
             labels={{ roomWorking: b.group.roomWorking, waitingForAnswer: b.group.waitingForAnswer }}

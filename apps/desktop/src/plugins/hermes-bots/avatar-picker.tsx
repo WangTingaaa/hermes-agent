@@ -46,6 +46,7 @@ const usePortalShell = typeof sdk !== 'undefined' && 'usePortalShell' in sdk ? s
 const ORB_PICKER_MAX_WIDTH = '19rem'
 
 export interface AvatarEditorPreviewProps {
+  connectionId?: string
   color: null | string
   image: null | string
   name: string
@@ -54,11 +55,20 @@ export interface AvatarEditorPreviewProps {
 }
 
 /** Live preview above AvatarPicker: circular artwork orb in Redesign, BotFace in Classic. */
-export function AvatarEditorPreview({ color, image, name, shape, size }: AvatarEditorPreviewProps) {
+export function AvatarEditorPreview({ color, connectionId, image, name, shape, size }: AvatarEditorPreviewProps) {
   const portal = usePortalShell?.() ?? false
 
   if (portal && AgentOrb) {
-    return <AgentOrb color={color ?? avatarColor(null, name)} image={image} profile={name} shape={shape} size={size} />
+    return (
+      <AgentOrb
+        color={color ?? avatarColor(null, name)}
+        connectionId={connectionId}
+        image={image}
+        profile={name}
+        shape={shape}
+        size={size}
+      />
+    )
   }
 
   return <BotFace color={avatarColor(color, name)} image={image} name={name} shape={shape} size={size} />

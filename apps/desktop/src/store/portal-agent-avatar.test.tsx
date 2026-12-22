@@ -117,6 +117,20 @@ describe('portal-agent-avatar (HADESK-232/233)', () => {
     expect(connB.inverted).toBe(false)
   })
 
+  it('preserves custom photos and artwork when the local default uses the Mira portrait', () => {
+    const photo = 'data:image/png;base64,AAAA'
+    setPortalAgentAvatar('default', { image: photo })
+    const { container, rerender } = render(<AgentOrb connectionId="local" profile="default" />)
+
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(photo)
+    rerender(<AgentOrb image={null} profile="default" shape="orb:77" />)
+    expect(container.querySelector('[data-avatar-index="77"]')).toBeTruthy()
+    rerender(<AgentOrb image={null} profile="default" shape={formatOrbShape(DEFAULT_AGENT_AVATAR_INDEX)} />)
+    expect(container.querySelector('.portal-agent-orb-art')).toBeTruthy()
+    rerender(<AgentOrb image={null} index={DEFAULT_AGENT_AVATAR_INDEX} profile="default" />)
+    expect(container.querySelector('.portal-agent-orb-art')).toBeTruthy()
+  })
+
   it('never lets an orb default replace a custom photo', () => {
     const photo = 'data:image/jpeg;base64,custom-photo'
 

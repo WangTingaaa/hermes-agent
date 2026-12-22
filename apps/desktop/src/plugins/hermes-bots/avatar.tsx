@@ -10,7 +10,7 @@ import * as sdk from '@hermes/plugin-sdk'
 import { profileColor } from '@hermes/plugin-sdk'
 
 import { isBackfilledFacePng } from './avatar-image'
-import type { AvatarAppearance, AvatarShape, BotMeta, FaceMood } from './types'
+import type { AvatarAppearance, AvatarShape, BotMeta, FaceMood, RosterRow } from './types'
 
 // Deterministic blob avatars (name → face). Feature-detected: older SDKs
 // without the export fall back to the legacy math-face shapes below.
@@ -1176,9 +1176,14 @@ export function botAppearance(name: string, meta: BotMeta | null | undefined): A
   }
 }
 
+interface BotBadgeProps extends BotFaceProps {
+  owner?: Pick<RosterRow, 'connectionId' | 'route'> | null
+  connectionId?: string
+}
+
 /** A bot where it is shown rather than edited (rows, rooms, a chat's empty state). The redesign draws
  *  agents as their tile there, matching the sidebar; classic and the avatar editors keep the face. */
-export function BotBadge(props: BotFaceProps) {
+export function BotBadge({ connectionId, owner, ...props }: BotBadgeProps) {
   const face = <BotFace {...props} />
   const name = props.name ?? 'default'
 
@@ -1193,6 +1198,7 @@ export function BotBadge(props: BotFaceProps) {
   return (
     <AgentMark
       color={props.color}
+      connectionId={owner?.route?.connectionId ?? owner?.connectionId ?? connectionId}
       fallback={face}
       image={photo}
       profile={name}
