@@ -26,7 +26,7 @@ it('centers normal-shell drafts, preserving classic and onboarding', () => {
 
   expect(result.current.intro).toEqual({ personality: 'friendly', seed: 3 })
   act(() => $shellChoice.set(true))
-  expect(result.current).toEqual({ centered: true, intro: undefined })
+  expect(result.current).toEqual({ centered: true, intro: { personality: 'friendly', seed: 3 } })
   rerender({ draft: true, onboarding: true, setup: false })
   expect(result.current.centered).toBe(false)
   rerender({ draft: true, onboarding: false, setup: true })

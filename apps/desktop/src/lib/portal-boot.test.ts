@@ -7,7 +7,7 @@ vi.mock('../store/desktop-metrics', () => ({
   recordAction: vi.fn(),
   recordFeatureToggle: vi.fn()
 }))
-vi.mock('../app/redesign/artwork', () => ({ installArtworkAttributes: vi.fn() }))
+vi.mock('../store/local-wallpaper', () => ({ installLocalWallpaper: vi.fn() }))
 vi.mock('../app/redesign/browser-chrome', () => ({ installPortalBrowserChrome: vi.fn() }))
 vi.mock('../app/redesign/layout-scale', () => ({ installLayoutScale: vi.fn() }))
 vi.mock('../app/redesign/page-scrollbar-gutter', () => ({ installPageScrollbarGutter: vi.fn() }))
@@ -31,7 +31,7 @@ async function importInstallers(): Promise<Installers> {
     import('../store/portal-density'),
     import('../store/portal-reading-width'),
     import('../store/portal-sidebar-style'),
-    import('../app/redesign/artwork'),
+    import('../store/local-wallpaper'),
     import('../app/redesign/layout-scale'),
     import('../app/shell/shell-sheet'),
     import('../app/redesign/browser-chrome'),
@@ -43,7 +43,7 @@ async function importInstallers(): Promise<Installers> {
     density: density.installPortalDensityAttribute as Mock,
     readingWidth: readingWidth.installPortalReadingWidthAttribute as Mock,
     sidebarStyle: sidebarStyle.installPortalSidebarStyleAttribute as Mock,
-    artwork: artwork.installArtworkAttributes as Mock,
+    artwork: artwork.installLocalWallpaper as Mock,
     scale: scale.installLayoutScale as Mock,
     sheet: sheet.installShellSheetAttribute as Mock,
     chrome: chrome.installPortalBrowserChrome as Mock,

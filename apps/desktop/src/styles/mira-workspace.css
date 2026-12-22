@@ -1,6 +1,6 @@
 /* Mira workspace presentation. Keep brand/layout overrides here to minimize
    changes when updating Hermes. Existing editor and navigation actions remain authoritative. */
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) {
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell])) {
   --mira-accent: var(--dt-primary);
   --mira-ink: color-mix(in srgb, var(--dt-foreground) 82%, var(--dt-primary));
   --mira-muted: var(--ui-text-secondary);
@@ -128,6 +128,8 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-chat-su
 }
 html .mira-workspace__composer-host [data-slot='composer-surface'] {
   border: 0 !important;
+  /* The card owns the corners. A second radius clips the caret at the first column. */
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
 html .mira-workspace__composer-host [data-slot='composer-fade'] {
@@ -140,6 +142,16 @@ html .mira-workspace__composer-host [data-slot='composer-fade'] {
 .mira-workspace__composer-host [data-slot='composer-rich-input'] {
   min-height: 4.75rem;
   font-size: 0.875rem;
+}
+/* Keep the hint out of the editable line and use the same origin as typed text. */
+.mira-workspace__composer-host [data-slot='composer-rich-input']:is(:empty, [data-empty])::before {
+  position: absolute;
+  inset: 0;
+  float: none;
+  height: auto;
+  padding: inherit;
+  text-indent: 0;
+  overflow: hidden;
 }
 .mira-workspace__artifact:focus-visible,
 .mira-workspace__text-link:focus-visible {
@@ -311,14 +323,17 @@ html .mira-workspace__composer-host [data-slot='composer-fade'] {
 }
 
 /* Home owns an in-flow editor. Transcript views retain the measured bottom dock. */
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-chat-surface]:has(.mira-workspace) {
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell])) [data-chat-surface]:has(.mira-workspace) {
   overflow-y: auto;
   overflow-x: hidden;
+}
+html[data-hermes-theme='mesoInsights']:not([data-shell='portal'], :has([data-hud-shell]))
+  [data-chat-surface]:has(.mira-workspace) {
   background:
     radial-gradient(ellipse at 70% 35%, color-mix(in srgb, var(--dt-primary) 5%, transparent), transparent 60%),
     var(--mira-paper);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
   [data-chat-surface]:has(.mira-workspace)
   > [data-slot='composer-bounds'] {
   flex: 1 0 auto;
@@ -327,14 +342,14 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   contain: none;
   background: transparent;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
   [data-chat-surface]:has(.mira-workspace)
   :is([data-slot='thread'], [data-slot='thread'] > div, [data-slot='aui_thread-viewport']) {
   height: 100% !important;
   overflow: visible;
   contain: none;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
   [data-chat-surface]:has(.mira-workspace)
   [data-slot='aui_thread-content'] {
   min-height: 100%;
@@ -342,11 +357,11 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   max-width: calc(var(--mira-width) + 5rem);
   padding: 2.5rem 2.5rem 2rem;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
   [data-chat-surface]:has(.mira-workspace)
   [data-slot='aui_thread-content']
   > div:has(.mira-workspace),
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
   [data-chat-surface]:has(.mira-workspace)
   [data-slot='aui_thread-content']
   > div
@@ -400,7 +415,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   }
 }
 @media (max-width: 700px) {
-  html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+  html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
     [data-chat-surface]:has(.mira-workspace)
     [data-slot='aui_thread-content'] {
     padding: 1.5rem 1.25rem;
@@ -411,7 +426,8 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
    Floating/HUD and edit composers keep their existing compact layouts. */
 html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   [data-chat-surface]:not([data-hud-shell])
-  [data-slot='composer-root']:not([data-popped-out]) {
+  [data-slot='composer-root']:not([data-popped-out]),
+.mira-workspace__composer-host [data-slot='composer-root']:not([data-popped-out]) {
   --composer-compact-model-width: 320;
   --composer-control-size: 1.875rem;
   --composer-control-primary-size: 2rem;
@@ -568,4 +584,26 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-slot='c
   display: flex;
   align-items: center;
   gap: 0.75rem;
+}
+
+.mira-workspace__composer-host .portal-composer-edge {
+  display: none;
+}
+
+.mira-workspace__composer-host [data-slot='composer-primary-action'] {
+  border-radius: 50%;
+}
+
+.mira-workspace__composer-host [data-slot='composer-dock']:not([data-popped-out]) .composer-input-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'input input' 'menu controls';
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mira-workspace__composer-host .composer-input-row [data-slot='composer-leading-actions'] {
+  align-self: center;
+  align-items: center;
+  translate: none;
+  transform: none;
 }

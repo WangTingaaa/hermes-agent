@@ -17,11 +17,11 @@ export const deBoot = {
     },
     // Die Boot-Texte der Webapp: ein Browser-Tab nennt nicht die Desktop-App (lib/boot-copy).
     webapp: {
-      ready: 'Hermes ist bereit',
+      ready: 'Mira ist bereit',
       loadingHeadline: 'Web-App wird geladen…',
       steps: {
         startingConnection: 'Verbindung wird gestartet',
-        startingHermes: 'Hermes wird gestartet…'
+        startingHermes: 'Mira wird gestartet…'
       }
     },
     errors: {

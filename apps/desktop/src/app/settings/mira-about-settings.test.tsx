@@ -88,6 +88,13 @@ describe('MiraAboutSettings host runtime update', () => {
     delete (window as unknown as { hermesDesktop?: unknown }).hermesDesktop
   })
 
+  it('shows the upstream license and plugin notices offline', async () => {
+    setRuntimeBridge()
+    await renderAbout()
+    expect(screen.getByText(/Copyright \(c\) 2025 Nous Research/)).toBeTruthy()
+    expect(screen.getByText(/Hermes Agent security-guidance plugin/)).toBeTruthy()
+  })
+
   it('offers the update after a manual check and opens release notes only when requested', async () => {
     const nextState = { ...currentState, bundledVersion: '0.21.5', updateAvailable: true, checkedAt: Date.now() }
     const { check, update } = setRuntimeBridge({ check: vi.fn().mockResolvedValue(nextState) })

@@ -76,7 +76,7 @@ export const zhOnboarding: TranslationOverrides['onboarding'] = {
   startChatting: '开始',
   docs: provider => `${provider} 文档`,
   cliSignIn: {
-    intro: '浏览器会打开登录页面。在那里确认后，其余的交给 Hermes。',
+    intro: '浏览器会打开登录页面。在那里确认后，其余的交给 Mira。',
     runYourself: '更习惯终端？自己运行命令',
     starting: '正在打开登录页面…',
     opened: '登录页面已在浏览器中打开。在那里确认后会自动完成。如果页面显示的是代码，请粘贴到下面。',
@@ -88,10 +88,10 @@ export const zhOnboarding: TranslationOverrides['onboarding'] = {
     waiting: '正在等待你在浏览器中完成…',
     accountAddedTitle: '已添加账户',
     signedInAgainTitle: '已登录',
-    accountAdded: provider => `已添加另一个 ${provider} 账号。某个账号达到套餐上限时，Hermes 会切换到下一个。`,
+    accountAdded: provider => `已添加另一个 ${provider} 账号。某个账号达到套餐上限时，Mira 会切换到下一个。`,
     signedInAgain: provider => `${provider} 账号已重新登录。`,
     accountsTitle: '账号',
-    accountsIntro: 'Hermes 一次使用一个账号，达到套餐上限时切换到下一个。',
+    accountsIntro: 'Mira 一次使用一个账号，达到套餐上限时切换到下一个。',
     addAccount: provider => `添加另一个 ${provider} 账号`,
     stateActive: '使用中',
     stateReady: '就绪',
@@ -99,6 +99,6 @@ export const zhOnboarding: TranslationOverrides['onboarding'] = {
     stateRateLimited: time => `已达套餐上限 · ${time} 恢复`,
     signInAgain: '重新登录',
     remove: label => `移除 ${label}`,
-    removeDetail: 'Hermes 将停止使用此账户，并删除它在这台电脑上的登录信息。账户本身不受影响。'
+    removeDetail: 'Mira 将停止使用此账户，并删除它在这台电脑上的登录信息。账户本身不受影响。'
   }
 }

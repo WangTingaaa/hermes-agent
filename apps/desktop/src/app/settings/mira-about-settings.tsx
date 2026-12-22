@@ -18,6 +18,7 @@ import {
   startActiveUpdate
 } from '@/store/updates'
 
+import { MiraLicenses } from './mira-licenses'
 import { MiraRuntimeUpdateDialog } from './mira-runtime-update-dialog'
 import { SectionHeading, SettingsContent } from './primitives'
 
@@ -299,6 +300,8 @@ export function MiraAboutSettings() {
             </ul>
           </div>
         )}
+
+        <MiraLicenses />
 
         {/* <ListRow
           description={a.automaticUpdatesDesc}

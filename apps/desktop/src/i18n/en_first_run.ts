@@ -5,7 +5,7 @@ export const enFirstRun: FirstRunCopy = {
     title: 'Set up your agent',
     resume: 'Resume setup',
     upgradeRequired:
-      'Hermes on this machine needs an update for sessionless setup. On that machine, run hermes update, restart Hermes, then retry. Your chats are unchanged.',
+      'Mira on this machine needs an update for sessionless setup. On that machine, run hermes update, restart Mira, then retry. Your chats are unchanged.',
     intro: 'A few optional preferences, then your normal chat. Setup never creates a conversation.',
     appearance: 'Appearance',
     model: 'Choose a model',

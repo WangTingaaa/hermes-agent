@@ -75,7 +75,7 @@ export const zhHantAssistant = {
       reply: '回覆',
       replyingTo: author => `正在回覆 ${author}`,
       replyTargetUser: '你',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: '取消回覆',
       dismissError: '關閉錯誤',
       errorGenericProvider: 'AI 服務',
@@ -177,7 +177,7 @@ export const zhHantAssistant = {
         data_policy_denied: {
           title: '此聊天需要不使用你的資料訓練的模型',
           body: (provider, model) =>
-            `此聊天包含來自已連接應用程式的結果。${provider} 上的${model ? ` ${model}` : '此模型'}可能會用你的資料進行訓練，因此 Hermes 沒有傳送。請選擇不訓練的模型，或開始新的聊天。`
+            `此聊天包含來自已連接應用程式的結果。${provider} 上的${model ? ` ${model}` : '此模型'}可能會用你的資料進行訓練，因此 Mira 沒有傳送。請選擇不訓練的模型，或開始新的聊天。`
         },
         provider_policy_blocked: {
           title: (provider, model) => `${provider} 設定封鎖了${model ? ` ${model}` : '此模型'}`,

@@ -33,7 +33,7 @@ export function useChatLanding(
   const enabled = usePortalShell()
   const centered = enabled && showIntro && !onboarding && !setup
 
-  return { centered, intro: showIntro && !centered ? { personality, seed } : undefined }
+  return { centered, intro: showIntro ? { personality, seed } : undefined }
 }
 
 interface ComposerLanding {

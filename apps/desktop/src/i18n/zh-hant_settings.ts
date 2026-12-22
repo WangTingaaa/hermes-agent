@@ -19,8 +19,8 @@ export const zhHantSettings = {
 
   settings: {
     connections: {
-      updateAllConfirmTitle: '要在所有地方更新 Hermes 嗎？',
-      updateAllConfirmDesc: 'Hermes 會在以下每一項上更新並重新啟動。正在執行的回合會停止，直到它恢復。',
+      updateAllConfirmTitle: '要在所有地方更新 Mira 嗎？',
+      updateAllConfirmDesc: 'Mira 會在以下每一項上更新並重新啟動。正在執行的回合會停止，直到它恢復。',
       updateSkippedTargetChanged: '未更新：它現在指向的位址與你確認的不同',
       updateUpToDate: '已是最新',
       updateAvailableShort: '有可用更新',
@@ -207,7 +207,7 @@ export const zhHantSettings = {
       updated: '已更新儲存項目',
       keepSecretPlaceholder: '留空則保持不變',
       editOutdated: '此項目已變更。請關閉後重新開啟以編輯最新版本。',
-      editUnsupported: '此版本的 Hermes 尚無法編輯已儲存項目。請更新 Hermes，或刪除此項目後重新新增。',
+      editUnsupported: '此版本的 Mira 尚無法編輯已儲存項目。請更新 Mira，或刪除此項目後重新新增。',
       otpField: '驗證器金鑰',
       otpPlaceholder: 'Base32 金鑰或 otpauth:// 連結',
       otpHint: '啟用兩步驟驗證時網站顯示的「設定金鑰」。儲存後 Mira 會自動產生驗證碼。',
@@ -291,12 +291,12 @@ export const zhHantSettings = {
       },
       phonePresence: {
         title: '此電腦（手機通知）',
-        description: '此視窗告訴 Hermes 你是否在這裡。如何處理由手機通知外掛決定。',
+        description: '此視窗告訴 Mira 你是否在這裡。如何處理由手機通知外掛決定。',
         unsupported: '在此後端上，手機通知不受你的活動影響。',
         disconnected: '未連線。',
-        watchingComputer: (time: string) => `當此視窗中開啟對話時，Hermes 會得知你上次使用這台電腦的時間。上次輸入在 ${time} 前。`,
-        watchingWindow: (time: string) => `當此視窗中開啟對話時，Hermes 會得知你上次使用此視窗的時間。上次輸入在 ${time} 前。`,
-        watchingWindowNoInput: '當此視窗中開啟對話時，Hermes 會得知你上次使用此視窗的時間。尚未偵測到任何輸入。'
+        watchingComputer: (time: string) => `當此視窗中開啟對話時，Mira 會得知你上次使用這台電腦的時間。上次輸入在 ${time} 前。`,
+        watchingWindow: (time: string) => `當此視窗中開啟對話時，Mira 會得知你上次使用此視窗的時間。上次輸入在 ${time} 前。`,
+        watchingWindowNoInput: '當此視窗中開啟對話時，Mira 會得知你上次使用此視窗的時間。尚未偵測到任何輸入。'
       },
       test: '傳送測試通知',
       testTitle: 'Mira',
@@ -767,7 +767,7 @@ export const zhHantSettings = {
           '本機瀏覽會使用你的真實登入狀態。Mira 會將預設瀏覽器的設定（Cookie、登入資訊與偏好）複製成受管理的快照，再以內建的 Chromium 驅動它——不會直接開啟你正在使用的設定檔，且每次執行都會從目前的設定檔重新整理副本。設定雲端瀏覽器後端時，也允許代理視需要開啟本機真實設定檔工作階段。僅支援 Chromium 系瀏覽器（Chrome、Edge、Brave、Brave Origin、Chromium）；若預設瀏覽器並非 Chromium 系，會顯示明確錯誤。預設關閉。'
       },
       voice: {
-        instructions: '用你自己的話說明 Hermes 在每次語音對話中應如何與你交談（語言、詳略、讀音）。隨每個語音輪次傳送，並附加到 GPT-Live 人設中；輸入的訊息不會帶上。',
+        instructions: '用你自己的話說明 Mira 在每次語音對話中應如何與你交談（語言、詳略、讀音）。隨每個語音輪次傳送，並附加到 GPT-Live 人設中；輸入的訊息不會帶上。',
         conciseResponses: '回覆會被朗讀時，要求用幾句簡短、適合口語的話作答（不用表格或程式碼區塊）。關閉後口述視同輸入。',
         autoTts: '自動朗讀助手回覆。',
         voiceChatMode:
@@ -903,7 +903,7 @@ export const zhHantSettings = {
       updates: '更新',
       channel: zhHantUpdateChannel,
       prestageTitle: '在背景準備更新',
-      prestageDesc: '在 Hermes 執行時下載並準備應用程式更新，讓重新啟動只需幾秒鐘。',
+      prestageDesc: '在 Mira 執行時下載並準備應用程式更新，讓重新啟動只需幾秒鐘。',
       prestageFailed: '無法儲存背景更新設定'
     },
     config: {
@@ -981,8 +981,8 @@ export const zhHantSettings = {
       active: '快速鍵已生效。',
       takenBy: '此快速鍵已被其他應用程式占用，請換一個。',
       invalidShortcut: '不是有效的快速鍵。請至少包含一個修飾鍵。',
-      ask: '詢問 Hermes…',
-      disconnected: '未連線，請開啟 Hermes 重新連線',
+      ask: '詢問 Mira…',
+      disconnected: '未連線，請開啟 Mira 重新連線',
       sendTo: '傳送至',
       targetSession: '目標工作階段',
       currentChat: '目前的聊天',
@@ -997,7 +997,7 @@ export const zhHantSettings = {
       windowRemove: '移除視窗',
       windowCaptureFailed: '該視窗已關閉或無法擷取。未附加任何內容。',
       windowExpired: '視窗清單已過期。請重新搜尋。',
-      windowPermission: '請允許 Hermes 錄製螢幕，以擷取其他 App 的視窗。',
+      windowPermission: '請允許 Mira 錄製螢幕，以擷取其他 App 的視窗。',
       windowOwnerUnavailable: '無法確認這些視窗屬於哪個應用程式。請嘗試其他應用程式的視窗。',
       windowX11FrameUnavailable: '無法驗證 X11 視窗外框。請使用為每個視窗提供獨立外框的視窗管理員，或只傳送文字。',
       windowX11Unavailable: '無法列出視窗。請確認 X11 或 XWayland 正在執行，且已安裝 xprop 和 xwininfo。',
@@ -1207,7 +1207,7 @@ export const zhHantSettings = {
       empty: '此類別尚未有任何設定。',
       customTitle: '自訂金鑰',
       customHint:
-        '.env 中、Hermes 本身未定義的環境變數。可用於技能、指令碼、MCP 伺服器或你自己的工具。',
+        '.env 中、Mira 本身未定義的環境變數。可用於技能、指令碼、MCP 伺服器或你自己的工具。',
       addCustomKey: '新增自訂金鑰',
       customKeyName: '變數名稱',
       customKeyNamePlaceholder: '例如 MY_SERVICE_API_KEY',
@@ -1721,7 +1721,7 @@ export const zhHantSettings = {
       signOutLocal: '在此裝置上登出',
       disconnectAccount: '中斷帳戶連結',
       signOutConfirm: '登入此帳戶的其他裝置將保持連線。',
-      disconnectConfirm: '這會在服務提供者處撤銷 Hermes 的存取權，並移除此裝置上的憑證。',
+      disconnectConfirm: '這會在服務提供者處撤銷 Mira 的存取權，並移除此裝置上的憑證。',
       failedRemove: provider => `無法移除 ${provider}`,
       noProviderKeys: '沒有可用的提供方 API 金鑰。',
       searchKeys: '搜尋提供方…',
@@ -1766,7 +1766,7 @@ export const zhHantSettings = {
     backup: {
       sourceChanged: '來源位址已變更或無法驗證。請重新開始，在移轉前確認來源。',
       allowAccessTitle: '允許存取你的 Hermes Cloud 機器',
-      allowAccessHelp: '你已登入 Nous Portal。允許此 Hermes 開啟你的 Hermes Cloud 機器一次，它們就會顯示在這裡。',
+      allowAccessHelp: '你已登入 Nous Portal。允許此 Mira 開啟你的 Hermes Cloud 機器一次，它們就會顯示在這裡。',
       allowAccess: '允許存取你的 Hermes Cloud 機器',
       machinesNotListed: '暫時無法列出你的雲端機器。',
       newAgentTitle: '新的雲端機器',
@@ -1777,6 +1777,7 @@ export const zhHantSettings = {
         '到處都是同一批代理：桌面版、網頁和行動裝置都連到同一個地方。',
         '你的電腦維持原樣：這只是複製你的代理，不會把它們移走。'
       ],
+      uploadNotice: '確認複製後，所選代理的檔案、聊天記錄和 API 金鑰會上傳至 Nous Research 營運的 Hermes Cloud。帳戶登入工作階段保留在本機。',
       agentsTitle: '要複製的代理',
       collision: (cloud, name) => `${cloud} 上已有名為 ${name} 的代理。請為這個代理選一個新名稱。`,
       invalidName: '請使用小寫字母、數字、- 和 _（不能是「default」）。',
@@ -1867,9 +1868,9 @@ export const zhHantSettings = {
       },
       browserRealProfile: {
         unavailable:
-          '無法使用：執行 Hermes 的機器沒有將 Chrome、Edge、Brave 或 Chromium 設為預設瀏覽器，因此沒有可複製的設定檔。雲端代理永遠不會有。',
+          '無法使用：執行 Mira 的機器沒有將 Chrome、Edge、Brave 或 Chromium 設為預設瀏覽器，因此沒有可複製的設定檔。雲端代理永遠不會有。',
         unavailableNoProfile:
-          '尚無法使用：執行 Hermes 的機器上的預設瀏覽器從未開啟過，因此沒有可複製的設定檔。請先開啟一次以建立設定檔，再回來。',
+          '尚無法使用：執行 Mira 的機器上的預設瀏覽器從未開啟過，因此沒有可複製的設定檔。請先開啟一次以建立設定檔，再回來。',
         label: '使用我的真實瀏覽器設定檔',
         description:
           '將預設瀏覽器的登入資訊與 Cookie 複製到受管理的快照中，代理使用該快照進行瀏覽，應用程式內瀏覽器也會用它們登入。絕不會直接開啟你的真實設定檔。將套用於新工作階段。',

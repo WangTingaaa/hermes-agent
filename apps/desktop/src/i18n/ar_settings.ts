@@ -16,8 +16,8 @@ export const arSettings = {
   },
   settings: {
     connections: {
-      updateAllConfirmTitle: 'تحديث Hermes في كل مكان؟',
-      updateAllConfirmDesc: 'يُحدَّث Hermes ويُعاد تشغيله على كل واحد من هذه. تتوقف الأدوار الجارية حتى يعود.',
+      updateAllConfirmTitle: 'تحديث Mira في كل مكان؟',
+      updateAllConfirmDesc: 'يُحدَّث Mira ويُعاد تشغيله على كل واحد من هذه. تتوقف الأدوار الجارية حتى يعود.',
       updateSkippedTargetChanged: 'لم يُحدَّث: يشير الآن إلى عنوان غير الذي أكّدته',
       updateUpToDate: 'محدّث',
       updateAvailableShort: 'يتوفر تحديث',
@@ -197,7 +197,7 @@ export const arSettings = {
       keepSecretPlaceholder: 'اتركه فارغاً للإبقاء عليه',
       editOutdated: 'تغيّر هذا العنصر. أغلقه ثم افتحه مجددًا لتعديل أحدث إصدار.',
       editUnsupported:
-        'لا يمكن لهذا الإصدار من Hermes تعديل العناصر المحفوظة بعد. حدّث Hermes، أو احذف هذا العنصر ثم أضفه من جديد.',
+        'لا يمكن لهذا الإصدار من Mira تعديل العناصر المحفوظة بعد. حدّث Mira، أو احذف هذا العنصر ثم أضفه من جديد.',
       otpField: 'مفتاح المصادقة',
       otpPlaceholder: 'سر Base32 أو رابط otpauth://',
       otpHint: '«مفتاح الإعداد» الذي يعرضه الموقع عند تفعيل المصادقة الثنائية. بحفظه يولّد Mira الرموز بنفسه.',
@@ -314,12 +314,12 @@ export const arSettings = {
       },
       phonePresence: {
         title: 'هذا الحاسوب لإشعارات الهاتف',
-        description: 'ما تخبر به هذه النافذة Hermes عن وجودك هنا. يقرّر مكوّن إشعارات الهاتف ما يفعله بذلك.',
+        description: 'ما تخبر به هذه النافذة Mira عن وجودك هنا. يقرّر مكوّن إشعارات الهاتف ما يفعله بذلك.',
         unsupported: 'لا تتأثر إشعارات الهاتف بنشاطك على هذه الواجهة الخلفية.',
         disconnected: 'غير متصل.',
-        watchingComputer: (time: string) => `ما دامت محادثة مفتوحة في هذه النافذة، يُبلَّغ Hermes بآخر مرة استخدمت فيها هذا الحاسوب. آخر إدخال قبل ${time}.`,
-        watchingWindow: (time: string) => `ما دامت محادثة مفتوحة في هذه النافذة، يُبلَّغ Hermes بآخر مرة استخدمت فيها هذه النافذة. آخر إدخال قبل ${time}.`,
-        watchingWindowNoInput: 'ما دامت محادثة مفتوحة في هذه النافذة، يُبلَّغ Hermes بآخر مرة استخدمت فيها هذه النافذة. لم يُرصَد أي إدخال بعد.'
+        watchingComputer: (time: string) => `ما دامت محادثة مفتوحة في هذه النافذة، يُبلَّغ Mira بآخر مرة استخدمت فيها هذا الحاسوب. آخر إدخال قبل ${time}.`,
+        watchingWindow: (time: string) => `ما دامت محادثة مفتوحة في هذه النافذة، يُبلَّغ Mira بآخر مرة استخدمت فيها هذه النافذة. آخر إدخال قبل ${time}.`,
+        watchingWindowNoInput: 'ما دامت محادثة مفتوحة في هذه النافذة، يُبلَّغ Mira بآخر مرة استخدمت فيها هذه النافذة. لم يُرصَد أي إدخال بعد.'
       },
       test: 'إرسال إشعار تجريبي',
       testTitle: 'Mira',
@@ -429,7 +429,7 @@ export const arSettings = {
       reactionsDesc: 'تفاعلات إيموجي بأسلوب iMessage — تفاعل مع الرسائل، ويمكن لـ Mira التفاعل مع رسائلك.',
       tipsTitle: 'نصائح داخل التطبيق',
       tipsDesc:
-        'نصائح تظهر أحيانًا من التطبيق وHermes. تظهر كل نصيحة مرة واحدة. تُعطّل تلقائيًا بعد أول 30 يومًا من الاستخدام، ويمكنك تفعيلها مجددًا.',
+        'نصائح تظهر أحيانًا من التطبيق وMira. تظهر كل نصيحة مرة واحدة. تُعطّل تلقائيًا بعد أول 30 يومًا من الاستخدام، ويمكنك تفعيلها مجددًا.',
       tipsReset: count => `إظهار ${count} نصيحة مرة أخرى`,
       toursTitle: 'جولات إرشادية',
       toursDesc:
@@ -634,12 +634,12 @@ export const arSettings = {
       'tts.xai.sampleRate': 'معدل عينة الصوت بالهرتز. الأعلى = جودة أفضل وملفات أكبر.',
       'tts.xai.speed': 'سرعة التشغيل. 0.7 = أبطأ، 1.0 = عادية، 1.5 = أسرع.',
       'voice.gptLive.instructions':
-        'جمل إضافية لشخصية الصوت المباشر (النبرة والسرعة واللغة). يحتفظ Hermes بموجّه النظام الخاص به.',
+        'جمل إضافية لشخصية الصوت المباشر (النبرة والسرعة واللغة). يحتفظ Mira بموجّه النظام الخاص به.',
       'voice.gptLive.model':
         'نموذج الصوت المباشر من OpenAI. اتركه فارغًا لاستخدام gpt-live-1.2 مع أرصدة Nous وgpt-live-1.1 مع مفتاح OpenAI API؛ يستخدم تسجيل الدخول عبر ChatGPT نموذجه الخاص دائمًا. gpt-live-1 متوقف.',
       'voice.gptLive.voice': 'الصوت المستخدم في وضع GPT-Live. تُقبل معرّفات الأصوات المخصصة.',
       'voice.voiceChatMode':
-        'يختار «تلقائي» أول صوت مباشر أدناه يمكنه البدء (GPT-Live ثم Grok Voice ثم Gemini Live)، وإلا فالوضع المتسلسل. يحوّل الوضع المتسلسل كلامك إلى نص لـ Hermes ثم يقرأ الرد بصوت عالٍ عبر المزوّدين أدناه. تتحدث GPT-Live وGrok Voice وGemini Live عبر نموذج صوت مباشر واحد يسلّم المهام الفعلية إلى Hermes. يعمل GPT-Live بتسجيل دخول ChatGPT أو بمفتاح OpenAI API (0.05 دولار للدقيقة لطبقة الصوت)، وGrok Voice بتسجيل دخول SuperGrok / X Premium+ أو بمفتاح xAI API، وGemini Live بمفتاح Gemini API؛ وتحدد الحسابات أدناه ما يستخدمه كل منها. لا يُستخدم ElevenLabs Realtime إلا إذا اخترته: يعمل بمفتاح ElevenLabs API ورصيد خطتك (0.08 دولار للدقيقة إضافةً إلى رموز النموذج).',
+        'يختار «تلقائي» أول صوت مباشر أدناه يمكنه البدء (GPT-Live ثم Grok Voice ثم Gemini Live)، وإلا فالوضع المتسلسل. يحوّل الوضع المتسلسل كلامك إلى نص لـ Mira ثم يقرأ الرد بصوت عالٍ عبر المزوّدين أدناه. تتحدث GPT-Live وGrok Voice وGemini Live عبر نموذج صوت مباشر واحد يسلّم المهام الفعلية إلى Mira. يعمل GPT-Live بتسجيل دخول ChatGPT أو بمفتاح OpenAI API (0.05 دولار للدقيقة لطبقة الصوت)، وGrok Voice بتسجيل دخول SuperGrok / X Premium+ أو بمفتاح xAI API، وGemini Live بمفتاح Gemini API؛ وتحدد الحسابات أدناه ما يستخدمه كل منها. لا يُستخدم ElevenLabs Realtime إلا إذا اخترته: يعمل بمفتاح ElevenLabs API ورصيد خطتك (0.08 دولار للدقيقة إضافةً إلى رموز النموذج).',
       model: 'يستخدم في المحادثات الجديدة ما لم تختر نموذجاً مختلفاً من محرر الرسائل.',
       modelContextLength: 'اتركه 0 لاستخدام نافذة السياق المكتشفة للنموذج المحدد.',
       fallbackProviders: 'إدخالات احتياطية بصيغة provider:model لتجربتها إذا فشل النموذج الافتراضي.',
@@ -669,19 +669,19 @@ export const arSettings = {
       'auxiliary.compression.timeout':
         'عدد الثواني لانتظار نموذج الضغط المساعد في كل استدعاء (الافتراضي 120). ارفعه للنماذج المحلية البطيئة.',
       'voice.autoTts': 'ينطق ردود المساعد تلقائياً.',
-      'voice.instructions': 'كيف يتحدث Hermes معك في كل محادثة صوتية، بكلماتك أنت (اللغة، مستوى التفصيل، النطق). تُرسل مع كل دور منطوق وتُضاف إلى شخصية GPT-Live؛ لا تراها الرسائل المكتوبة.',
+      'voice.instructions': 'كيف يتحدث Mira معك في كل محادثة صوتية، بكلماتك أنت (اللغة، مستوى التفصيل، النطق). تُرسل مع كل دور منطوق وتُضاف إلى شخصية GPT-Live؛ لا تراها الرسائل المكتوبة.',
       'voice.conciseResponses': 'يطلب بضع جمل قصيرة سهلة النطق (بلا جداول أو كتل شيفرة) عندما تُقرأ الإجابة بصوت عالٍ. أوقفه لمعاملة الإملاء الصوتي كإدخال مكتوب.',
       'voice.greeting': 'يقول الصوت المباشر تحية قصيرة («مرحبًا، كيف أساعدك؟») فور اتصال المكالمة.',
       'voice.grokLive.model': 'نموذج الصوت الفوري من xAI المستخدم في المحادثة الصوتية المباشرة.',
       'voice.grokLive.voice': 'الصوت المستخدم لوضع Grok Voice.',
-      'voice.grokLive.instructions': 'جمل إضافية لشخصية Grok Voice (النبرة والسرعة واللغة). يحتفظ Hermes بموجه النظام الخاص به.',
+      'voice.grokLive.instructions': 'جمل إضافية لشخصية Grok Voice (النبرة والسرعة واللغة). يحتفظ Mira بموجه النظام الخاص به.',
       'voice.elevenlabsLive.model': 'نموذج ElevenLabs Realtime: ‏Mini الأسرع والأرخص، وMax يفكّر قبل أن يجيب.',
       'voice.elevenlabsLive.voice': 'الصوت لوضع ElevenLabs Realtime (اسم صوت من ElevenLabs Realtime).',
-      'voice.elevenlabsLive.instructions': 'جمل إضافية لشخصية صوت ElevenLabs (النبرة والسرعة واللغة). يحتفظ Hermes بموجّه النظام الخاص به.',
+      'voice.elevenlabsLive.instructions': 'جمل إضافية لشخصية صوت ElevenLabs (النبرة والسرعة واللغة). يحتفظ Mira بموجّه النظام الخاص به.',
       'voice.geminiLive.model': 'نموذج الصوت الأصلي لـ Gemini Live المستخدم في المحادثة الصوتية المباشرة.',
       'voice.geminiLive.voice': 'الصوت المستخدم لوضع Gemini Live.',
       'voice.geminiLive.instructions':
-        'جمل إضافية لشخصية الصوت في Gemini Live (النبرة والسرعة واللغة). يحتفظ Hermes بموجه النظام الخاص به.',
+        'جمل إضافية لشخصية الصوت في Gemini Live (النبرة والسرعة واللغة). يحتفظ Mira بموجه النظام الخاص به.',
       'voice.geminiLive.googleSearch': 'يسمح لـ Gemini Live بالاستناد إلى بحث Google في الإجابات الصوتية السريعة.',
       'voice.geminiLive.turnDetection': 'حساسية اكتشاف النشاط الصوتي لأدوار Gemini Live.',
       'tts.xai.voiceId': 'معرف صوت xAI مثل eve أو معرف صوت مخصص.',
@@ -697,7 +697,7 @@ export const arSettings = {
       updates: 'التحديثات',
       channel: arUpdateChannel,
       prestageTitle: 'تحضير التحديثات في الخلفية',
-      prestageDesc: 'تنزيل تحديثات التطبيق وتجهيزها أثناء تشغيل Hermes لتسريع إعادة التشغيل خلال ثوانٍ.',
+      prestageDesc: 'تنزيل تحديثات التطبيق وتجهيزها أثناء تشغيل Mira لتسريع إعادة التشغيل خلال ثوانٍ.',
       prestageFailed: 'تعذر حفظ إعداد تحضير التحديثات في الخلفية'
     },
 
@@ -772,8 +772,8 @@ export const arSettings = {
       active: 'الاختصار مفعّل.',
       takenBy: 'يستخدم تطبيق آخر هذا الاختصار — اختر اختصارا مختلفا.',
       invalidShortcut: 'ليس اختصارا صالحا. أضف مفتاح تعديل واحدا على الأقل.',
-      ask: 'اسأل Hermes…',
-      disconnected: 'غير متصل. افتح Hermes لإعادة الاتصال.',
+      ask: 'اسأل Mira…',
+      disconnected: 'غير متصل. افتح Mira لإعادة الاتصال.',
       sendTo: 'إرسال إلى',
       targetSession: 'الجلسة المستهدفة',
       currentChat: 'المحادثة الحالية',
@@ -788,7 +788,7 @@ export const arSettings = {
       windowRemove: 'إزالة النافذة',
       windowCaptureFailed: 'تلك النافذة مغلقة أو تعذر التقاطها. لم يُرفق شيء.',
       windowExpired: 'قائمة النوافذ قديمة. ابحث مرة أخرى.',
-      windowPermission: 'اسمح لـ Hermes بتسجيل الشاشة لالتقاط نافذة تطبيق آخر.',
+      windowPermission: 'اسمح لـ Mira بتسجيل الشاشة لالتقاط نافذة تطبيق آخر.',
       windowOwnerUnavailable: 'تعذّر تحديد التطبيق المالك لهذه النوافذ. اختر نافذة في تطبيق آخر.',
       windowX11FrameUnavailable: 'تعذّر التحقّق من إطارات نوافذ X11. استخدم مدير نوافذ يخصّص إطارًا لكل نافذة أو أرسل النص فقط.',
       windowX11Unavailable: 'تعذّر عرض النوافذ. تأكد من تشغيل X11 أو XWayland وتثبيت xprop وxwininfo.',
@@ -957,7 +957,7 @@ export const arSettings = {
       empty: 'لا يوجد شيء مضبوط في هذه الفئة بعد.',
       customTitle: 'مفاتيح مخصصة',
       customHint:
-        'متغيرات بيئة في ملف .env لا يعرّفها Hermes بنفسه. استخدمها للمهارات أو السكربتات أو خوادم MCP أو أدواتك الخاصة.',
+        'متغيرات بيئة في ملف .env لا يعرّفها Mira بنفسه. استخدمها للمهارات أو السكربتات أو خوادم MCP أو أدواتك الخاصة.',
       addCustomKey: 'إضافة مفتاح مخصص',
       customKeyName: 'اسم المتغير',
       customKeyNamePlaceholder: 'مثال: MY_SERVICE_API_KEY',
@@ -1147,7 +1147,7 @@ export const arSettings = {
       signOutLocal: 'تسجيل الخروج على هذا الجهاز',
       disconnectAccount: 'فصل الحساب',
       signOutConfirm: 'ستبقى الأجهزة الأخرى المسجّل دخولها إلى هذا الحساب متصلة.',
-      disconnectConfirm: 'سيؤدي هذا إلى إلغاء وصول Hermes لدى المزوّد وإزالة بيانات الاعتماد على هذا الجهاز.',
+      disconnectConfirm: 'سيؤدي هذا إلى إلغاء وصول Mira لدى المزوّد وإزالة بيانات الاعتماد على هذا الجهاز.',
       failedRemove: provider => `تعذّرت إزالة ${provider}`,
       noProviderKeys: 'لا توجد مفاتيح API متاحة للمزودين.',
       searchKeys: 'البحث عن مزوّدين...',
@@ -1188,7 +1188,7 @@ export const arSettings = {
     backup: {
       sourceChanged: 'تغيّر عنوان المصدر أو تعذّر التحقق منه. ابدأ من جديد لتأكيد المصدر قبل النقل.',
       allowAccessTitle: 'السماح بالوصول إلى أجهزة Hermes Cloud الخاصة بك',
-      allowAccessHelp: 'أنت مسجّل الدخول إلى Nous Portal. اسمح لـ Hermes هذا مرة واحدة بفتح أجهزة Hermes Cloud الخاصة بك، وستظهر هنا.',
+      allowAccessHelp: 'أنت مسجّل الدخول إلى Nous Portal. اسمح لـ Mira هذا مرة واحدة بفتح أجهزة Hermes Cloud الخاصة بك، وستظهر هنا.',
       allowAccess: 'السماح بالوصول إلى أجهزة Hermes Cloud الخاصة بك',
       machinesNotListed: 'تعذّر عرض أجهزتك السحابية حتى الآن.',
       newAgentTitle: 'جهاز سحابي جديد',
@@ -1199,6 +1199,7 @@ export const arSettings = {
         'الوكلاء أنفسهم في كل مكان: سطح المكتب والويب والجوال تتصل كلها بمكان واحد.',
         'يبقى حاسوبك كما هو: هذا ينسخ وكلاءك ولا ينقلهم بعيدًا.'
       ],
+      uploadNotice: 'سيتم رفع ملفات الوكلاء المحددين وسجل المحادثات ومفاتيح API إلى Hermes Cloud التي تديرها Nous Research. ستبقى جلسات تسجيل الدخول على هذا الجهاز.',
       agentsTitle: 'الوكلاء المراد نسخهم',
       collision: (cloud, name) => `لدى ${cloud} وكيل باسم ${name} بالفعل. اختر اسمًا جديدًا لهذا الوكيل.`,
       invalidName: 'استخدم أحرفًا لاتينية صغيرة وأرقامًا و- و_ (وليس «default»).',
@@ -1214,9 +1215,9 @@ export const arSettings = {
     toolsets: {
       browserRealProfile: {
         unavailable:
-          'غير متاح: لا يحتوي الجهاز الذي يشغّل Hermes على Chrome أو Edge أو Brave أو Chromium كمتصفح افتراضي، فلا يوجد ملف تعريف لنسخه. وكلاء السحابة لا يملكون واحدًا أبدًا.',
+          'غير متاح: لا يحتوي الجهاز الذي يشغّل Mira على Chrome أو Edge أو Brave أو Chromium كمتصفح افتراضي، فلا يوجد ملف تعريف لنسخه. وكلاء السحابة لا يملكون واحدًا أبدًا.',
         unavailableNoProfile:
-          'غير متاح بعد: لم يُفتح المتصفح الافتراضي على الجهاز الذي يشغّل Hermes من قبل، لذا لا يوجد ملف تعريف لنسخه. افتحه مرة واحدة لإنشاء ملف تعريف، ثم عُد إلى هنا.',
+          'غير متاح بعد: لم يُفتح المتصفح الافتراضي على الجهاز الذي يشغّل Mira من قبل، لذا لا يوجد ملف تعريف لنسخه. افتحه مرة واحدة لإنشاء ملف تعريف، ثم عُد إلى هنا.',
         reimportSignins: 'إعادة استيراد تسجيلات الدخول',
         signinsImportedTitle: 'تسجيلات الدخول في المتصفح المدمج',
         signinsImported: count =>

@@ -1,8 +1,9 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render as renderUi, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
+import { I18nProvider } from '@/i18n'
 import { en } from '@/i18n/en'
 import { $artifactRegistry, upsertArtifact } from '@/store/artifacts'
 import { $cronJobs } from '@/store/cron'
@@ -24,7 +25,6 @@ import type { SessionInfo } from '@/types/hermes'
 
 import { ComposerModelRow } from '../chat/composer/controls'
 import type { ChatBarState } from '../chat/composer/types'
-import { $artworkChoice, installArtworkAttributes } from '../redesign/artwork'
 
 import { DeveloperViewOffer } from './developer-view-offer'
 import { discoveryCopy } from './discovery-copy'
@@ -33,6 +33,10 @@ import { HeldExchange } from './held-exchange'
 import { NotificationBell } from './notification-tray'
 import { SplashCoveredRoutes } from './splash-layer'
 import { LandingGreeting } from './starter-ideas'
+
+const render = (ui: Parameters<typeof renderUi>[0]) => renderUi(ui, {
+  wrapper: ({ children }) => <I18nProvider configClient={null} initialLocale="en">{children}</I18nProvider>
+})
 
 const copy = firstTimeCopy('en')
 const tray = discoveryCopy('en').tray
@@ -111,7 +115,6 @@ beforeEach(() => {
   $firstTimeSplashPlace.set(null)
   $newVersionReady.set(false)
   $portalAccent.set('blue')
-  $artworkChoice.set(null)
   $visitorAccess.set({ kind: 'open' })
   $signInFailed.set(false)
   takeHeldPrompt()
@@ -330,9 +333,8 @@ describe('the first-time splash in the shell', () => {
     await vi.waitFor(() => expect(next.ownerDocument.activeElement).toBe(next))
   })
 
-  it('makes it yours: auto, light or dark, and the artworks, as radio groups that change the app at once', () => {
+  it('makes it yours: theme modes and a local photo picker', () => {
     window.localStorage.setItem('hermes-boot-color-scheme', 'dark')
-    const disposeArtwork = installArtworkAttributes(window.document.createElement('html'))
     renderShell()
     settle([])
     fireEvent.click(screen.getByRole('button', { name: copy.splash.style.action }))
@@ -359,25 +361,7 @@ describe('the first-time splash in the shell', () => {
     expect(window.localStorage.getItem('hermes.desktop.portalDensity.v1')).toBe('compact')
     fireEvent.click(within(spacing).getByRole('radio', { name: 'Comfortable' }))
 
-    const artworks = screen.getByRole('group', { name: copy.splash.theme.artwork.title })
-    expect(within(artworks).getAllByRole('radio')).toHaveLength(11)
-    fireEvent.click(within(artworks).getByRole('radio', { name: 'No background' }))
-    expect($artworkChoice.get()).toBe('none')
-
-    fireEvent.click(within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.karborn }))
-    expect($artworkChoice.get()).toBe('karborn')
-    expect(
-      (within(artworks).getByRole('radio', { name: copy.splash.theme.artwork.names.karborn }) as HTMLInputElement)
-        .checked
-    ).toBe(true)
-    expect(within(artworks).getByText(copy.splash.theme.artwork.selected)).toBeTruthy()
-
-    // Light offers only what it draws (+ No background).
-    fireEvent.click(within(mode).getByRole('radio', { name: en.settings.modeOptions.light.label }))
-    expect(
-      within(screen.getByRole('group', { name: copy.splash.theme.artwork.title })).getAllByRole('radio')
-    ).toHaveLength(3)
-    disposeArtwork()
+    expect(screen.getByRole('button', { name: 'Choose photo' })).toBeTruthy()
   })
 
   it('has no ×: Escape and any nav click close it, and it stays closed', () => {
@@ -542,7 +526,7 @@ describe('a newcomer’s landing as they settle in (Onboarding 03)', () => {
     $guidanceLedger.set({ renameSplash: 'not_applicable' })
     const { container } = renderLanding()
 
-    expect(heading()).toBe('Welcome to Hermes Agent')
+    expect(heading()).toBe('Welcome to Mira Agent')
     expect(screen.getByText('What would you like your agent to work on?')).toBeTruthy()
     // The retired eyebrow would be a redundant third line: the name is the heading's own last words.
     expect(container.querySelector('.discovery-welcome-eyebrow')).toBeNull()

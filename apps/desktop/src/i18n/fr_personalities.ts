@@ -28,5 +28,5 @@ export const frPersonalities: PersonalitiesTranslations = {
   deleteTitle: name => `Supprimer la personnalité ${name} ?`,
   deleteDescription: 'Si elle est sélectionnée, les nouvelles discussions repartent sans personnalité.',
   deleteUnsupported:
-    'Cet agent ne peut pas supprimer de personnalités ici : son Hermes est plus ancien, ou un gestionnaire de paquets gère sa configuration. Retirez l’entrée là où sa configuration est conservée.'
+    'Cet agent ne peut pas supprimer de personnalités ici : son Mira est plus ancien, ou un gestionnaire de paquets gère sa configuration. Retirez l’entrée là où sa configuration est conservée.'
 }

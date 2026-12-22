@@ -179,7 +179,7 @@ export const ruOverrides = {
     },
     configIssues: {
       title: 'Проблемы в config.yaml',
-      message: (count: number) => `Hermes нашёл в config.yaml проблем: ${count}. Эти настройки могут игнорироваться, пока их не исправят.`
+      message: (count: number) => `Mira нашёл в config.yaml проблем: ${count}. Эти настройки могут игнорироваться, пока их не исправят.`
     },
     errors: {
       elevenLabsNeedsKey: 'Для STT ElevenLabs нужен ELEVENLABS_API_KEY.',
@@ -196,12 +196,12 @@ export const ruOverrides = {
           : `Сервер вернул ошибку (${status}). Попробуйте ещё раз.`,
       openaiRejectedApiKey: 'OpenAI отклонил API-ключ.',
       openaiTtsNeedsKey: 'Для TTS OpenAI нужен VOICE_TOOLS_OPENAI_KEY или OPENAI_API_KEY.',
-      gatewayNoReply: 'Hermes слишком долго не отвечает. Возможно, он занят; повторите через минуту.',
-      gatewayDisconnected: 'Соединение с Hermes потеряно. Оно восстановится само; повторите через минуту.',
-      gatewayConnectionChanged: 'Hermes переподключился во время операции. Повторите.',
-      gatewayNotConnected: 'Hermes ещё не подключён. Повторите через минуту.',
-      gatewayUnreachable: 'Hermes недоступен. Убедитесь, что он запущен, и повторите.',
-      gatewayRestarting: 'Hermes перезапускается. Повторите через минуту.'
+      gatewayNoReply: 'Mira слишком долго не отвечает. Возможно, он занят; повторите через минуту.',
+      gatewayDisconnected: 'Соединение с Mira потеряно. Оно восстановится само; повторите через минуту.',
+      gatewayConnectionChanged: 'Mira переподключился во время операции. Повторите.',
+      gatewayNotConnected: 'Mira ещё не подключён. Повторите через минуту.',
+      gatewayUnreachable: 'Mira недоступен. Убедитесь, что он запущен, и повторите.',
+      gatewayRestarting: 'Mira перезапускается. Повторите через минуту.'
     },
     voice: {
       configureSpeechToText: 'Настройте распознавание речи, чтобы использовать голосовой режим.',
@@ -228,7 +228,7 @@ export const ruOverrides = {
       ackDefault: 'Секунду.',
       ackSteer: 'Понял, добавлю.',
       ackWeb: 'Сейчас проверю.',
-      promptApproval: what => `Hermes хочет ${what}. Продолжить? Скажите да или нет.`,
+      promptApproval: what => `Mira хочет ${what}. Продолжить? Скажите да или нет.`,
       promptChoices: list => `Варианты: ${list}.`,
       fullAnswerInChat: 'Полный ответ — в чате.',
       progressCode: 'Всё ещё работаю, разбираюсь в деталях.',
@@ -255,7 +255,7 @@ export const ruOverrides = {
       liveEndedSessionLimit: 'Живой голосовой звонок достиг 10-минутного лимита сервиса.',
       liveCallAgain: 'Позвонить снова',
       liveError: 'Живой голос',
-      liveDelegationFailed: 'Не удалось передать запрос Hermes',
+      liveDelegationFailed: 'Не удалось передать запрос Mira',
       liveUnavailable: reason =>
         `Живой голосовой чат недоступен: ${reason}. Вместо него используется распознавание речи.`
     },
@@ -926,12 +926,12 @@ export const ruOverrides = {
       'stt.streaming':
         'Показывает текст, пока вы говорите (OpenAI, xAI, ElevenLabs). При любой ошибке используется запись.',
       'voice.gptLive.instructions':
-        'Дополнительные предложения для персоны живого голоса (тон, темп, язык). Hermes сохраняет свой системный промпт.',
+        'Дополнительные предложения для персоны живого голоса (тон, темп, язык). Mira сохраняет свой системный промпт.',
       'voice.gptLive.model':
         'Живая голосовая модель OpenAI. Оставьте пустым, чтобы использовать gpt-live-1.2 на кредитах Nous и gpt-live-1.1 с ключом API OpenAI; вход через ChatGPT всегда использует собственную модель. gpt-live-1 устарела.',
       'voice.gptLive.voice': 'Голос для режима GPT-Live. Можно указать ID собственного голоса.',
       'voice.voiceChatMode':
-        '«Авто» выбирает первый живой голос ниже, который может запуститься (GPT-Live, затем Grok Voice, затем Gemini Live), иначе — цепочку. Цепочка превращает вашу речь в текст для Hermes, а ответ зачитывает через провайдеров ниже. GPT-Live, Grok Voice и Gemini Live разговаривают через одну живую голосовую модель, которая передаёт настоящие задачи Hermes. GPT-Live работает по входу ChatGPT или по API-ключу OpenAI ($0.05 в минуту за голосовой слой), Grok Voice — по входу SuperGrok / X Premium+ или по API-ключу xAI, Gemini Live — по API-ключу Gemini; аккаунты ниже определяют, что использует каждый. ElevenLabs Realtime включается только вручную: он использует ваш API-ключ ElevenLabs и кредиты плана ($0.08 в минуту плюс токены модели).',
+        '«Авто» выбирает первый живой голос ниже, который может запуститься (GPT-Live, затем Grok Voice, затем Gemini Live), иначе — цепочку. Цепочка превращает вашу речь в текст для Mira, а ответ зачитывает через провайдеров ниже. GPT-Live, Grok Voice и Gemini Live разговаривают через одну живую голосовую модель, которая передаёт настоящие задачи Mira. GPT-Live работает по входу ChatGPT или по API-ключу OpenAI ($0.05 в минуту за голосовой слой), Grok Voice — по входу SuperGrok / X Premium+ или по API-ключу xAI, Gemini Live — по API-ключу Gemini; аккаунты ниже определяют, что использует каждый. ElevenLabs Realtime включается только вручную: он использует ваш API-ключ ElevenLabs и кредиты плана ($0.08 в минуту плюс токены модели).',
       model: 'Используется для новых чатов, если вы не выберете другую модель в композере.',
       modelContextLength: 'Оставьте 0, чтобы использовать обнаруженное окно контекста выбранной модели.',
       fallbackProviders:
@@ -1163,8 +1163,8 @@ export const ruOverrides = {
       active: 'Горячий ключ активен.',
       takenBy: 'Это сочетание уже занято другим приложением — выберите другое.',
       invalidShortcut: 'Некорректное сочетание. Включите хотя бы одну модифицирующую клавишу.',
-      ask: 'Спросите Hermes…',
-      disconnected: 'Нет подключения. Откройте Hermes, чтобы подключиться снова.',
+      ask: 'Спросите Mira…',
+      disconnected: 'Нет подключения. Откройте Mira, чтобы подключиться снова.',
       sendTo: 'Куда отправить',
       targetSession: 'Целевой сеанс',
       currentChat: 'Текущий чат',
@@ -1179,7 +1179,7 @@ export const ruOverrides = {
       windowRemove: 'Убрать окно',
       windowCaptureFailed: 'Это окно закрыто или его не удалось снять. Ничего не прикреплено.',
       windowExpired: 'Список окон устарел. Повторите поиск.',
-      windowPermission: 'Разрешите Hermes запись экрана, чтобы снимать окно другого приложения.',
+      windowPermission: 'Разрешите Mira запись экрана, чтобы снимать окно другого приложения.',
       windowOwnerUnavailable: 'Не удалось определить, какому приложению принадлежат окна. Попробуйте окно другого приложения.',
       windowX11FrameUnavailable: 'Не удалось проверить рамки окон X11. Используйте оконный менеджер с отдельной рамкой для каждого окна или отправьте только текст.',
       windowX11Unavailable: 'Не удалось получить список окон. Проверьте, что запущен X11 или XWayland и установлены xprop и xwininfo.',
@@ -1239,7 +1239,7 @@ export const ruOverrides = {
       updateAllConfirmTitle: 'Обновить Mira везде?',
       updateAllConfirmDesc:
         'Mira обновится и перезапустится на каждом из них. Текущие ходы остановятся, пока он не вернётся.',
-      updateSkippedCloud: 'Управляется Mira Cloud',
+      updateSkippedCloud: 'Управляется Hermes Cloud',
       updateSkippedTargetChanged: 'Не обновлено: подключение теперь указывает на другой адрес, а не на подтверждённый',
       updateUpToDate: 'Актуально',
       updateAvailableShort: 'Доступно обновление',
@@ -1247,11 +1247,11 @@ export const ruOverrides = {
       updateAllUnknown: 'Не удалось проверить, остаётся как есть',
       kindLocal: 'Локальный',
       kindRemote: 'Удалённый шлюз',
-      kindCloud: 'Mira Cloud',
+      kindCloud: 'Hermes Cloud',
       kindSsh: 'SSH',
       kindLocalDesc: 'Рантайм Mira, которым управляет это приложение.',
       kindRemoteDesc: 'Шлюз Mira, доступный по HTTP(S) — LAN, Tailscale или интернет.',
-      kindCloudDesc: 'Машина Mira Cloud, которая сохраняется автоматически после входа.',
+      kindCloudDesc: 'Машина Hermes Cloud, которая сохраняется автоматически после входа.',
       kindSshDesc: 'Установка Mira, доступная по SSH.',
       labelTitle: 'Имя',
       labelDesc:
@@ -1272,7 +1272,7 @@ export const ruOverrides = {
       sameBackendHint: label => `Тот же бэкенд, что и «${label}»`,
       localAddHint: 'Локальное недоступно: управляемое локальное соединение уже существует (их всегда только одно).',
       cloudAddHint:
-        'Подсказка: вход в Mira Cloud выше автоматически добавляет ваши машины — эту форму используйте только для ручной регистрации известного URL машины.',
+        'Подсказка: вход в Hermes Cloud выше автоматически добавляет ваши машины — эту форму используйте только для ручной регистрации известного URL машины.',
       save: 'Сохранить соединение',
       saving: 'Сохранение…',
       cancel: 'Отмена',
@@ -1295,10 +1295,10 @@ export const ruOverrides = {
       remoteDesc: 'Подключает это приложение к удалённому бэкенду Mira.',
       remoteAuthHint:
         'Хостинговые шлюзы используют OAuth или логин/пароль; самохостинговые могут использовать токен сессии.',
-      cloudTitle: 'Mira Cloud',
-      cloudDesc: 'Войдите в Mira Cloud один раз и выбирайте агентов из своего аккаунта — без вставки URL.',
+      cloudTitle: 'Hermes Cloud',
+      cloudDesc: 'Войдите в Hermes Cloud один раз и выбирайте агентов из своего аккаунта — без вставки URL.',
       cloudConnectFailed: 'Не удалось подключиться к этому агенту',
-      cloudSignInFailed: 'Не удалось войти в Mira Cloud',
+      cloudSignInFailed: 'Не удалось войти в Hermes Cloud',
       remoteUrlTitle: 'Удалённый URL',
       remoteUrlDesc: 'Базовый URL удалённого бэкенда дашборда. Поддерживаются префиксы пути, например /hermes.',
       probing: 'Проверяем, как аутентифицируется этот шлюз…',
@@ -1402,7 +1402,7 @@ export const ruOverrides = {
     vault: {
       sources: {
         unlockedDesc:
-          'Остаётся разблокированным, пока вы не нажмёте «Заблокировать» или Hermes не завершит работу. Задачи по расписанию и чаты сохраняют доступ. Интерактивные сеансы 1Password могут истечь раньше.',
+          'Остаётся разблокированным, пока вы не нажмёте «Заблокировать» или Mira не завершит работу. Задачи по расписанию и чаты сохраняют доступ. Интерактивные сеансы 1Password могут истечь раньше.',
         lock: 'Заблокировать'
       },
       editAction: 'Изменить сохранённый элемент',
@@ -1415,7 +1415,7 @@ export const ruOverrides = {
       keepSecretPlaceholder: 'Оставьте пустым, чтобы не менять',
       editOutdated: 'Запись изменилась. Закройте и снова откройте её, чтобы изменить последнюю версию.',
       editUnsupported:
-        'Эта версия Hermes пока не умеет изменять сохранённые элементы. Обновите Hermes или удалите элемент и добавьте его заново.'
+        'Эта версия Mira пока не умеет изменять сохранённые элементы. Обновите Mira или удалите элемент и добавьте его заново.'
     },
     keys: {
       loading: 'Загрузка API-ключей и учётных данных…',
@@ -1423,7 +1423,7 @@ export const ruOverrides = {
       empty: 'В этой категории пока ничего не настроено.',
       customTitle: 'Пользовательские ключи',
       customHint:
-        'Переменные окружения в .env, которые Hermes не определяет сам. Используйте их для навыков, скриптов, серверов MCP или собственных инструментов.',
+        'Переменные окружения в .env, которые Mira не определяет сам. Используйте их для навыков, скриптов, серверов MCP или собственных инструментов.',
       addCustomKey: 'Добавить пользовательский ключ',
       customKeyName: 'Имя переменной',
       customKeyNamePlaceholder: 'напр. MY_SERVICE_API_KEY',
@@ -1515,7 +1515,7 @@ export const ruOverrides = {
       signOutLocal: 'Выйти на этом устройстве',
       disconnectAccount: 'Отключить аккаунт',
       signOutConfirm: 'Другие устройства, вошедшие в этот аккаунт, останутся подключёнными.',
-      disconnectConfirm: 'Доступ Hermes у провайдера будет отозван, а учётные данные на этом устройстве удалены.',
+      disconnectConfirm: 'Доступ Mira у провайдера будет отозван, а учётные данные на этом устройстве удалены.',
       failedRemove: provider => `Не удалось удалить ${provider}`,
       noProviderKeys: 'API-ключи провайдеров недоступны.',
       searchKeys: 'Поиск провайдеров…',
@@ -1564,7 +1564,7 @@ export const ruOverrides = {
     backup: {
       sourceChanged: 'Адрес источника изменился или его не удалось проверить. Начните заново, чтобы подтвердить источник перед переносом.',
       allowAccessTitle: 'Разрешить доступ к вашим машинам Hermes Cloud',
-      allowAccessHelp: 'Вы уже вошли в Nous Portal. Один раз разрешите этому Hermes открывать ваши машины Hermes Cloud, и они появятся здесь.',
+      allowAccessHelp: 'Вы уже вошли в Nous Portal. Один раз разрешите этому Mira открывать ваши машины Hermes Cloud, и они появятся здесь.',
       allowAccess: 'Разрешить доступ к вашим машинам Hermes Cloud',
       machinesNotListed: 'Пока не удалось получить список ваших облачных машин.',
       newAgentTitle: 'Новая облачная машина',
@@ -1575,6 +1575,7 @@ export const ruOverrides = {
         'Одни и те же агенты везде: компьютер, веб и телефон обращаются к одному месту.',
         'Компьютер остаётся как есть: агенты копируются, а не переносятся отсюда.'
       ],
+      uploadNotice: 'Файлы, история чатов и ключи API выбранных агентов будут загружены в Hermes Cloud от Nous Research. Сеансы входа останутся на этом устройстве.',
       agentsTitle: 'Агенты для копирования',
       collision: (cloud, name) => `На ${cloud} уже есть агент с именем ${name}. Выберите для этого новое имя.`,
       invalidName: 'Используйте строчные буквы, цифры, - и _ (не «default»).',
@@ -1590,9 +1591,9 @@ export const ruOverrides = {
     toolsets: {
       browserRealProfile: {
         unavailable:
-          'Недоступно: на машине, где работает Hermes, браузером по умолчанию не выбран Chrome, Edge, Brave или Chromium, поэтому копировать нечего. У облачных агентов такого профиля не бывает.',
+          'Недоступно: на машине, где работает Mira, браузером по умолчанию не выбран Chrome, Edge, Brave или Chromium, поэтому копировать нечего. У облачных агентов такого профиля не бывает.',
         unavailableNoProfile:
-          'Пока недоступно: браузер по умолчанию на машине, где работает Hermes, ещё ни разу не открывали, поэтому у него нет профиля для копирования. Откройте его один раз, чтобы создать профиль, и вернитесь.',
+          'Пока недоступно: браузер по умолчанию на машине, где работает Mira, ещё ни разу не открывали, поэтому у него нет профиля для копирования. Откройте его один раз, чтобы создать профиль, и вернитесь.',
         reimportSignins: 'Импортировать входы заново',
         signinsImportedTitle: 'Входы во встроенном браузере',
         signinsImported: count => `Встроенный браузер вошёл с cookie из профиля браузера: ${count}.`,
@@ -2086,7 +2087,7 @@ export const ruOverrides = {
       debugShareReference: 'Идентификатор',
       debugShareFailed: 'Ошибка шаринга отладки',
       debugShareBackendTooOld:
-        'Не отправлено: Hermes, к которому подключено приложение, слишком старый для закрытой отправки отладки. Обновите Hermes на той машине и повторите попытку.',
+        'Не отправлено: Mira, к которому подключено приложение, слишком старый для закрытой отправки отладки. Обновите Mira на той машине и повторите попытку.',
       copyLink: 'Скопировать ссылку',
       linkCopied: 'Ссылка скопирована',
       copyId: 'Скопировать ID',
@@ -2135,14 +2136,14 @@ export const ruOverrides = {
       sectionTitle: 'Доступно для установки',
       badges: { official: 'Официальный', verified: 'Проверенный' },
       notInstalled: 'Не установлен',
-      intro: (name: string) => `${name} — плагин из каталога Hermes. Установка включит его, затем здесь можно ввести учётные данные.`,
+      intro: (name: string) => `${name} — плагин из каталога Mira. Установка включит его, затем здесь можно ввести учётные данные.`,
       disclosure: 'Раскрытие:',
       install: 'Установить',
       installing: 'Установка…',
       installed: (name: string) => `${name} установлен`,
       installedDetail: 'Введите учётные данные, чтобы подключить его.',
       installFailed: (name: string) => `Не удалось установить ${name}`,
-      lazyOff: 'Автоматическая установка плагинов отключена (security.allow_lazy_installs), поэтому Hermes не устанавливает его отсюда.',
+      lazyOff: 'Автоматическая установка плагинов отключена (security.allow_lazy_installs), поэтому Mira не устанавливает его отсюда.',
       runCommand: 'Установите из терминала:',
     },
     search: 'Поиск в сообщениях...',
@@ -2242,7 +2243,7 @@ export const ruOverrides = {
       unlinkFailed: 'Не удалось отвязать аккаунт',
       unlinkConfirmTitle: 'Отвязать этот аккаунт?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} не сможет писать Hermes в ${platform}, пока снова не привяжется.`,
+        `${account} не сможет писать Mira в ${platform}, пока снова не привяжется.`,
       stepOpen: (platform: string) => `1. Отсканируйте код телефоном или откройте бота в ${platform}.`,
       stepSend: '2. Отправьте боту это сообщение с аккаунта, который хотите привязать:',
       open: (platform: string) => `Открыть ${platform}`,
@@ -3021,10 +3022,10 @@ export const ruOverrides = {
     transcribingDictation: 'Расшифровка диктовки',
     voiceControls: 'Голос',
     sessionControls: 'Управление сеансом',
-    voiceEngineGeminiLive: 'Gemini Live (полнодуплексный, делегирует Hermes)',
+    voiceEngineGeminiLive: 'Gemini Live (полнодуплексный, делегирует Mira)',
     voiceEngineLiveNeedsKey: 'GPT-Live: войдите в Nous или ChatGPT либо добавьте API-ключ OpenAI',
     voiceEngineGeminiLiveNeedsKey: 'Gemini Live: добавьте API-ключ Gemini',
-    voiceEngineNotInNous: 'GPT-Live работает через ваш аккаунт Nous (платный доступ), вход в ChatGPT или ключ OpenAI; другие живые голоса — через ваш собственный аккаунт xAI, Google или ElevenLabs. Распознавание речи + голос Hermes работают с Nous.',
+    voiceEngineNotInNous: 'GPT-Live работает через ваш аккаунт Nous (платный доступ), вход в ChatGPT или ключ OpenAI; другие живые голоса — через ваш собственный аккаунт xAI, Google или ElevenLabs. Распознавание речи + голос Mira работают с Nous.',
     voiceAccessDescription: 'Живые голоса работают через вход в подписку, ваш API-ключ или (GPT-Live) аккаунт Nous. В режиме «Авто» сначала используется ваша подписка, затем API-ключ, затем кредиты Nous — каждый, когда предыдущий не может принять звонок.',
     voiceAccessUse: engine => `${engine} работает через`,
     voiceAccessAuto: 'Сначала подписка, потом API-ключ',
@@ -3053,16 +3054,16 @@ export const ruOverrides = {
     voiceAccessNextPinned: 'Следующий звонок: недоступен при этом выборе. Войдите или выберите другой вариант выше.',
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngine: 'Движок голосового чата',
-    voiceEngineChained: 'Распознавание речи + голос Hermes',
+    voiceEngineChained: 'Распознавание речи + голос Mira',
     voiceEngineChainedShort: 'распознавание речи',
     voiceEngineChangeFailed: 'Не удалось сменить движок голосового чата',
-    voiceEngineLive: 'GPT-Live (полнодуплексный, делегирует Hermes)',
+    voiceEngineLive: 'GPT-Live (полнодуплексный, делегирует Mira)',
     voiceEngineLiveShort: 'GPT-Live',
     voiceEngineAuto: 'Авто (лучший живой голос с ключом)',
     voiceEngineAutoPicked: name => `Авто — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (полнодуплексный, делегирует Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (полнодуплексный, делегирует Mira)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: войдите или добавьте API-ключ xAI',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (полнодуплексный, делегирует Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (полнодуплексный, делегирует Mira)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: добавьте API-ключ ElevenLabs',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -3776,7 +3777,7 @@ export const ruOverrides = {
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `Удалённый: ${host}`,
       connectionCloud: host => `Облако: ${host}`,
-      connectionCloudTooltip: host => `Mira Cloud · ${host}`,
+      connectionCloudTooltip: host => `Hermes Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Удалённый · ${host}`,
       backendLabel: version => `бэкенд v${version}`,
@@ -3936,7 +3937,7 @@ export const ruOverrides = {
       'Шлюз, на котором работал этот терминал, удалён, поэтому его нельзя открыть снова. Закройте эту вкладку.',
     terminalGatewayNoShellBody:
       'У этого шлюза нет доступа к оболочке, поэтому терминал нельзя открыть снова. Закройте эту вкладку.',
-    terminalGatewayTooOldBody: 'Hermes на этом шлюзе слишком старый для удалённых терминалов. Обновите там Hermes и откройте новый терминал.',
+    terminalGatewayTooOldBody: 'Mira на этом шлюзе слишком старый для удалённых терминалов. Обновите там Mira и откройте новый терминал.',
     terminalGatewayUnresolvedBody: 'Desktop не смог загрузить сохранённые шлюзы, поэтому этот терминал пока не может открыться. Он откроется, как только они загрузятся.',
     terminalDisconnectedBody:
       'Терминал отключён. Нажмите Enter, чтобы запустить новую оболочку; история прокрутки сохранена.',
@@ -4156,7 +4157,7 @@ export const ruOverrides = {
       reply: 'Ответить',
       replyingTo: author => `Ответ: ${author}`,
       replyTargetUser: 'Вы',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: 'Отменить ответ',
       dismissError: 'Скрыть ошибку',
       ...ruErrorCard,
@@ -4439,7 +4440,7 @@ export const ruOverrides = {
     secretSendFailed: 'Не удалось отправить секрет',
     sudoTitle: 'Пароль администратора',
     sudoDesc:
-      'Проверьте команду перед вводом пароля sudo. Hermes хранит его в памяти и передаёт sudo, а не модели, для этой команды и всех последующих команд sudo в этом сеансе. Вывод команды по-прежнему передаётся модели.',
+      'Проверьте команду перед вводом пароля sudo. Mira хранит его в памяти и передаёт sudo, а не модели, для этой команды и всех последующих команд sudo в этом сеансе. Вывод команды по-прежнему передаётся модели.',
     sudoCommandUnavailable: 'Агент не предоставил команду. Отмените запрос, если не можете проверить её в разговоре.',
     sudoInstallDesc:
       'Mira нужен ваш пароль sudo, чтобы установить пакеты Bot Screen (TigerVNC + Xfce) на хосте шлюза. Он отправляется только на этот хост.',
@@ -4480,7 +4481,7 @@ export const ruOverrides = {
     sttCheckFailed: 'Не удалось проверить, включено ли распознавание речи для этого агента. Попробуйте ещё раз.',
     stopFailed: 'Остановка не удалась',
     stopRetry: 'Повторить',
-    stopHoldNotStored: 'Остановлено, но паузу очереди не удалось сохранить: после перезапуска Hermes сообщения из очереди будут отправлены.',
+    stopHoldNotStored: 'Остановлено, но паузу очереди не удалось сохранить: после перезапуска Mira сообщения из очереди будут отправлены.',
     regenerateFailed: 'Повторная генерация не удалась',
     editFailed: 'Изменение не удалось',
     editTurnUnavailable: 'Этого хода больше нет в истории сервера (возможно, он был сжат).',
@@ -4589,7 +4590,7 @@ export const ruOverrides = {
     mainModel: 'Модель, с которой начинаются новые чаты, и насколько глубоко она думает.',
     behavior: 'Как ваши агенты общаются с вами и что показывают в чате.',
     projectsDiscovery:
-      'Где ваши агенты работают на этом компьютере и какие папки Hermes проверяет на наличие проектов.'
+      'Где ваши агенты работают на этом компьютере и какие папки Mira проверяет на наличие проектов.'
   },
   freeTier: {
     offer: {

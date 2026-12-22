@@ -82,7 +82,7 @@ export const jaOnboarding: TranslationOverrides['onboarding'] = {
   startChatting: '始める',
   docs: provider => `${provider} ドキュメント`,
   cliSignIn: {
-    intro: 'ブラウザでサインインページが開きます。そこで承認すれば、残りは Hermes が行います。',
+    intro: 'ブラウザでサインインページが開きます。そこで承認すれば、残りは Mira が行います。',
     runYourself: 'ターミナルを使う場合は、コマンドを自分で実行',
     starting: 'サインインページを開いています…',
     opened:
@@ -96,10 +96,10 @@ export const jaOnboarding: TranslationOverrides['onboarding'] = {
     accountAddedTitle: 'アカウントを追加しました',
     signedInAgainTitle: 'サインインしました',
     accountAdded: provider =>
-      `${provider} のアカウントをもう 1 つ追加しました。プランの上限に達すると、Hermes は次のアカウントに切り替えます。`,
+      `${provider} のアカウントをもう 1 つ追加しました。プランの上限に達すると、Mira は次のアカウントに切り替えます。`,
     signedInAgain: provider => `${provider} のアカウントに再度サインインしました。`,
     accountsTitle: 'アカウント',
-    accountsIntro: 'Hermes は一度に 1 つのアカウントを使い、プランの上限に達すると次に切り替えます。',
+    accountsIntro: 'Mira は一度に 1 つのアカウントを使い、プランの上限に達すると次に切り替えます。',
     addAccount: provider => `${provider} のアカウントを追加`,
     stateActive: '使用中',
     stateReady: '待機中',
@@ -108,6 +108,6 @@ export const jaOnboarding: TranslationOverrides['onboarding'] = {
     signInAgain: '再度サインイン',
     remove: label => `${label} を削除`,
     removeDetail:
-      'Hermes はこのアカウントの使用をやめ、このコンピューター上のサインイン情報を削除します。アカウント自体は変更されません。'
+      'Mira はこのアカウントの使用をやめ、このコンピューター上のサインイン情報を削除します。アカウント自体は変更されません。'
   }
 }

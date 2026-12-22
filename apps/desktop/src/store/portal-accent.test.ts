@@ -48,10 +48,10 @@ afterEach(() => {
 })
 
 describe('the redesign’s accent', () => {
-  it('starts on the blue, paints a pick on <html> at once, and keeps it for the next visit', async () => {
+  it('starts on Wenjing, paints a pick on <html> at once, and keeps it for the next visit', async () => {
     const first = await load()
     const stop = first.installPortalAccentAttribute()
-    expect(document.documentElement.dataset.portalAccent).toBeUndefined()
+    expect(document.documentElement.dataset.portalAccent).toBe('wenjing')
 
     first.pickPortalAccent('violet')
     expect(document.documentElement.dataset.portalAccent).toBe('violet')
@@ -63,6 +63,10 @@ describe('the redesign’s accent', () => {
 
     second.pickPortalAccent('blue')
     expect(document.documentElement.dataset.portalAccent).toBeUndefined()
+    const third = await load()
+    expect(third.$portalAccent.get()).toBe('blue')
+    third.pickPortalAccent('wenjing')
+    expect((await load()).$portalAccent.get()).toBe('wenjing')
   })
 
   it('is saved where the light / dark mode is: a machine-level preference that moves with the account', async () => {
@@ -78,9 +82,9 @@ describe('the redesign’s accent', () => {
     const stop = first.installPortalAccentAttribute()
     first.$accentPreview.set('#ae77ff')
     expect(root.style.getPropertyValue('--portal-custom-fill')).toBe('#ae77ff')
-    expect(first.$portalAccent.get()).toBe('blue')
+    expect(first.$portalAccent.get()).toBe('wenjing')
     first.$accentPreview.set(null)
-    expect(root.dataset.portalAccent).toBeUndefined()
+    expect(root.dataset.portalAccent).toBe('wenjing')
 
     first.pickPortalAccent('#ae77ff')
     expect((await load()).$portalAccent.get()).toBe('#ae77ff')
@@ -105,10 +109,10 @@ describe('the redesign’s accent', () => {
     stop()
   })
 
-  it('reads a damaged stored value as the blue', async () => {
+  it('reads a damaged stored value as Wenjing', async () => {
     window.localStorage.setItem('hermes.desktop.portalAccent.v1', 'chartreuse')
 
-    expect((await load()).$portalAccent.get()).toBe('blue')
+    expect((await load()).$portalAccent.get()).toBe('wenjing')
   })
 
   it('counts a pick by its colour’s code, behind consent', async () => {
@@ -125,7 +129,7 @@ describe('the redesign’s accent', () => {
   it('counts every one of the eight colours, the bright ones included', async () => {
     await setMetricsGate(captureDesktopMetricsGate, 'on')
 
-    for (const accent of PORTAL_ACCENTS.filter(accent => accent !== 'blue')) {
+    for (const accent of PORTAL_ACCENTS.filter(accent => accent !== 'wenjing')) {
       pickPortalAccent(accent)
       expect(recorded()).toContain(`"ia.theme_pick.color_${accent}|click":1`)
     }

@@ -3,6 +3,8 @@
    skin's foreground (--ui-base) at an alpha, so it is right in both modes and every skin. */
 :root[data-shell='portal'] {
   /* Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. */
+  --portal-raw-wenjing: #10b5c8;
+  --portal-raw-wenjing-ink-light: #006775;
   --portal-raw-blue: #0000f2;
   /* The blue lightened to AA for thin marks (rings, links, counts) on navy. */
   --portal-raw-blue-ink-dark: #8585ff;
@@ -173,6 +175,13 @@
 
 /* The accent picked in "Make it yours" (store/portal-accent.ts). Blue sets no attribute. A block names
    all four: fill, the ink on it, and the brand ink on light and on dark. */
+:root[data-shell='portal'][data-portal-accent='wenjing'] {
+  --portal-raw-accent: var(--portal-raw-wenjing);
+  --portal-raw-accent-on: var(--portal-raw-navy);
+  --portal-raw-accent-ink-light: var(--portal-raw-wenjing-ink-light);
+  --portal-raw-accent-ink-dark: var(--portal-raw-wenjing);
+}
+
 :root[data-shell='portal'][data-portal-accent='violet'] {
   --portal-raw-accent: var(--portal-raw-violet);
   --portal-raw-accent-on: var(--portal-raw-white);

@@ -2,9 +2,9 @@ import type { BackupTransferTranslations } from './types_backup_transfer'
 
 // Settings ▸ Backup & Transfer, composed by en.ts as `settings.backup`.
 export const enBackupTransfer: BackupTransferTranslations = {
-  intro: 'Save this agent to a file, or copy your agents into your Mira Cloud machine.',
+  intro: 'Save a local backup file, or choose agents to upload to Hermes Cloud, a service provided by Nous Research.',
   backupCommand: 'Back up this agent',
-  transferCommand: 'Transfer to Mira Cloud',
+  transferCommand: 'Transfer to Hermes Cloud',
   backupTitle: 'Back up this agent',
   backupHelp:
     'One file with everything: every profile, settings, memory, skills, schedules, chat history and keys. Keep it private.',
@@ -15,14 +15,14 @@ export const enBackupTransfer: BackupTransferTranslations = {
   backupSaved: 'Saved.',
   backupKept: path => `Kept on the agent at ${path}`,
   backupFailed: 'The backup did not finish',
-  transferTitle: 'Transfer to Mira Cloud',
+  transferTitle: 'Transfer to Hermes Cloud',
   transferHelp:
-    'Copy your agents into your Mira Cloud machine. They join the agents already there; nothing there is replaced, and nothing on this computer changes.',
-  signInTitle: 'Sign in to Mira Cloud',
+    'Copy your agents into your Hermes Cloud machine. They join the agents already there; nothing there is replaced, and nothing on this computer changes.',
+  signInTitle: 'Sign in to Hermes Cloud',
   signInHelp: 'Use the Nous account your cloud agents belong to.',
   signIn: 'Sign in',
   allowAccessTitle: 'Allow access to your Hermes Cloud machines',
-  allowAccessHelp: 'You are signed in to Nous Portal. Allow this Hermes to open your Hermes Cloud machines once, and they show here.',
+  allowAccessHelp: 'You are signed in to Nous Portal. Allow Mira to open your Hermes Cloud machines once, and they show here.',
   allowAccess: 'Allow access to your Hermes Cloud machines',
   signInWebappHelp: 'Sign in to Nous Portal under Settings ▸ Providers, then come back here.',
   openProviders: 'Open Providers',
@@ -36,13 +36,14 @@ export const enBackupTransfer: BackupTransferTranslations = {
   newAgentTitle: 'New cloud machine',
   machinesNotListed: 'Your cloud machines could not be listed yet.',
   newAgentHelp: 'Create one in the Nous Portal, then come back here.',
-  pitchTitle: 'Why move to Mira Cloud?',
+  pitchTitle: 'Why move to Hermes Cloud?',
   pitchPoints: [
     'Always on: your agents keep working, answering and running scheduled jobs when this computer is asleep or off.',
     'Seamless on the mobile app: chat with the same agents, history included, from your phone.',
     'Same agents everywhere: Desktop, web and mobile all talk to one place.',
     "Your computer stays as it is: this copies your agents, it doesn't move them away."
   ],
+  uploadNotice: 'Copying uploads the selected agents’ files, chat history and API keys to Hermes Cloud, operated by Nous Research. Account sign-ins stay on this computer.',
   agentsTitle: 'Agents to copy',
   collision: (cloud, name) => `${cloud} already has an agent called ${name}. Pick a new name for this one.`,
   invalidName: 'Use lowercase letters, digits, - and _ (not “default”).',

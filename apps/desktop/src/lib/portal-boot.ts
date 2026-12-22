@@ -1,4 +1,4 @@
-import { installArtworkAttributes } from '../app/redesign/artwork'
+import { installLocalWallpaper } from '../store/local-wallpaper'
 import { installPortalBrowserChrome } from '../app/redesign/browser-chrome'
 import { installLayoutScale } from '../app/redesign/layout-scale'
 import { installPageScrollbarGutter } from '../app/redesign/page-scrollbar-gutter'
@@ -18,8 +18,8 @@ const PORTAL_BOOT_INSTALLERS = [
   installPortalDensityAttribute,
   installPortalReadingWidthAttribute,
   installPortalSidebarStyleAttribute,
-  // The launch's artwork (redesign only), on <html> before the first paint so no other art flashes.
-  installArtworkAttributes,
+  // Local wallpaper is independent of the synced artwork preference.
+  installLocalWallpaper,
   // The web app's own UI scale: the redesign lays out for the room it leaves, as under browser zoom.
   installLayoutScale,
   // The redesign's sheets below wide: CSS lifts the rail into a compact sheet and stands the band down.

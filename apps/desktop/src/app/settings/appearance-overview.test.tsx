@@ -7,6 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '@/i18n'
 import { en } from '@/i18n/en'
 import { $backdrop, setBackdrop } from '@/store/backdrop'
 import { $chatTextScale, CHAT_TEXT_SCALE_PRESETS, setChatTextScale } from '@/store/chat-text-scale'
@@ -18,7 +19,6 @@ import { type ThemeContextValue, ThemeProvider, useTheme } from '@/themes/contex
 
 import { appearanceAdvancedCopy } from './appearance-advanced-copy'
 import { AppearanceOverview } from './appearance-overview'
-import { appearanceOverviewCopy } from './appearance-overview-copy'
 import { appearanceSearchEntries } from './appearance-search'
 import { AppearanceAdvancedSettings } from './appearance-settings'
 import { SETTING_IDS, settingElementId } from './settings-manifest'
@@ -50,16 +50,18 @@ afterEach(() => {
 
 function renderOverview(route = '/settings?tab=config:appearance') {
   return render(
-    <MemoryRouter initialEntries={[route]}>
-      <QueryClientProvider client={new QueryClient()}>
-        <ThemeProvider>
-          <AppearanceOverview
-            advanced={<AppearanceAdvancedSettings />}
-            search={{ isSearching: false, query: '', results: [], setQuery: () => undefined }}
-          />
-        </ThemeProvider>
-      </QueryClientProvider>
-    </MemoryRouter>
+    <I18nProvider configClient={null} initialLocale="en">
+      <MemoryRouter initialEntries={[route]}>
+        <QueryClientProvider client={new QueryClient()}>
+          <ThemeProvider>
+            <AppearanceOverview
+              advanced={<AppearanceAdvancedSettings />}
+              search={{ isSearching: false, query: '', results: [], setQuery: () => undefined }}
+            />
+          </ThemeProvider>
+        </QueryClientProvider>
+      </MemoryRouter>
+    </I18nProvider>
   )
 }
 
@@ -149,7 +151,10 @@ describe('Appearance overview flattened settings', () => {
     const { container } = renderOverview()
 
     for (const entry of appearanceSearchEntries(en, 'en', true)) {
-      expect(container.ownerDocument.getElementById(settingElementId(entry.target.setting!)), entry.label).not.toBeNull()
+      expect(
+        container.ownerDocument.getElementById(settingElementId(entry.target.setting!)),
+        entry.label
+      ).not.toBeNull()
     }
   })
 
@@ -177,14 +182,11 @@ describe('Appearance overview text size', () => {
     const { container } = renderOverview()
     const row = container.ownerDocument.getElementById(settingElementId(SETTING_IDS.appearance.chatTextScale))!
 
-    expect(within(row).getAllByRole('button').map(button => button.textContent)).toEqual([
-      '90%',
-      '100%',
-      '110%',
-      '125%',
-      '150%',
-      '175%'
-    ])
+    expect(
+      within(row)
+        .getAllByRole('button')
+        .map(button => button.textContent)
+    ).toEqual(['90%', '100%', '110%', '125%', '150%', '175%'])
 
     for (const value of CHAT_TEXT_SCALE_PRESETS) {
       fireEvent.click(segment(row, value))
@@ -225,7 +227,9 @@ describe('Appearance overview sidebar view', () => {
 
   it('picks the sidebar look from its pictures, and the line under the title follows the one pointed at', () => {
     const view = renderOverview()
-    const row = view.container.querySelector<HTMLElement>(`[id="${settingElementId(SETTING_IDS.appearance.sidebarStyle)}"]`)!
+    const row = view.container.querySelector<HTMLElement>(
+      `[id="${settingElementId(SETTING_IDS.appearance.sidebarStyle)}"]`
+    )!
     const line = (text: string) => within(row).queryByText(text)
 
     expect(within(row).getByRole('radio', { name: 'Default' })).toHaveProperty('checked', true)
@@ -254,7 +258,7 @@ describe('Appearance overview artwork on a custom skin', () => {
     theme = null
   })
 
-  it('keeps the artwork picker and toggle disabled, then re-enables both when Portal returns', () => {
+  it('opens the local photo picker without changing the skin', () => {
     function Harness() {
       theme = useTheme()
 
@@ -275,30 +279,13 @@ describe('Appearance overview artwork on a custom skin', () => {
         </QueryClientProvider>
       </MemoryRouter>
     )
-    const copy = appearanceOverviewCopy('en')
-
     act(() => theme?.setTheme('noir'))
-
-    const gallery = container.querySelector<HTMLFieldSetElement>('.discovery-artworks')!
-    const radios = Array.from(gallery.querySelectorAll<HTMLInputElement>('input[type="radio"]'))
     const row = container.ownerDocument.getElementById(settingElementId(SETTING_IDS.appearance.artwork))!
-    const artworkSwitch = within(row).getByRole('switch', { name: copy.artwork }) as HTMLButtonElement
+    const input = row.querySelector<HTMLInputElement>('input[type="file"]')!
+    const open = vi.spyOn(input, 'click')
 
+    fireEvent.click(within(row).getByRole('button'))
+    expect(open).toHaveBeenCalledOnce()
     expect(theme?.themeName).toBe('noir')
-    expect(gallery.disabled).toBe(true)
-    expect(radios.length).toBeGreaterThan(0)
-    expect(radios.every(radio => radio.disabled)).toBe(true)
-    expect(artworkSwitch.disabled).toBe(true)
-    expect(within(row).getByText(copy.artworkDisabledNote)).not.toBeNull()
-
-    const switches = within(container).getAllByRole('button', { name: copy.switchToPortal })
-
-    expect(switches).toHaveLength(2)
-    fireEvent.click(switches[0])
-
-    expect(theme?.themeName).toBe('portal')
-    expect(gallery.disabled).toBe(false)
-    expect(radios.every(radio => !radio.disabled)).toBe(true)
-    expect(artworkSwitch.disabled).toBe(false)
   })
 })

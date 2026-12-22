@@ -250,7 +250,7 @@ export const jaOverrides = {
       ackDefault: '少々お待ちください。',
       ackSteer: '了解です、追加します。',
       ackWeb: '今確認します。',
-      promptApproval: what => `Hermesが次を実行しようとしています: ${what}。進めてよいですか？「はい」か「いいえ」で答えてください。`,
+      promptApproval: what => `Miraが次を実行しようとしています: ${what}。進めてよいですか？「はい」か「いいえ」で答えてください。`,
       promptChoices: list => `選択肢: ${list}。`,
       fullAnswerInChat: '詳しい回答はチャットにあります。',
       progressCode: 'まだ作業中です。細かいところを確認しています。',
@@ -1121,7 +1121,7 @@ export const jaOverrides = {
           'ワークスペースのパスが ~ で始まる場合もチャット内でファイルをプレビューできます。'
         ],
         '0.21.5': [
-          'すべてのプロファイルを一つのファイルにバックアップしたり、エージェントを Mira Cloud に移行したりできます。置き換える内容を事前に確認でき、移行後は元に戻せます。',
+          'すべてのプロファイルを一つのファイルにバックアップしたり、エージェントを Hermes Cloud に移行したりできます。置き換える内容を事前に確認でき、移行後は元に戻せます。',
           'プラグインの一括更新と自動更新に対応しました。個別の確認が必要な更新には印が付きます。',
           '前の返信の完了通知が遅れて届くと、次の返信まで完了扱いになる問題を修正しました。',
           '公開用のデバッグレポートには、バージョン、設定キー名、エラー件数などの概要を記載します。共有前にプライバシーに関する説明を確認できます。',
@@ -1556,18 +1556,19 @@ export const jaOverrides = {
     },
     backup: {
       sourceChanged: '転送元のアドレスが変更されたか、確認できませんでした。最初からやり直して、転送前に転送元を確認してください。',
-      allowAccessTitle: 'Mira Cloud マシンへのアクセスを許可',
-      allowAccessHelp: 'Nous Portal にはサインイン済みです。この Mira が Mira Cloud マシンを開くことを一度許可すると、ここに表示されます。',
-      allowAccess: 'Mira Cloud マシンへのアクセスを許可',
+      allowAccessTitle: 'Hermes Cloud マシンへのアクセスを許可',
+      allowAccessHelp: 'Nous Portal にはサインイン済みです。この Mira が Hermes Cloud マシンを開くことを一度許可すると、ここに表示されます。',
+      allowAccess: 'Hermes Cloud マシンへのアクセスを許可',
       machinesNotListed: 'クラウドマシンの一覧をまだ取得できません。',
       newAgentTitle: '新しいクラウドマシン',
-      pitchTitle: 'Mira Cloud に移す理由',
+      pitchTitle: 'Hermes Cloud に移す理由',
       pitchPoints: [
         '常に稼働：このコンピューターがスリープ中や電源オフでも、エージェントは作業し、返信し、ルーチンを実行し続けます。',
         'モバイルアプリでもシームレス：スマホから、履歴も含めて同じエージェントとチャットできます。',
         'どこでも同じエージェント：デスクトップ、Web、モバイルがすべて同じ場所につながります。',
         'このコンピューターはそのまま：エージェントをコピーするだけで、ここから移動はしません。'
       ],
+      uploadNotice: 'コピーすると、選択したエージェントのファイル、チャット履歴、API キーが Nous Research の Hermes Cloud に送信されます。ログイン情報はこの端末に残ります。',
       agentsTitle: 'コピーするエージェント',
       collision: (cloud, name) => `${cloud} にはすでに ${name} という名前のエージェントがあります。このエージェントの新しい名前を選んでください。`,
       invalidName: '小文字、数字、- と _ を使ってください（「default」は不可）。',
@@ -3250,9 +3251,9 @@ export const jaOverrides = {
     }
   },
   updates: {
-    discontinuedTitle: 'このHermesビルドはサポートされていません',
+    discontinuedTitle: 'このMiraビルドはサポートされていません',
     discontinuedBody:
-      'このHermesビルドはサポートが終了し、動作しなくなる可能性があります。アンインストールしてください。データはディスクに残ります。',
+      'このMiraビルドはサポートが終了し、動作しなくなる可能性があります。アンインストールしてください。データはディスクに残ります。',
     channels: { stable: '安定版', canary: '先行版' },
     bundleSwapPending: '再起動して更新を完了',
     bundleSwapPendingDesc:
@@ -3566,7 +3567,7 @@ export const jaOverrides = {
       machineStatus: (machine, status) => `${machine} の状態: ${status}`,
 
       address: 'アドレス',
-      cloudMachine: 'Mira Cloud マシン',
+      cloudMachine: 'Hermes Cloud マシン',
       deviceActions: device => `${device} のデバイス詳細と操作`,
       expandAgentsFor: device => `${device} のエージェントを展開`,
       collapseAgentsFor: device => `${device} のエージェントを折りたたむ`,
@@ -3608,7 +3609,7 @@ export const jaOverrides = {
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `リモート: ${host}`,
       connectionCloud: host => `クラウド: ${host}`,
-      connectionCloudTooltip: host => `Mira Cloud · ${host}`,
+      connectionCloudTooltip: host => `Hermes Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Remote · ${host}`,
       backendLabel: version => `バックエンド v${version}`,

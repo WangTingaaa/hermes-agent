@@ -1,8 +1,6 @@
-import { act, cleanup, fireEvent, render } from '@testing-library/react'
+import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { $artworkChoice } from '@/app/redesign/artwork'
-import { appearanceOverviewCopy } from '@/app/settings/appearance-overview-copy'
 import { $activeGatewayProfile } from '@/store/profile'
 import { $connection } from '@/store/session'
 import { $shellChoice } from '@/store/shell-variant'
@@ -75,7 +73,7 @@ it('follows a highlight preview and restores the committed skin on clear', () =>
   expect(window.document.documentElement.hasAttribute('data-custom-skin')).toBe(false)
 })
 
-it('keeps the Portal artwork gallery visible but disabled on a non-Portal skin', async () => {
+it('allows local photo selection across Portal skins', async () => {
   const { MakeItYours } = await import('@/app/discovery/make-it-yours')
   $shellChoice.set(true)
 
@@ -91,33 +89,12 @@ it('keeps the Portal artwork gallery visible but disabled on a non-Portal skin',
     </ThemeProvider>
   )
 
-  const gallery = () => container.querySelector<HTMLFieldSetElement>('.discovery-artworks')
-  const radios = () => Array.from(gallery()?.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? [])
-  const copy = appearanceOverviewCopy('en')
-
-  expect(gallery()).not.toBeNull()
-  expect(gallery()!.disabled).toBe(false)
-  expect(container.textContent).not.toContain(copy.artworkDisabledNote)
-
-  for (const skin of ['noir', 'everforest']) {
+  for (const skin of ['portal', 'noir', 'everforest']) {
     act(() => seen?.setTheme(skin))
-
-    expect(gallery()).not.toBeNull()
-    expect(gallery()!.disabled).toBe(true)
-    expect(gallery()!.getAttribute('data-disabled')).toBe('true')
-    expect(container.textContent).toContain(copy.artworkDisabledNote)
-    expect(radios().length).toBeGreaterThan(1)
-    expect(radios().every(radio => radio.disabled)).toBe(true)
+    expect(container.querySelector<HTMLInputElement>('input[type="file"]')?.disabled).toBe(false)
+    expect(seen?.themeName).toBe(skin)
   }
 
-  const before = $artworkChoice.get()
-  fireEvent.click(radios()[1])
-  expect($artworkChoice.get()).toBe(before)
-
-  fireEvent.click(container.querySelector<HTMLButtonElement>('.discovery-artworks-reset')!)
-  expect(seen?.themeName).toBe('portal')
-  expect(gallery()!.disabled).toBe(false)
-  expect(radios().every(radio => !radio.disabled)).toBe(true)
 })
 
 describe('multiplexed secondary-profile backend skins (HADESK-628)', () => {

@@ -80,7 +80,7 @@ const artifactVersionPattern =
 
 /** @typedef {import("app-builder-lib").Configuration} Configuration */
 
-const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'NousResearch/hermes-agent').split('/')
+const [owner, repo] = (process.env.GITHUB_REPOSITORY || 'WangTingaaa/hermes-agent').split('/')
 if (!owner || !repo) {
   throw new Error(`invalid GITHUB_REPOSITORY ${process.env.GITHUB_REPOSITORY}`)
 }
@@ -168,6 +168,8 @@ module.exports = {
       }
     : {}),
   extraResources: [
+    { from: '../../LICENSE', to: 'licenses/hermes-agent/LICENSE' },
+    { from: '../../plugins/security-guidance', to: 'licenses/security-guidance', filter: ['LICENSE', 'NOTICE'] },
     {
       from: 'build/install-stamp.json',
       to: 'install-stamp.json'
@@ -248,7 +250,7 @@ module.exports = {
     // paste onto the stock removable-drive icon). It lives in packaging/ with
     // the background so the `files` whitelist keeps it out of the app bundle.
     icon: 'packaging/dmg-volume.icns',
-    title: 'Hermes Agent Installer',
+    title: `${displayName} Installer`,
     // A prebuilt .tiff on purpose, not a PNG plus a @2x sibling: dmg-builder's
     // PNG path runs `tiffutil -cathidpicheck`, which on macOS 26 rewrites both
     // frames to 72 dpi and silently drops the 2x representation. A .tiff is
@@ -283,6 +285,8 @@ module.exports = {
     // sealed payload's snapshot omits scripts/, so it ships as a resource
     // (RELAUNCH_WAITER_SCRIPT in electron/updater/relaunch-waiter.ts).
     extraResources: [
+    { from: '../../LICENSE', to: 'licenses/hermes-agent/LICENSE' },
+    { from: '../../plugins/security-guidance', to: 'licenses/security-guidance', filter: ['LICENSE', 'NOTICE'] },
       { from: 'scripts/update-relaunch-waiter.ps1', to: 'update-relaunch-waiter.ps1' },
       { from: 'scripts/stage-msix-update.ps1', to: 'stage-msix-update.ps1' },
       ...(autoUpdateFeed ? [{ from: 'build/Update.appinstaller', to: 'Update.appinstaller' }] : [])
@@ -297,7 +301,7 @@ module.exports = {
     applicationId: appNamePascal,
     displayName,
     publisher: store ? mustStoreMsix(storeMsixWhenStore).publisher : OUT_OF_STORE_PUBLISHER,
-    publisherDisplayName: store ? mustStoreMsix(storeMsixWhenStore).publisherDisplayName : 'Nous Research',
+    publisherDisplayName: store ? mustStoreMsix(storeMsixWhenStore).publisherDisplayName : 'Mira Team',
     // The native quad is the build time (scripts/msix-shared.mjs::nativeQuad),
     // baked into the manifest template, so the builder's own build-number
     // override would stamp a second, conflicting version.
@@ -327,10 +331,10 @@ module.exports = {
   },
   linux: {
     category: 'Development',
-    maintainer: 'Nous Research <support@nousresearch.com>',
+    maintainer: process.env.MIRA_PACKAGE_MAINTAINER || 'Mira Team',
     synopsis: light
-      ? 'Remote-only desktop client for Hermes Agent.'
-      : 'Native desktop shell for Hermes Agent.',
+      ? 'Remote-only desktop client for Mira Agent.'
+      : 'Mira Agent desktop application based on Hermes Agent.',
     target: ['AppImage'],
     // The packaged AppImage updater reads the app-update.yml generated from this.
     // Cloudflare R2 rejects multipart Range requests with HTTP 400, which otherwise

@@ -79,7 +79,7 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
   startChatting: 'Начать',
   docs: provider => `Документация ${provider}`,
   cliSignIn: {
-    intro: 'Браузер откроет страницу входа. Подтвердите вход там — остальное Hermes сделает сам.',
+    intro: 'Браузер откроет страницу входа. Подтвердите вход там — остальное Mira сделает сам.',
     runYourself: 'Удобнее в терминале? Выполните команду сами',
     starting: 'Открываем страницу входа…',
     opened:
@@ -93,10 +93,10 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
     accountAddedTitle: 'Аккаунт добавлен',
     signedInAgainTitle: 'Вход выполнен',
     accountAdded: provider =>
-      `Добавлен ещё один аккаунт ${provider}. Когда аккаунт достигает лимита тарифа, Hermes переходит к следующему.`,
+      `Добавлен ещё один аккаунт ${provider}. Когда аккаунт достигает лимита тарифа, Mira переходит к следующему.`,
     signedInAgain: provider => `Вход в аккаунт ${provider} выполнен снова.`,
     accountsTitle: 'Аккаунты',
-    accountsIntro: 'Hermes использует один аккаунт за раз и переходит к следующему, когда тот достигает лимита тарифа.',
+    accountsIntro: 'Mira использует один аккаунт за раз и переходит к следующему, когда тот достигает лимита тарифа.',
     addAccount: provider => `Добавить ещё один аккаунт ${provider}`,
     stateActive: 'Используется',
     stateReady: 'Готов',
@@ -105,6 +105,6 @@ export const ruOnboarding: TranslationOverrides['onboarding'] = {
     signInAgain: 'Войти снова',
     remove: label => `Удалить ${label}`,
     removeDetail:
-      'Hermes перестанет использовать этот аккаунт и забудет его вход на этом компьютере. Сам аккаунт не изменится.'
+      'Mira перестанет использовать этот аккаунт и забудет его вход на этом компьютере. Сам аккаунт не изменится.'
   }
 }

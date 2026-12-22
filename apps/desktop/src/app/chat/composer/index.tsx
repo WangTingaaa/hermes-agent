@@ -1,3 +1,4 @@
+import { useWorkspaceComposerTarget } from '@/components/chat/mira-workspace/composer-host'
 import { useCloudFiles } from './cloud-files'
 import { useFileGeneration } from './file-generation'
 import { ComposerPrimitive } from '@assistant-ui/react'
@@ -510,7 +511,22 @@ export const ChatBar = memo(function ChatBar({
   onTranscribeAudio
 }: ChatBarProps) {
   const hudMode = useStore($hudMode)
-  const redesigned = usePortalShell()
+  const composerRef = useRef<HTMLFormElement | null>(null)
+  // Pop-out engine: docked↔floating state, dock/float/toggle, drag gestures, and
+  // the on-screen re-clamp. Secondary windows can't pop out.
+  const {
+    dockProximity,
+    dragging,
+    handleComposerToggle,
+    onComposerGesturePointerDown,
+    popoutAllowed,
+    popoutPosition,
+    poppedOut
+  } = useComposerPopout({ composerRef })
+
+  const surfaceId = useComposerSurfaceId()
+  const workspace = useWorkspaceComposerTarget(surfaceId)
+  const redesigned = usePortalShell() && (!workspace || poppedOut)
   const compactSheet = useCompactControlsSheet(redesigned, hudMode)
   // Behaviour, not looks: the classic first run's composer rules follow the window-independent
   // preference, so a HUD (classic look) never runs them while the redesign is preferred.
@@ -533,7 +549,6 @@ export const ChatBar = memo(function ChatBar({
   const scope = useComposerScope()
   const attachments = useStore(scope.attachments.$attachments)
   const compacting = useStore(useMemo(() => sessionCompacting(sessionId ?? null), [sessionId]))
-  const surfaceId = useComposerSurfaceId()
   const scrollSessionId = sessionId ?? surfaceId
 
   const autoSpeak = useStore($autoSpeakReplies)
@@ -575,7 +590,6 @@ export const ChatBar = memo(function ChatBar({
   // renders them as the pill strip at the top of the overlay lane.
   useComposerMicroActions(statusSessionId, busy)
 
-  const composerRef = useRef<HTMLFormElement | null>(null)
   // The dock wraps the strips + status stack + composer; the thread's bottom
   // clearance measures this, while the pop-out drag still tracks the composer.
   const composerDockRef = useRef<HTMLDivElement | null>(null)
@@ -598,18 +612,6 @@ export const ChatBar = memo(function ChatBar({
 
     return $threadScrolledUpBySession.subscribe(sync)
   }, [scrollSessionId])
-
-  // Pop-out engine: docked↔floating state, dock/float/toggle, drag gestures, and
-  // the on-screen re-clamp. Secondary windows can't pop out.
-  const {
-    dockProximity,
-    dragging,
-    handleComposerToggle,
-    onComposerGesturePointerDown,
-    popoutAllowed,
-    popoutPosition,
-    poppedOut
-  } = useComposerPopout({ composerRef })
 
   // Coordinator-owned: the draft engine reads the live queue-edit snapshot off
   // this ref (to suppress its stash while editing a queued prompt) and the queue

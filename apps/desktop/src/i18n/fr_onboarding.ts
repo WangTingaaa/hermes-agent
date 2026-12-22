@@ -100,7 +100,7 @@ export const frOnboarding: TranslationOverrides['onboarding'] = {
   startChatting: 'Commencer',
   docs: provider => `Documentation ${provider}`,
   cliSignIn: {
-    intro: "Votre navigateur ouvre la page de connexion. Validez-la, Hermes s'occupe du reste.",
+    intro: "Votre navigateur ouvre la page de connexion. Validez-la, Mira s'occupe du reste.",
     runYourself: 'Vous préférez le terminal ? Lancez la commande vous-même',
     starting: 'Ouverture de la page de connexion…',
     opened:
@@ -114,10 +114,10 @@ export const frOnboarding: TranslationOverrides['onboarding'] = {
     accountAddedTitle: 'Compte ajouté',
     signedInAgainTitle: 'Connecté',
     accountAdded: provider =>
-      `Un autre compte ${provider} a été ajouté. Hermes passe au suivant quand un compte atteint la limite de son forfait.`,
+      `Un autre compte ${provider} a été ajouté. Mira passe au suivant quand un compte atteint la limite de son forfait.`,
     signedInAgain: provider => `Compte ${provider} reconnecté.`,
     accountsTitle: 'Comptes',
-    accountsIntro: 'Hermes utilise un compte à la fois et passe au suivant quand il atteint la limite de son forfait.',
+    accountsIntro: 'Mira utilise un compte à la fois et passe au suivant quand il atteint la limite de son forfait.',
     addAccount: provider => `Ajouter un autre compte ${provider}`,
     stateActive: "En cours d'utilisation",
     stateReady: 'Prêt',
@@ -126,6 +126,6 @@ export const frOnboarding: TranslationOverrides['onboarding'] = {
     signInAgain: 'Se reconnecter',
     remove: label => `Retirer ${label}`,
     removeDetail:
-      "Hermes n'utilise plus ce compte et oublie sa connexion sur cet ordinateur. Le compte lui-même n'est pas modifié."
+      "Mira n'utilise plus ce compte et oublie sa connexion sur cet ordinateur. Le compte lui-même n'est pas modifié."
   }
 }

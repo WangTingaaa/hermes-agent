@@ -19,11 +19,11 @@ export const zhHantBoot = {
     },
     // Webapp 的啟動文字：瀏覽器分頁不稱作桌面應用程式（lib/boot-copy）。
     webapp: {
-      ready: 'Hermes 已就緒',
+      ready: 'Mira 已就緒',
       loadingHeadline: '正在載入網頁應用程式…',
       steps: {
         startingConnection: '正在啟動連線',
-        startingHermes: '正在啟動 Hermes…'
+        startingHermes: '正在啟動 Mira…'
       }
     },
     errors: {

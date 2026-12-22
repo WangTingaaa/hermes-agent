@@ -17,11 +17,11 @@ export const enBoot = {
     },
     // The Webapp's boot copy: a browser tab does not name the Desktop app (lib/boot-copy).
     webapp: {
-      ready: 'Hermes is ready',
+      ready: 'Mira is ready',
       loadingHeadline: 'Loading the web app...',
       steps: {
         startingConnection: 'Starting connection',
-        startingHermes: 'Starting Hermes…'
+        startingHermes: 'Starting Mira…'
       }
     },
     errors: {

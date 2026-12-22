@@ -2,11 +2,11 @@ import type { ApprovalCopy } from './types_approval'
 
 export const enApproval: ApprovalCopy = {
   gatewayDisconnected:
-    'Hermes is offline right now. The command is still waiting for your answer (until the approval timeout). Reconnect, then send it again.',
+    'Mira is offline right now. The command is still waiting for your answer (until the approval timeout). Reconnect, then send it again.',
   sendFailed: 'Could not send your answer',
   reconnect: 'Reconnect',
   timedOutSystemLine:
-    'Approval timed out — the command was not run. Ask Hermes to try again, or raise the limit in Settings → Safety → Approval timeout.',
+    'Approval timed out — the command was not run. Ask Mira to try again, or raise the limit in Settings → Safety → Approval timeout.',
   openSafetySettings: 'Open Safety settings',
   run: 'Run',
   command: 'Command',
@@ -24,21 +24,21 @@ export const enApproval: ApprovalCopy = {
   allow: 'Allow',
   allowHint: 'Until the sandbox is switched off',
   denyReason: 'Reason for denying',
-  denyReasonPlaceholder: 'Tell Hermes why (optional)',
+  denyReasonPlaceholder: 'Tell Mira why (optional)',
   access: {
     title: 'Folder access',
     readOnly: 'Read only',
     readWrite: 'Read and write',
     timedOut: folder =>
-      `The request timed out — access to the folder ${folder} was not granted. Ask Hermes to try again.`,
+      `The request timed out — access to the folder ${folder} was not granted. Ask Mira to try again.`,
     alwaysTitle: 'Always allow this folder?',
-    alwaysDescription: 'The folder is added to this profile’s sandbox. Hermes won’t ask again for it in any chat.'
+    alwaysDescription: 'The folder is added to this profile’s sandbox. Mira won’t ask again for it in any chat.'
   },
   network: {
     title: 'Website access',
-    timedOut: site => `The request timed out — access to ${site} was not granted. Ask Hermes to try again.`,
+    timedOut: site => `The request timed out — access to ${site} was not granted. Ask Mira to try again.`,
     alwaysTitle: 'Always allow this site?',
-    alwaysDescription: 'The site is added to this profile’s allowed sites. Hermes won’t ask again for it in any chat.'
+    alwaysDescription: 'The site is added to this profile’s allowed sites. Mira won’t ask again for it in any chat.'
   },
   effect: {
     sendsTo: 'Sends to',
@@ -49,9 +49,9 @@ export const enApproval: ApprovalCopy = {
     accountUnknown: 'the signed-in account (not known until a call on this app runs)',
     undoable: 'Can be undone.',
     notUndoable: 'Can’t be undone.',
-    recipientsUnread: 'recipients not read by Hermes',
-    undoUnknown: 'Hermes can’t tell whether this can be undone.',
-    unread: 'Not read by Hermes'
+    recipientsUnread: 'recipients not read by Mira',
+    undoUnknown: 'Mira can’t tell whether this can be undone.',
+    unread: 'Not read by Mira'
   },
   device: {
     badge: 'Your computer',
@@ -78,7 +78,7 @@ export const enApproval: ApprovalCopy = {
     device: 'Your computer',
     availabilityLabel: 'Available',
     availability: { verified: 'Verified now', configured: 'Configured, not checked yet', unavailable: 'Unavailable', unknown: 'Unknown' },
-    unavailableNotice: 'Unavailable right now. This command will not run, and Hermes will not run it anywhere else instead.',
+    unavailableNotice: 'Unavailable right now. This command will not run, and Mira will not run it anywhere else instead.',
     filesLabel: 'Files',
     files: { host: 'That entire host', device: 'Your whole computer', unknown: 'Not reported' },
     filesNone: 'No folders mounted',

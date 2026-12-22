@@ -484,7 +484,7 @@ export const frOverrides = {
     },
     configIssues: {
       title: 'Problèmes dans config.yaml',
-      message: (count: number) => `Hermes a trouvé ${count} ${count === 1 ? 'problème' : 'problèmes'} dans config.yaml. Ces réglages peuvent être ignorés tant qu’ils ne sont pas corrigés.`
+      message: (count: number) => `Mira a trouvé ${count} ${count === 1 ? 'problème' : 'problèmes'} dans config.yaml. Ces réglages peuvent être ignorés tant qu’ils ne sont pas corrigés.`
     },
     errors: {
       elevenLabsNeedsKey: 'STT ElevenLabs nécessite ELEVENLABS_API_KEY.',
@@ -546,7 +546,7 @@ export const frOverrides = {
       ackDefault: 'Un instant.',
       ackSteer: "C'est noté, je l'ajoute.",
       ackWeb: 'Je vérifie tout de suite.',
-      promptApproval: what => `Hermes veut ${what}. Il continue ? Dites oui ou non.`,
+      promptApproval: what => `Mira veut ${what}. Il continue ? Dites oui ou non.`,
       promptChoices: list => `Vos options : ${list}.`,
       fullAnswerInChat: 'La réponse complète est dans le chat.',
       progressCode: 'Je suis toujours dessus, je regarde les détails.',
@@ -1031,7 +1031,7 @@ export const frOverrides = {
       keepSecretPlaceholder: 'Laisser vide pour conserver',
       editOutdated: 'Cet élément a changé. Fermez-le et rouvrez-le pour modifier la dernière version.',
       editUnsupported:
-        'Cette version de Hermes ne peut pas encore modifier les éléments enregistrés. Mettez Hermes à jour, ou supprimez cet élément et ajoutez-le de nouveau.',
+        'Cette version de Mira ne peut pas encore modifier les éléments enregistrés. Mettez Mira à jour, ou supprimez cet élément et ajoutez-le de nouveau.',
       otpField: "Clé d'authentificateur",
       otpPlaceholder: 'Secret Base32 ou lien otpauth://',
       otpHint:
@@ -1555,7 +1555,7 @@ export const frOverrides = {
         }
       },
       voice: {
-        instructions: 'Comment Hermes doit vous parler dans chaque conversation vocale, avec vos propres mots (langue, niveau de détail, prononciation). Envoyées avec chaque tour parlé et ajoutées à la personnalité GPT-Live ; les messages tapés ne les voient jamais.',
+        instructions: 'Comment Mira doit vous parler dans chaque conversation vocale, avec vos propres mots (langue, niveau de détail, prononciation). Envoyées avec chaque tour parlé et ajoutées à la personnalité GPT-Live ; les messages tapés ne les voient jamais.',
         conciseResponses: 'Demande quelques phrases courtes et faciles à dire (sans tableaux ni blocs de code) quand la réponse sera lue à voix haute. Désactivez pour traiter la dictée comme une saisie au clavier.',
         autoTts: "Lit automatiquement les réponses de l'assistant à voix haute.",
         voiceChatMode:
@@ -1702,7 +1702,7 @@ export const frOverrides = {
       updates: 'Mises à jour',
       channel: frUpdateChannel,
       prestageTitle: 'Préparer les mises à jour en arrière-plan',
-      prestageDesc: 'Télécharger et préparer les mises à jour pendant que Hermes tourne pour un redémarrage en quelques secondes.',
+      prestageDesc: 'Télécharger et préparer les mises à jour pendant que Mira tourne pour un redémarrage en quelques secondes.',
       prestageFailed: 'Impossible d’enregistrer le réglage de préparation en arrière-plan'
     },
     config: {
@@ -1797,8 +1797,8 @@ export const frOverrides = {
       active: 'Le raccourci est actif.',
       takenBy: 'Une autre application utilise déjà ce raccourci — choisissez-en un autre.',
       invalidShortcut: 'Raccourci invalide. Incluez au moins une touche modificateur.',
-      ask: 'Demander à Hermes…',
-      disconnected: 'Hors ligne — ouvrez Hermes pour vous reconnecter',
+      ask: 'Demander à Mira…',
+      disconnected: 'Hors ligne — ouvrez Mira pour vous reconnecter',
       sendTo: 'Envoyer à',
       targetSession: 'Session cible',
       currentChat: 'Discussion actuelle',
@@ -1813,7 +1813,7 @@ export const frOverrides = {
       windowRemove: 'Retirer la fenêtre',
       windowCaptureFailed: 'Cette fenêtre est fermée ou n’a pas pu être capturée. Rien n’a été joint.',
       windowExpired: 'Cette liste de fenêtres est périmée. Relancez la recherche.',
-      windowPermission: 'Autorisez l’enregistrement de l’écran pour Hermes afin de capturer la fenêtre d’une autre app.',
+      windowPermission: 'Autorisez l’enregistrement de l’écran pour Mira afin de capturer la fenêtre d’une autre app.',
       windowOwnerUnavailable: 'Impossible de vérifier à quelle application appartiennent ces fenêtres. Essayez une fenêtre d’une autre application.',
       windowX11FrameUnavailable: 'Impossible de vérifier les cadres X11. Utilisez un gestionnaire qui attribue un cadre à chaque fenêtre ou envoyez seulement le texte.',
       windowX11Unavailable: 'Liste des fenêtres indisponible. Vérifiez que X11 ou XWayland fonctionne et que xprop et xwininfo sont installés.',
@@ -1843,7 +1843,7 @@ export const frOverrides = {
     connections: {
       title: 'Connexions',
       intro:
-        'Enregistrez tous les emplacements où vivent vos agents : cet appareil, les gateways distantes de votre réseau et les instances Mira Cloud. Ils sont tous conservés ici.',
+        'Enregistrez tous les emplacements où vivent vos agents : cet appareil, les gateways distantes de votre réseau et les instances Hermes Cloud. Ils sont tous conservés ici.',
       stagedNote:
         'Chaque gateway reste connectée. Les profils, conversations, messageries et tâches cron restent sur leur gateway, et Sessions peut toutes les afficher à la fois.',
       launchModeTitle: 'Au démarrage, revenir aux sessions de la dernière gateway utilisée',
@@ -1873,7 +1873,7 @@ export const frOverrides = {
       updateAllConfirmTitle: 'Mettre à jour Mira partout ?',
       updateAllConfirmDesc:
         'Mira est mis à jour et redémarré sur chacun d’eux. Les tours en cours s’arrêtent jusqu’à son retour.',
-      updateSkippedCloud: 'Gérée par Mira Cloud',
+      updateSkippedCloud: 'Gérée par Hermes Cloud',
       updateSkippedTargetChanged: 'Non mise à jour : elle pointe désormais vers une autre adresse que celle confirmée',
       updateUpToDate: 'À jour',
       updateAvailableShort: 'Mise à jour disponible',
@@ -1881,11 +1881,11 @@ export const frOverrides = {
       updateAllUnknown: 'Vérification impossible, laissée telle quelle',
       kindLocal: 'Locale',
       kindRemote: 'Gateway distante',
-      kindCloud: 'Mira Cloud',
+      kindCloud: 'Hermes Cloud',
       kindSsh: 'SSH',
       kindLocalDesc: "L'environnement Mira géré par cette application.",
       kindRemoteDesc: 'Une gateway Mira accessible en HTTP(S), par le LAN, Tailscale ou Internet.',
-      kindCloudDesc: 'Une machine Mira Cloud, enregistrée automatiquement une fois connecté.',
+      kindCloudDesc: 'Une machine Hermes Cloud, enregistrée automatiquement une fois connecté.',
       kindSshDesc: 'Une installation Mira accessible en SSH.',
       labelTitle: 'Nom',
       labelDesc:
@@ -1907,7 +1907,7 @@ export const frOverrides = {
       localAddHint:
         "La connexion locale est indisponible : la connexion gérée existe déjà (il ne peut y en avoir qu'une).",
       cloudAddHint:
-        "Astuce : connectez-vous à Mira Cloud ci-dessus pour ajouter automatiquement vos machines — utilisez ce formulaire uniquement pour enregistrer manuellement l'URL d'une machine connue.",
+        "Astuce : connectez-vous à Hermes Cloud ci-dessus pour ajouter automatiquement vos machines — utilisez ce formulaire uniquement pour enregistrer manuellement l'URL d'une machine connue.",
       save: 'Enregistrer la connexion',
       saving: 'Enregistrement…',
       cancel: 'Annuler',
@@ -1949,12 +1949,12 @@ export const frOverrides = {
       remoteDesc: 'Connecter ce shell desktop à un backend Mira distant.',
       remoteAuthHint:
         "Les gateways hébergés utilisent OAuth ou un nom d'utilisateur et un mot de passe ; les auto-hébergés peuvent utiliser un jeton de session.",
-      cloudTitle: 'Mira Cloud',
+      cloudTitle: 'Hermes Cloud',
       cloudDesc:
-        "Connectez-vous une fois à Mira Cloud et choisissez parmi les agents de votre compte — pas d'URL à coller.",
+        "Connectez-vous une fois à Hermes Cloud et choisissez parmi les agents de votre compte — pas d'URL à coller.",
       ...frCloudSignIn,
       cloudConnectFailed: 'Impossible de se connecter à cet agent',
-      cloudSignInFailed: 'Échec de la connexion à Mira Cloud',
+      cloudSignInFailed: 'Échec de la connexion à Hermes Cloud',
       remoteUrlTitle: 'URL distante',
       remoteUrlDesc:
         'URL de base du backend de tableau de bord distant. Les préfixes de chemin sont pris en charge, par exemple /hermes.',
@@ -2067,7 +2067,7 @@ export const frOverrides = {
       empty: 'Rien configuré dans cette catégorie pour le moment.',
       customTitle: 'Clés personnalisées',
       customHint:
-        'Variables d\'environnement du .env que Hermes ne définit pas lui-même. Utilisez-les pour des skills, des scripts, des serveurs MCP ou vos propres outils.',
+        'Variables d\'environnement du .env que Mira ne définit pas lui-même. Utilisez-les pour des skills, des scripts, des serveurs MCP ou vos propres outils.',
       addCustomKey: 'Ajouter une clé personnalisée',
       customKeyName: 'Nom de la variable',
       customKeyNamePlaceholder: 'ex. MY_SERVICE_API_KEY',
@@ -2467,7 +2467,7 @@ export const frOverrides = {
       signOutLocal: 'Se déconnecter sur cet appareil',
       disconnectAccount: 'Dissocier le compte',
       signOutConfirm: 'Les autres appareils connectés à ce compte restent connectés.',
-      disconnectConfirm: 'Cela révoque l\'accès de Hermes auprès du fournisseur et supprime les identifiants de cet appareil.',
+      disconnectConfirm: 'Cela révoque l\'accès de Mira auprès du fournisseur et supprime les identifiants de cet appareil.',
       failedRemove: provider => `Impossible de supprimer ${provider}`,
       noProviderKeys: 'Aucune clé API de fournisseur disponible.',
       searchKeys: 'Rechercher des fournisseurs…',
@@ -2516,7 +2516,7 @@ export const frOverrides = {
     backup: {
       sourceChanged: 'L’adresse source a changé ou n’a pas pu être vérifiée. Recommencez pour confirmer la source avant le transfert.',
       allowAccessTitle: 'Autoriser l’accès à vos machines Hermes Cloud',
-      allowAccessHelp: 'Vous êtes connecté à Nous Portal. Autorisez une fois ce Hermes à ouvrir vos machines Hermes Cloud, et elles apparaîtront ici.',
+      allowAccessHelp: 'Vous êtes connecté à Nous Portal. Autorisez une fois ce Mira à ouvrir vos machines Hermes Cloud, et elles apparaîtront ici.',
       allowAccess: 'Autoriser l’accès à vos machines Hermes Cloud',
       machinesNotListed: 'Impossible de lister vos machines cloud pour le moment.',
       newAgentTitle: 'Nouvelle machine cloud',
@@ -2527,6 +2527,7 @@ export const frOverrides = {
         'Les mêmes agents partout : bureau, web et mobile parlent tous au même endroit.',
         'Votre ordinateur reste tel quel : cela copie vos agents, sans les lui retirer.'
       ],
+      uploadNotice: 'Les fichiers, conversations et clés API des agents sélectionnés seront envoyés vers Hermes Cloud, géré par Nous Research. Les sessions de connexion restent sur cet appareil.',
       agentsTitle: 'Agents à copier',
       collision: (cloud, name) => `${cloud} a déjà un agent nommé ${name}. Choisissez un nouveau nom pour celui-ci.`,
       invalidName: 'Utilisez des minuscules, des chiffres, - et _ (pas « default »).',
@@ -2644,9 +2645,9 @@ export const frOverrides = {
       },
       browserRealProfile: {
         unavailable:
-          "Indisponible : la machine qui exécute Hermes n'a ni Chrome, ni Edge, ni Brave, ni Chromium comme navigateur par défaut, il n'y a donc aucun profil à copier. Les agents cloud n'en ont jamais.",
+          "Indisponible : la machine qui exécute Mira n'a ni Chrome, ni Edge, ni Brave, ni Chromium comme navigateur par défaut, il n'y a donc aucun profil à copier. Les agents cloud n'en ont jamais.",
         unavailableNoProfile:
-          "Pas encore disponible : le navigateur par défaut de la machine qui exécute Hermes n'a jamais été ouvert, il n'a donc aucun profil à copier. Ouvrez-le une fois pour en créer un, puis revenez.",
+          "Pas encore disponible : le navigateur par défaut de la machine qui exécute Mira n'a jamais été ouvert, il n'a donc aucun profil à copier. Ouvrez-le une fois pour en créer un, puis revenez.",
         label: 'Utiliser mon profil de navigateur réel',
         description:
           "Copie les identifiants de connexion et les cookies de votre navigateur par défaut dans un instantané géré que l'agent utilise pour naviguer, et connecte aussi le navigateur intégré avec eux. Votre profil actif n'est jamais ouvert directement. S'applique aux nouvelles sessions.",
@@ -2780,12 +2781,12 @@ export const frOverrides = {
       loadFailed: "Impossible de charger les plugins de l'agent",
       toggleFailed: name => `Impossible de modifier l'état de ${name}`,
       restartRequired: 'Redémarrage requis',
-      restartRequiredTip: 'Redémarrez Hermes pour que ce plugin prenne effet.',
-      restartRequiredToast: (name: string) => `${name} est activé. Redémarrez Hermes pour qu’il prenne effet.`,
+      restartRequiredTip: 'Redémarrez Mira pour que ce plugin prenne effet.',
+      restartRequiredToast: (name: string) => `${name} est activé. Redémarrez Mira pour qu’il prenne effet.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} nécessite un redémarrage de Hermes pour prendre effet.`
-          : `${count} plugins nécessitent un redémarrage de Hermes pour prendre effet : ${names}.`,
+          ? `${names} nécessite un redémarrage de Mira pour prendre effet.`
+          : `${count} plugins nécessitent un redémarrage de Mira pour prendre effet : ${names}.`,
       toolsetOn: (name: string, profile: string) => `Outils agent de ${name} activés pour ${profile}`,
       toolsetOff: (name: string, profile: string) => `Outils agent de ${name} désactivés pour ${profile}`,
       toolsetToggleFailed: (name: string) =>
@@ -3179,7 +3180,7 @@ export const frOverrides = {
       debugShareReference: 'Identifiant de référence',
       debugShareFailed: 'Échec du partage de débogage',
       debugShareBackendTooOld:
-        'Non envoyé : le Hermes auquel cette app est connectée est trop ancien pour le partage de débogage privé. Mettez Hermes à jour sur cette machine, puis réessayez.',
+        'Non envoyé : le Mira auquel cette app est connectée est trop ancien pour le partage de débogage privé. Mettez Mira à jour sur cette machine, puis réessayez.',
       copyLink: 'Copier le lien',
       linkCopied: 'Lien copié',
       copyId: 'Copier l’identifiant',
@@ -3228,14 +3229,14 @@ export const frOverrides = {
       sectionTitle: 'Disponibles à installer',
       badges: { official: 'Officiel', verified: 'Vérifié' },
       notInstalled: 'Non installé',
-      intro: (name: string) => `${name} est un plugin du catalogue Hermes. L'installation l'active, puis vous pouvez saisir ses identifiants ici.`,
+      intro: (name: string) => `${name} est un plugin du catalogue Mira. L'installation l'active, puis vous pouvez saisir ses identifiants ici.`,
       disclosure: 'Divulgation :',
       install: 'Installer',
       installing: 'Installation…',
       installed: (name: string) => `${name} installé`,
       installedDetail: 'Saisissez ses identifiants pour le connecter.',
       installFailed: (name: string) => `Impossible d'installer ${name}`,
-      lazyOff: 'Les installations automatiques de plugins sont désactivées (security.allow_lazy_installs) : Hermes ne l\'installe donc pas d\'ici.',
+      lazyOff: 'Les installations automatiques de plugins sont désactivées (security.allow_lazy_installs) : Mira ne l\'installe donc pas d\'ici.',
       runCommand: 'L\'installer depuis un terminal :',
     },
     search: 'Rechercher dans la messagerie...',
@@ -3340,7 +3341,7 @@ export const frOverrides = {
       unlinkFailed: 'Impossible de dissocier ce compte',
       unlinkConfirmTitle: 'Dissocier ce compte ?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} ne pourra plus écrire à Hermes sur ${platform} tant qu’il n’est pas de nouveau associé.`,
+        `${account} ne pourra plus écrire à Mira sur ${platform} tant qu’il n’est pas de nouveau associé.`,
       stepOpen: (platform: string) => `1. Scannez le code avec votre téléphone ou ouvrez le bot dans ${platform}.`,
       stepSend: '2. Envoyez ce message au bot depuis le compte à associer :',
       open: (platform: string) => `Ouvrir ${platform}`,
@@ -4230,9 +4231,9 @@ export const frOverrides = {
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngineAuto: 'Automatique (meilleure voix en direct avec une clé)',
     voiceEngineAutoPicked: name => `Automatique — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (duplex intégral, délègue à Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (duplex intégral, délègue à Mira)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice : connectez-vous ou ajoutez une clé API xAI',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (duplex intégral, délègue à Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (duplex intégral, délègue à Mira)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime : ajoutez une clé API ElevenLabs',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -4853,7 +4854,7 @@ export const frOverrides = {
     mainModel: 'Le modèle avec lequel commencent les nouvelles discussions, et l’intensité de sa réflexion.',
     behavior: 'La façon dont vos agents vous parlent et ce qu’ils affichent dans une discussion.',
     projectsDiscovery:
-      'Là où vos agents travaillent sur cet ordinateur, et les dossiers que Hermes examine pour trouver des projets.'
+      'Là où vos agents travaillent sur cet ordinateur, et les dossiers que Mira examine pour trouver des projets.'
   },
   freeTier: {
     providerRowTitle: 'Nous · offre gratuite',
@@ -5081,7 +5082,7 @@ export const frOverrides = {
       connectionSsh: host => `SSH : ${host}`,
       connectionRemote: host => `Distant : ${host}`,
       connectionCloud: host => `Cloud : ${host}`,
-      connectionCloudTooltip: host => `Mira Cloud · ${host}`,
+      connectionCloudTooltip: host => `Hermes Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Distant · ${host}`,
       backendLabel: version => `backend v${version}`,
@@ -5247,7 +5248,7 @@ export const frOverrides = {
       'La passerelle sur laquelle ce terminal tournait a été supprimée ; il ne peut pas être rouvert. Fermez cet onglet.',
     terminalGatewayNoShellBody:
       'Cette passerelle n’offre pas d’accès shell ; ce terminal ne peut pas être rouvert. Fermez cet onglet.',
-    terminalGatewayTooOldBody: 'Le Hermes de cette gateway est trop ancien pour les terminaux distants. Mettez Hermes à jour là-bas, puis ouvrez un nouveau terminal.',
+    terminalGatewayTooOldBody: 'Le Mira de cette gateway est trop ancien pour les terminaux distants. Mettez Mira à jour là-bas, puis ouvrez un nouveau terminal.',
     terminalGatewayUnresolvedBody: 'Desktop n’a pas pu charger ses gateways enregistrées ; ce terminal ne peut pas encore s’ouvrir. Il s’ouvrira dès leur chargement.',
     terminalDisconnectedBody:
       'Terminal déconnecté. Appuyez sur Entrée pour démarrer un nouveau shell ; l’historique est conservé.',
@@ -5451,7 +5452,7 @@ export const frOverrides = {
       reply: 'Répondre',
       replyingTo: author => `En réponse à ${author}`,
       replyTargetUser: 'Vous',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: 'Annuler la réponse',
       dismissError: "Ignorer l'erreur",
       responseContinuing: 'Reprise en cours…',
@@ -6052,7 +6053,7 @@ export const frOverrides = {
     sttCheckFailed: 'Impossible de vérifier si la reconnaissance vocale est activée pour cet agent. Réessayez.',
     stopFailed: "Échec de l'arrêt",
     stopRetry: 'Réessayer',
-    stopHoldNotStored: "Arrêté, mais la pause de la file n'a pas pu être enregistrée : un redémarrage de Hermes exécuterait les messages en attente.",
+    stopHoldNotStored: "Arrêté, mais la pause de la file n'a pas pu être enregistrée : un redémarrage de Mira exécuterait les messages en attente.",
     regenerateFailed: 'Échec de la régénération',
     editFailed: 'Échec de la modification',
     editTurnUnavailable:

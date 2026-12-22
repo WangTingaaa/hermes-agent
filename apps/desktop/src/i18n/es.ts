@@ -485,7 +485,7 @@ export const esOverrides = {
     },
     configIssues: {
       title: 'Problemas en config.yaml',
-      message: (count: number) => `Hermes encontró ${count} ${count === 1 ? 'problema' : 'problemas'} en config.yaml. Esos ajustes pueden ignorarse hasta que se corrijan.`
+      message: (count: number) => `Mira encontró ${count} ${count === 1 ? 'problema' : 'problemas'} en config.yaml. Esos ajustes pueden ignorarse hasta que se corrijan.`
     },
     errors: {
       elevenLabsNeedsKey: 'La entrada de voz necesita una clave de ElevenLabs. Añade una en Configuración → Claves.',
@@ -549,7 +549,7 @@ export const esOverrides = {
       ackDefault: 'Un momento.',
       ackSteer: 'Entendido, lo añado.',
       ackWeb: 'Lo compruebo ahora.',
-      promptApproval: what => `Hermes quiere ${what}. ¿Sigue adelante? Di sí o no.`,
+      promptApproval: what => `Mira quiere ${what}. ¿Sigue adelante? Di sí o no.`,
       promptChoices: list => `Tus opciones: ${list}.`,
       fullAnswerInChat: 'La respuesta completa está en el chat.',
       progressCode: 'Sigo en ello, revisando los detalles.',
@@ -1032,7 +1032,7 @@ export const esOverrides = {
       keepSecretPlaceholder: 'Déjalo en blanco para conservarlo',
       editOutdated: 'El elemento ha cambiado. Ciérralo y vuelve a abrirlo para editar la última versión.',
       editUnsupported:
-        'Esta versión de Hermes aún no puede editar elementos guardados. Actualiza Hermes, o elimina este elemento y vuelve a añadirlo.',
+        'Esta versión de Mira aún no puede editar elementos guardados. Actualiza Mira, o elimina este elemento y vuelve a añadirlo.',
       otpField: 'Clave del autenticador',
       otpPlaceholder: 'Secreto Base32 o enlace otpauth://',
       otpHint:
@@ -1552,7 +1552,7 @@ export const esOverrides = {
         }
       },
       voice: {
-        instructions: 'Cómo debe hablarte Hermes en cada conversación de voz, con tus propias palabras (idioma, nivel de detalle, pronunciación). Se envían con cada turno hablado y se añaden a la personalidad de GPT-Live; los mensajes escritos nunca las ven.',
+        instructions: 'Cómo debe hablarte Mira en cada conversación de voz, con tus propias palabras (idioma, nivel de detalle, pronunciación). Se envían con cada turno hablado y se añaden a la personalidad de GPT-Live; los mensajes escritos nunca las ven.',
         conciseResponses: 'Pide unas pocas frases breves y fáciles de decir (sin tablas ni bloques de código) cuando la respuesta se va a leer en voz alta. Desactívalo para tratar el dictado como texto escrito.',
         autoTts: 'Lee automáticamente en voz alta las respuestas del asistente.',
         voiceChatMode:
@@ -1697,7 +1697,7 @@ export const esOverrides = {
       updates: 'Actualizaciones',
       channel: esUpdateChannel,
       prestageTitle: 'Preparar actualizaciones en segundo plano',
-      prestageDesc: 'Descargar y preparar actualizaciones mientras Hermes se ejecuta para reiniciar en segundos.',
+      prestageDesc: 'Descargar y preparar actualizaciones mientras Mira se ejecuta para reiniciar en segundos.',
       prestageFailed: 'No se pudo guardar el ajuste de preparación en segundo plano'
     },
     config: {
@@ -1792,8 +1792,8 @@ export const esOverrides = {
       active: 'El atajo está activo.',
       takenBy: 'Otra app ya usa este atajo — elige uno diferente.',
       invalidShortcut: 'No es un atajo válido. Incluye al menos una tecla modificadora.',
-      ask: 'Pregunta a Hermes…',
-      disconnected: 'Sin conexión. Abre Hermes para volver a conectarte.',
+      ask: 'Pregunta a Mira…',
+      disconnected: 'Sin conexión. Abre Mira para volver a conectarte.',
       sendTo: 'Enviar a',
       targetSession: 'Sesión de destino',
       currentChat: 'Chat actual',
@@ -1808,7 +1808,7 @@ export const esOverrides = {
       windowRemove: 'Quitar ventana',
       windowCaptureFailed: 'Esa ventana está cerrada o no se pudo capturar. No se adjuntó nada.',
       windowExpired: 'Esa lista de ventanas está desactualizada. Busca de nuevo.',
-      windowPermission: 'Permite la grabación de pantalla a Hermes para capturar la ventana de otra app.',
+      windowPermission: 'Permite la grabación de pantalla a Mira para capturar la ventana de otra app.',
       windowOwnerUnavailable: 'No se puede verificar a qué aplicación pertenecen estas ventanas. Prueba con una ventana de otra aplicación.',
       windowX11FrameUnavailable: 'No se pueden verificar los marcos de X11. Usa un gestor que asigne un marco a cada ventana o envía solo texto.',
       windowX11Unavailable: 'No se pueden listar las ventanas. Comprueba que X11 o XWayland esté activo y que xprop y xwininfo estén instalados.',
@@ -1868,7 +1868,7 @@ export const esOverrides = {
       updateAllConfirmTitle: '¿Actualizar Mira en todas partes?',
       updateAllConfirmDesc:
         'Mira se actualiza y reinicia en cada uno de estos. Los turnos en curso se detienen hasta que vuelva.',
-      updateSkippedCloud: 'Administrado por Mira Cloud',
+      updateSkippedCloud: 'Administrado por Hermes Cloud',
       updateSkippedTargetChanged: 'No actualizado: ahora apunta a una dirección distinta de la que confirmaste',
       updateUpToDate: 'Al día',
       updateAvailableShort: 'Actualización disponible',
@@ -1876,11 +1876,11 @@ export const esOverrides = {
       updateAllUnknown: 'No se pudo comprobar, se deja como está',
       kindLocal: 'Local',
       kindRemote: 'Gateway remoto',
-      kindCloud: 'Mira Cloud',
+      kindCloud: 'Hermes Cloud',
       kindSsh: 'SSH',
       kindLocalDesc: 'El entorno de ejecución de Mira administrado por esta app.',
       kindRemoteDesc: 'Un gateway de Mira accesible por HTTP(S): LAN, Tailscale o internet.',
-      kindCloudDesc: 'Una máquina de Mira Cloud que se guarda automáticamente al iniciar sesión.',
+      kindCloudDesc: 'Una máquina de Hermes Cloud que se guarda automáticamente al iniciar sesión.',
       kindSshDesc: 'Una instalación de Mira accesible por SSH.',
       labelTitle: 'Nombre',
       labelDesc:
@@ -1901,7 +1901,7 @@ export const esOverrides = {
       sameBackendHint: (label: string) => `Mismo backend que “${label}”`,
       localAddHint: 'Local no está disponible: la conexión local administrada ya existe (solo puede haber una).',
       cloudAddHint:
-        'Consejo: al iniciar sesión en Mira Cloud arriba, tus máquinas se añaden automáticamente; usa este formulario solo para registrar a mano la URL de una máquina conocida.',
+        'Consejo: al iniciar sesión en Hermes Cloud arriba, tus máquinas se añaden automáticamente; usa este formulario solo para registrar a mano la URL de una máquina conocida.',
       save: 'Guardar conexión',
       saving: 'Guardando…',
       cancel: 'Cancelar',
@@ -1942,12 +1942,12 @@ export const esOverrides = {
       remoteDesc: 'Conecta esta shell de escritorio a un backend remoto de Mira.',
       remoteAuthHint:
         'Los gateways alojados usan OAuth o usuario y contraseña; los autohospedados pueden usar un token de sesión.',
-      cloudTitle: 'Mira Cloud',
+      cloudTitle: 'Hermes Cloud',
       cloudDesc:
-        'Inicia sesión una vez en Mira Cloud y elige uno de los agentes de tu cuenta; no tienes que pegar ninguna URL.',
+        'Inicia sesión una vez en Hermes Cloud y elige uno de los agentes de tu cuenta; no tienes que pegar ninguna URL.',
       ...esCloudSignIn,
       cloudConnectFailed: 'No se pudo conectar con ese agente',
-      cloudSignInFailed: 'Falló el inicio de sesión en Mira Cloud',
+      cloudSignInFailed: 'Falló el inicio de sesión en Hermes Cloud',
       remoteUrlTitle: 'URL remota',
       remoteUrlDesc: 'URL base del backend del dashboard remoto. Se admiten prefijos de ruta, por ejemplo /hermes.',
       probing: 'Comprobando cómo se autentica este gateway…',
@@ -2057,7 +2057,7 @@ export const esOverrides = {
       empty: 'Aún no hay nada configurado en esta categoría.',
       customTitle: 'Claves personalizadas',
       customHint:
-        'Variables de entorno del .env que Hermes no define por sí mismo. Úsalas para skills, scripts, servidores MCP o tus propias herramientas.',
+        'Variables de entorno del .env que Mira no define por sí mismo. Úsalas para skills, scripts, servidores MCP o tus propias herramientas.',
       addCustomKey: 'Añadir una clave personalizada',
       customKeyName: 'Nombre de la variable',
       customKeyNamePlaceholder: 'p. ej. MY_SERVICE_API_KEY',
@@ -2452,7 +2452,7 @@ export const esOverrides = {
       signOutLocal: 'Cerrar sesión en este dispositivo',
       disconnectAccount: 'Desconectar cuenta',
       signOutConfirm: 'Los demás dispositivos con esta cuenta seguirán conectados.',
-      disconnectConfirm: 'Esto revoca el acceso de Hermes en el proveedor y elimina las credenciales de este dispositivo.',
+      disconnectConfirm: 'Esto revoca el acceso de Mira en el proveedor y elimina las credenciales de este dispositivo.',
       failedRemove: provider => `No se pudo eliminar ${provider}`,
       noProviderKeys: 'No hay claves API de proveedores disponibles.',
       searchKeys: 'Buscar proveedores…',
@@ -2501,7 +2501,7 @@ export const esOverrides = {
     backup: {
       sourceChanged: 'La dirección de origen cambió o no se pudo verificar. Vuelve a empezar para confirmar el origen antes de la transferencia.',
       allowAccessTitle: 'Permitir el acceso a tus máquinas de Hermes Cloud',
-      allowAccessHelp: 'Ya iniciaste sesión en Nous Portal. Permite una vez que este Hermes abra tus máquinas de Hermes Cloud y aparecerán aquí.',
+      allowAccessHelp: 'Ya iniciaste sesión en Nous Portal. Permite una vez que este Mira abra tus máquinas de Hermes Cloud y aparecerán aquí.',
       allowAccess: 'Permitir el acceso a tus máquinas de Hermes Cloud',
       machinesNotListed: 'Todavía no se pudieron listar tus máquinas en la nube.',
       newAgentTitle: 'Nueva máquina en la nube',
@@ -2512,6 +2512,7 @@ export const esOverrides = {
         'Los mismos agentes en todas partes: escritorio, web y móvil hablan con un solo lugar.',
         'Tu equipo se queda como está: esto copia tus agentes, no se los lleva.'
       ],
+      uploadNotice: 'Los archivos, chats y claves API de los agentes seleccionados se subirán a Hermes Cloud de Nous Research. Las sesiones de acceso se quedan en este dispositivo.',
       agentsTitle: 'Agentes que copiar',
       collision: (cloud, name) => `${cloud} ya tiene un agente llamado ${name}. Elige un nombre nuevo para este.`,
       invalidName: 'Usa minúsculas, dígitos, - y _ (no «default»).',
@@ -2629,9 +2630,9 @@ export const esOverrides = {
       },
       browserRealProfile: {
         unavailable:
-          'No disponible: la máquina que ejecuta Hermes no tiene Chrome, Edge, Brave ni Chromium como navegador predeterminado, así que no hay ningún perfil que copiar. Los agentes en la nube nunca tienen uno.',
+          'No disponible: la máquina que ejecuta Mira no tiene Chrome, Edge, Brave ni Chromium como navegador predeterminado, así que no hay ningún perfil que copiar. Los agentes en la nube nunca tienen uno.',
         unavailableNoProfile:
-          'Aún no disponible: el navegador predeterminado de la máquina que ejecuta Hermes nunca se ha abierto, así que no tiene ningún perfil que copiar. Ábrelo una vez para crearlo y vuelve.',
+          'Aún no disponible: el navegador predeterminado de la máquina que ejecuta Mira nunca se ha abierto, así que no tiene ningún perfil que copiar. Ábrelo una vez para crearlo y vuelve.',
         label: 'Usar mi perfil real del navegador',
         description:
           'Copia los inicios de sesión y las cookies de tu navegador predeterminado en una instantánea administrada con la que navega el agente, y también inicia sesión con ellos en el navegador integrado. Tu perfil en uso nunca se abre directamente. Se aplica a las sesiones nuevas.',
@@ -2763,12 +2764,12 @@ export const esOverrides = {
       loadFailed: 'No se pudieron cargar los plugins del agente',
       toggleFailed: (name: string) => `No se pudo cambiar ${name}`,
       restartRequired: 'Reinicio necesario',
-      restartRequiredTip: 'Reinicia Hermes para que este plugin surta efecto.',
-      restartRequiredToast: (name: string) => `${name} está activado. Reinicia Hermes para que surta efecto.`,
+      restartRequiredTip: 'Reinicia Mira para que este plugin surta efecto.',
+      restartRequiredToast: (name: string) => `${name} está activado. Reinicia Mira para que surta efecto.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} necesita reiniciar Hermes para surtir efecto.`
-          : `${count} plugins necesitan reiniciar Hermes para surtir efecto: ${names}.`,
+          ? `${names} necesita reiniciar Mira para surtir efecto.`
+          : `${count} plugins necesitan reiniciar Mira para surtir efecto: ${names}.`,
       toolsetOn: (name: string, profile: string) => `Herramientas de agente de ${name} activadas para ${profile}`,
       toolsetOff: (name: string, profile: string) => `Herramientas de agente de ${name} desactivadas para ${profile}`,
       toolsetToggleFailed: (name: string) =>
@@ -3165,7 +3166,7 @@ export const esOverrides = {
       debugShareReference: 'ID de referencia',
       debugShareFailed: 'No se pudieron compartir los datos de depuración',
       debugShareBackendTooOld:
-        'No se envió: el Hermes al que está conectada esta app es demasiado antiguo para compartir datos de depuración en privado. Actualiza Hermes en esa máquina y vuelve a intentarlo.',
+        'No se envió: el Mira al que está conectada esta app es demasiado antiguo para compartir datos de depuración en privado. Actualiza Mira en esa máquina y vuelve a intentarlo.',
       copyLink: 'Copiar enlace',
       linkCopied: 'Enlace copiado',
       copyId: 'Copiar ID',
@@ -3214,14 +3215,14 @@ export const esOverrides = {
       sectionTitle: 'Disponibles para instalar',
       badges: { official: 'Oficial', verified: 'Verificado' },
       notInstalled: 'No instalado',
-      intro: (name: string) => `${name} es un plugin del catálogo de Hermes. Al instalarlo se activa y luego puedes introducir sus credenciales aquí.`,
+      intro: (name: string) => `${name} es un plugin del catálogo de Mira. Al instalarlo se activa y luego puedes introducir sus credenciales aquí.`,
       disclosure: 'Aviso:',
       install: 'Instalar',
       installing: 'Instalando…',
       installed: (name: string) => `${name} instalado`,
       installedDetail: 'Introduce sus credenciales para conectarlo.',
       installFailed: (name: string) => `No se pudo instalar ${name}`,
-      lazyOff: 'Las instalaciones automáticas de plugins están desactivadas (security.allow_lazy_installs), así que Hermes no lo instala desde aquí.',
+      lazyOff: 'Las instalaciones automáticas de plugins están desactivadas (security.allow_lazy_installs), así que Mira no lo instala desde aquí.',
       runCommand: 'Instálalo desde una terminal:',
     },
     search: 'Buscar mensajería...',
@@ -3325,7 +3326,7 @@ export const esOverrides = {
       unlinkFailed: 'No se pudo desvincular la cuenta',
       unlinkConfirmTitle: '¿Desvincular esta cuenta?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} ya no podrá escribir a Hermes en ${platform} hasta que se vuelva a vincular.`,
+        `${account} ya no podrá escribir a Mira en ${platform} hasta que se vuelva a vincular.`,
       stepOpen: (platform: string) => `1. Escanea el código con el móvil o abre el bot en ${platform}.`,
       stepSend: '2. Envía al bot este mensaje desde la cuenta que quieres vincular:',
       open: (platform: string) => `Abrir ${platform}`,
@@ -4216,9 +4217,9 @@ export const esOverrides = {
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngineAuto: 'Automático (la mejor voz en directo con clave)',
     voiceEngineAutoPicked: name => `Automático — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (full-duplex, delega en Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (full-duplex, delega en Mira)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: inicia sesión o añade una clave API de xAI',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (full-duplex, delega en Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (full-duplex, delega en Mira)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: añade una clave API de ElevenLabs',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -4835,7 +4836,7 @@ export const esOverrides = {
     mainModel: 'El modelo con el que empiezan los chats nuevos y cuánto piensa antes de responder.',
     behavior: 'Cómo te hablan tus agentes y qué muestran en un chat.',
     projectsDiscovery:
-      'Dónde trabajan tus agentes en este ordenador y qué carpetas revisa Hermes en busca de proyectos.'
+      'Dónde trabajan tus agentes en este ordenador y qué carpetas revisa Mira en busca de proyectos.'
   },
   freeTier: {
     providerRowTitle: 'Nous · plan gratuito',
@@ -5057,7 +5058,7 @@ export const esOverrides = {
       connectionSsh: host => `SSH: ${host}`,
       connectionRemote: host => `Remoto: ${host}`,
       connectionCloud: host => `Nube: ${host}`,
-      connectionCloudTooltip: host => `Mira Cloud · ${host}`,
+      connectionCloudTooltip: host => `Hermes Cloud · ${host}`,
       connectionSshTooltip: host => `SSH · ${host}`,
       connectionRemoteTooltip: host => `Remoto · ${host}`,
       backendLabel: version => `backend v${version}`,
@@ -5222,7 +5223,7 @@ export const esOverrides = {
       'Se eliminó el gateway donde se ejecutaba esta terminal, así que no puede reabrirse. Cierra esta pestaña.',
     terminalGatewayNoShellBody:
       'Este gateway no ofrece acceso a shell, así que esta terminal no puede reabrirse. Cierra esta pestaña.',
-    terminalGatewayTooOldBody: 'El Hermes de este gateway es demasiado antiguo para terminales remotas. Actualiza Hermes allí y abre una terminal nueva.',
+    terminalGatewayTooOldBody: 'El Mira de este gateway es demasiado antiguo para terminales remotas. Actualiza Mira allí y abre una terminal nueva.',
     terminalGatewayUnresolvedBody: 'Desktop no pudo cargar sus gateways guardados, así que esta terminal aún no puede abrirse. Se abrirá en cuanto se carguen.',
     terminalDisconnectedBody:
       'Terminal desconectada. Pulsa Intro para iniciar una nueva shell; el historial se conserva.',
@@ -5426,7 +5427,7 @@ export const esOverrides = {
       reply: 'Responder',
       replyingTo: author => `Respondiendo a ${author}`,
       replyTargetUser: 'Tú',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: 'Cancelar respuesta',
       dismissError: 'Descartar error',
       responseContinuing: 'Continuando…',
@@ -5958,7 +5959,7 @@ export const esOverrides = {
     secretSendFailed: 'No se pudo enviar el secreto',
     sudoTitle: 'Contraseña de administrador',
     sudoDesc:
-      'Revisa el comando antes de introducir tu contraseña de sudo. Hermes la guarda en memoria y se la pasa a sudo, no al modelo, para este comando y para cualquier comando sudo posterior en esta sesión. La salida del comando sigue llegando al modelo.',
+      'Revisa el comando antes de introducir tu contraseña de sudo. Mira la guarda en memoria y se la pasa a sudo, no al modelo, para este comando y para cualquier comando sudo posterior en esta sesión. La salida del comando sigue llegando al modelo.',
     sudoCommandUnavailable: 'Este agente no indicó el comando. Cancela si no puedes verificarlo en la conversación.',
     sudoInstallDesc:
       'Mira necesita tu contraseña de sudo para instalar los paquetes de Bot Screen (TigerVNC + Xfce) en el host del gateway. Solo se envía a ese host.',
@@ -6024,7 +6025,7 @@ export const esOverrides = {
     sttCheckFailed: 'No se pudo comprobar si voz a texto está activado para este agente. Inténtalo de nuevo.',
     stopFailed: 'No se pudo detener',
     stopRetry: 'Reintentar',
-    stopHoldNotStored: 'Detenido, pero no se pudo guardar la pausa de la cola: reiniciar Hermes ejecutaría los mensajes en cola.',
+    stopHoldNotStored: 'Detenido, pero no se pudo guardar la pausa de la cola: reiniciar Mira ejecutaría los mensajes en cola.',
     regenerateFailed: 'No se pudo regenerar',
     editFailed: 'No se pudo editar',
     editTurnUnavailable: 'Este turno ya no está en el historial del servidor (puede haber sido comprimido).',

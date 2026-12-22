@@ -744,7 +744,7 @@
   line-height: 1.4;
 }
 
-/* Boxed search (877:5952): a 36px text field, not a pill. */
+/* Page and dialog searches share the same shape and focus treatment. */
 :root[data-shell='portal']
   :is([data-page-surface], [data-slot='dialog-content'])
   [data-slot='search-field'][data-variant='box'] {
@@ -753,22 +753,46 @@
   min-height: 2.25rem;
   padding-block: 0;
   padding-inline: 0.75rem;
-  border-color: var(--portal-stroke-field);
-  border-radius: var(--portal-radius-control);
-  background-color: var(--portal-surface-field);
+  border: 1px solid color-mix(in srgb, var(--portal-text-primary) 10%, transparent);
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--dt-card) 90%, var(--portal-surface-field));
+  transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
 }
 
 :root[data-shell='portal']
   :is([data-page-surface], [data-slot='dialog-content'])
   [data-slot='search-field'][data-variant='box']:hover {
-  border-color: var(--portal-raw-ink-22);
+  border-color: color-mix(in srgb, var(--portal-text-brand) 40%, transparent);
 }
 
 :root[data-shell='portal']
   :is([data-page-surface], [data-slot='dialog-content'])
   [data-slot='search-field'][data-variant='box']:focus-within {
   border-color: var(--portal-text-brand);
-  box-shadow: inset 0 0 0 0.5px var(--portal-text-brand);
+  box-shadow: 0 0 0 3px var(--portal-surface-brand-selected);
+}
+
+:root[data-shell='portal'] [data-page-surface] .catalog-quick-filters [data-slot='segmented-control'] {
+  height: 2.25rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--portal-text-primary) 6%, var(--dt-card));
+  box-shadow: none;
+}
+
+:root[data-shell='portal'] [data-page-surface] .catalog-quick-filters [data-slot='segmented-control'] > button {
+  border-radius: 0.5rem;
+}
+
+:root[data-shell='portal'] [data-page-surface] .catalog-quick-filters [data-slot='segmented-control'] > button[aria-pressed='true'] {
+  color: var(--portal-text-brand);
+  background-color: var(--dt-card);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 10%);
+}
+
+:root[data-shell='portal'] .catalog-quick-filters button[aria-pressed='true'] .catalog-count {
+  color: inherit;
 }
 
 :root[data-shell='portal']

@@ -1,7 +1,7 @@
 import type { ApprovalCopy } from './types_approval'
 
 export const jaApproval: Partial<ApprovalCopy> = {
-  gatewayDisconnected: 'Hermes ゲートウェイが接続されていません',
+  gatewayDisconnected: 'Mira ゲートウェイが接続されていません',
   sendFailed: '承認応答を送信できませんでした',
   run: '実行',
   command: 'コマンド',
@@ -18,24 +18,24 @@ export const jaApproval: Partial<ApprovalCopy> = {
   allow: '許可',
   allowHint: 'サンドボックスをオフにするまで',
   denyReason: '拒否の理由',
-  denyReasonPlaceholder: 'Hermes に理由を伝える（任意）',
+  denyReasonPlaceholder: 'Mira に理由を伝える（任意）',
   access: {
     title: 'フォルダーアクセス',
     readOnly: '読み取り専用',
     readWrite: '読み取り/書き込み',
     timedOut: folder =>
-      `リクエストがタイムアウトしました — フォルダー ${folder} へのアクセスは許可されませんでした。Hermes にもう一度試すよう依頼してください。`,
+      `リクエストがタイムアウトしました — フォルダー ${folder} へのアクセスは許可されませんでした。Mira にもう一度試すよう依頼してください。`,
     alwaysTitle: 'このフォルダーを常に許可しますか？',
     alwaysDescription:
-      'フォルダーがこのプロファイルのサンドボックスに追加されます。Hermes はどのチャットでも再度尋ねません。'
+      'フォルダーがこのプロファイルのサンドボックスに追加されます。Mira はどのチャットでも再度尋ねません。'
   },
   network: {
     title: 'サイトへのアクセス',
     timedOut: site =>
-      `リクエストがタイムアウトしました — ${site} へのアクセスは許可されませんでした。Hermes にもう一度試すよう依頼してください。`,
+      `リクエストがタイムアウトしました — ${site} へのアクセスは許可されませんでした。Mira にもう一度試すよう依頼してください。`,
     alwaysTitle: 'このサイトを常に許可しますか？',
     alwaysDescription:
-      'サイトがこのプロファイルの許可済みサイトに追加されます。Hermes はどのチャットでも再度尋ねません。'
+      'サイトがこのプロファイルの許可済みサイトに追加されます。Mira はどのチャットでも再度尋ねません。'
   },
   device: {
     badge: 'あなたのコンピューター',
@@ -62,7 +62,7 @@ export const jaApproval: Partial<ApprovalCopy> = {
     device: 'このコンピューター',
     availabilityLabel: '利用可否',
     availability: { verified: '今確認済み', configured: '設定済み（未確認）', unavailable: '利用不可', unknown: '不明' },
-    unavailableNotice: '現在利用できません。このコマンドは実行されず、Hermes が別の場所で代わりに実行することもありません。',
+    unavailableNotice: '現在利用できません。このコマンドは実行されず、Mira が別の場所で代わりに実行することもありません。',
     filesLabel: 'ファイル',
     files: { host: 'そのマシン全体', device: 'このコンピューター全体', unknown: '報告なし' },
     filesNone: 'マウントされたフォルダーなし',

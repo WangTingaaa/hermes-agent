@@ -134,10 +134,10 @@ export interface FirstTimeCopy {
 
 const en: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Welcome to Hermes',
+    eyebrow: 'Mira Agent',
+    title: 'Welcome to Mira',
     subtitle: 'Give it a task. It learns how you work and keeps going while you’re away.',
-    listLabel: 'What Hermes does',
+    listLabel: 'What Mira does',
     placeNames: { connections: 'Connections' },
     lines: {
       chats: {
@@ -149,7 +149,7 @@ const en: FirstTimeCopy = {
         example: 'e.g. a research agent that knows your industry'
       },
       routines: {
-        line: 'Set it once. Hermes keeps checking.',
+        line: 'Set it once. Mira keeps checking.',
         example: 'e.g. a table for 2 opening up, a sold-out item back in stock'
       },
       connections: {
@@ -159,16 +159,17 @@ const en: FirstTimeCopy = {
     },
     style: {
       title: 'Select your style',
-      line: 'Theme and choose your Hermes artwork.',
+      line: 'Choose a theme and a local background photo.',
       action: 'Make it yours'
     },
     theme: {
-      eyebrow: 'Your Hermes',
+      eyebrow: 'Your Mira',
       title: 'Make it yours',
       subtitle: 'Give it a task. It learns how you work and keeps going while you’re away.',
       back: 'Back',
       color: 'Color',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'Blue',
         violet: 'Violet',
         pink: 'Pink',
@@ -201,7 +202,7 @@ const en: FirstTimeCopy = {
     lookAround: 'Look around',
     start: 'Let’s get to work',
     webApp: {
-      title: 'Hermes works in your browser too',
+      title: 'Mira works in your browser too',
       body: 'Open your cloud machine’s agents from any browser, even your phone.',
       open: 'Open in browser',
       dismiss: 'Dismiss'
@@ -210,25 +211,25 @@ const en: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'Ready to get started?',
-      description: 'Your own Hermes, set up in about a minute.',
+      description: 'Your own Mira, set up in about a minute.',
       action: 'Sign up to start'
     },
     meet: {
-      title: 'Meet Hermes',
+      title: 'Meet Mira',
       description: 'See what your agent can do.',
       action: 'Open'
     },
     checkIn: {
-      title: 'How’s Hermes going so far?',
+      title: 'How’s Mira going so far?',
       description: 'Keep going with what works, or try something new.',
       action: 'Open'
     }
   },
   landing: {
-    title: 'Welcome to Hermes Agent',
+    title: 'Welcome to Mira Agent',
     titlePortal: 'Welcome to Hermes Portal',
     signUp: 'Sign up to start',
-    placeholderIdeas: 'Give Hermes a task',
+    placeholderIdeas: 'Give Mira a task',
     placeholderRetired: 'Give your agent a task',
     back: 'Welcome back.',
     subtitleRetired: 'What would you like your agent to work on?',
@@ -241,7 +242,7 @@ const en: FirstTimeCopy = {
   },
   held: {
     you: 'You',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'Just now',
     title: 'I can do that',
     body: 'Sign up and I’ll start on it right away. Your own agent will be ready in about a minute.',
@@ -254,11 +255,11 @@ const en: FirstTimeCopy = {
     subtitle: 'The sign-in window closed before we could finish.',
     listLabel: 'Where signing in stands',
     account: 'Your account',
-    accountLine: 'One account for Hermes and Nous',
+    accountLine: 'Sign in with your Nous account',
     unverified: 'Unverified',
     request: 'Your request',
     saved: 'Saved',
-    opening: 'Opening Hermes',
+    opening: 'Opening Mira',
     openingLine: 'This should only take a moment',
     waiting: 'Waiting',
     tryAgain: 'Try again',
@@ -268,7 +269,7 @@ const en: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'Return visit / Check in',
-    title: 'How’s Hermes going so far?',
+    title: 'How’s Mira going so far?',
     subtitle: 'Keep going with what works, or try something new.',
     listLabel: 'Things to try',
     video: 'Turn a video into a page',
@@ -297,10 +298,10 @@ const en: FirstTimeCopy = {
 
 const fr: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Bienvenue dans Hermes',
+    eyebrow: 'Mira Agent',
+    title: 'Bienvenue dans Mira',
     subtitle: 'Confiez-lui une tâche. Il apprend votre façon de travailler et continue pendant votre absence.',
-    listLabel: 'Ce que fait Hermes',
+    listLabel: 'Ce que fait Mira',
     placeNames: { connections: 'Connexions' },
     lines: {
       chats: {
@@ -312,7 +313,7 @@ const fr: FirstTimeCopy = {
         example: 'ex. un agent recherche qui connaît votre secteur'
       },
       routines: {
-        line: 'Réglez-la une fois. Hermes continue de vérifier.',
+        line: 'Réglez-la une fois. Mira continue de vérifier.',
         example: 'ex. une table pour 2 qui se libère, un article épuisé de nouveau en stock'
       },
       connections: {
@@ -322,16 +323,17 @@ const fr: FirstTimeCopy = {
     },
     style: {
       title: 'Choisissez votre style',
-      line: 'Thème et illustration de votre Hermes.',
+      line: 'Choisissez un thème et une photo locale en arrière-plan.',
       action: 'À votre image'
     },
     theme: {
-      eyebrow: 'Votre Hermes',
+      eyebrow: 'Votre Mira',
       title: 'À votre image',
       subtitle: 'Confiez-lui une tâche. Il apprend votre façon de travailler et continue pendant votre absence.',
       back: 'Retour',
       color: 'Couleur',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'Bleu',
         violet: 'Violet',
         pink: 'Rose',
@@ -364,7 +366,7 @@ const fr: FirstTimeCopy = {
     lookAround: 'Jeter un œil',
     start: 'Au travail',
     webApp: {
-      title: 'Hermes fonctionne aussi dans votre navigateur',
+      title: 'Mira fonctionne aussi dans votre navigateur',
       body: 'Ouvrez les agents de votre machine cloud depuis n’importe quel navigateur, même sur votre téléphone.',
       open: 'Ouvrir dans le navigateur',
       dismiss: 'Fermer'
@@ -373,25 +375,25 @@ const fr: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'Prêt à commencer ?',
-      description: 'Votre propre Hermes, prêt en une minute environ.',
+      description: 'Votre propre Mira, prêt en une minute environ.',
       action: 'S’inscrire pour commencer'
     },
     meet: {
-      title: 'Découvrir Hermes',
+      title: 'Découvrir Mira',
       description: 'Voyez ce que votre agent sait faire.',
       action: 'Ouvrir'
     },
     checkIn: {
-      title: 'Comment se passe Hermes jusqu’ici ?',
+      title: 'Comment se passe Mira jusqu’ici ?',
       description: 'Continuez ce qui marche, ou essayez autre chose.',
       action: 'Ouvrir'
     }
   },
   landing: {
-    title: 'Bienvenue dans Hermes Agent',
+    title: 'Bienvenue dans Mira Agent',
     titlePortal: 'Bienvenue dans Hermes Portal',
     signUp: 'S’inscrire pour commencer',
-    placeholderIdeas: 'Confiez une tâche à Hermes',
+    placeholderIdeas: 'Confiez une tâche à Mira',
     placeholderRetired: 'Confiez une tâche à votre agent',
     back: 'Bon retour.',
     subtitleRetired: 'Sur quoi votre agent doit-il travailler ?',
@@ -404,7 +406,7 @@ const fr: FirstTimeCopy = {
   },
   held: {
     you: 'Vous',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'À l’instant',
     title: 'Je peux m’en charger',
     body: 'Inscrivez-vous et je m’y mets tout de suite. Votre propre agent sera prêt en une minute environ.',
@@ -417,11 +419,11 @@ const fr: FirstTimeCopy = {
     subtitle: 'La fenêtre de connexion s’est fermée avant la fin.',
     listLabel: 'Où en est la connexion',
     account: 'Votre compte',
-    accountLine: 'Un seul compte pour Hermes et Nous',
+    accountLine: 'Connectez-vous avec votre compte Nous',
     unverified: 'Non vérifié',
     request: 'Votre demande',
     saved: 'Enregistrée',
-    opening: 'Ouverture de Hermes',
+    opening: 'Ouverture de Mira',
     openingLine: 'Cela ne devrait prendre qu’un instant',
     waiting: 'En attente',
     tryAgain: 'Réessayer',
@@ -431,7 +433,7 @@ const fr: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'Retour / Point d’étape',
-    title: 'Comment se passe Hermes jusqu’ici ?',
+    title: 'Comment se passe Mira jusqu’ici ?',
     subtitle: 'Continuez ce qui marche, ou essayez autre chose.',
     listLabel: 'Idées à essayer',
     video: 'Transformer une vidéo en page',
@@ -460,10 +462,10 @@ const fr: FirstTimeCopy = {
 
 const de: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Willkommen bei Hermes',
+    eyebrow: 'Mira Agent',
+    title: 'Willkommen bei Mira',
     subtitle: 'Gib ihm eine Aufgabe. Er lernt, wie du arbeitest, und macht weiter, während du weg bist.',
-    listLabel: 'Was Hermes kann',
+    listLabel: 'Was Mira kann',
     placeNames: { connections: 'Verbindungen' },
     lines: {
       chats: {
@@ -475,7 +477,7 @@ const de: FirstTimeCopy = {
         example: 'z. B. ein Rechercheagent, der deine Branche kennt'
       },
       routines: {
-        line: 'Einmal einrichten. Hermes prüft weiter.',
+        line: 'Einmal einrichten. Mira prüft weiter.',
         example: 'z. B. ein Tisch für 2, der frei wird, ein ausverkaufter Artikel wieder auf Lager'
       },
       connections: {
@@ -485,16 +487,17 @@ const de: FirstTimeCopy = {
     },
     style: {
       title: 'Wähle deinen Stil',
-      line: 'Design und Hermes-Artwork auswählen.',
+      line: 'Wähle ein Design und ein lokales Hintergrundfoto.',
       action: 'Mach es zu deinem'
     },
     theme: {
-      eyebrow: 'Dein Hermes',
+      eyebrow: 'Dein Mira',
       title: 'Mach es zu deinem',
       subtitle: 'Gib ihm eine Aufgabe. Er lernt, wie du arbeitest, und macht weiter, während du weg bist.',
       back: 'Zurück',
       color: 'Farbe',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'Blau',
         violet: 'Violett',
         pink: 'Pink',
@@ -527,7 +530,7 @@ const de: FirstTimeCopy = {
     lookAround: 'Umschauen',
     start: 'An die Arbeit',
     webApp: {
-      title: 'Hermes läuft auch in deinem Browser',
+      title: 'Mira läuft auch in deinem Browser',
       body: 'Öffne die Agenten deiner Cloud-Maschine in jedem Browser, sogar auf deinem Handy.',
       open: 'Im Browser öffnen',
       dismiss: 'Schließen'
@@ -536,25 +539,25 @@ const de: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'Bereit loszulegen?',
-      description: 'Dein eigenes Hermes, in etwa einer Minute eingerichtet.',
+      description: 'Dein eigenes Mira, in etwa einer Minute eingerichtet.',
       action: 'Registrieren und loslegen'
     },
     meet: {
-      title: 'Hermes kennenlernen',
+      title: 'Mira kennenlernen',
       description: 'Sieh dir an, was dein Agent kann.',
       action: 'Öffnen'
     },
     checkIn: {
-      title: 'Wie läuft es bisher mit Hermes?',
+      title: 'Wie läuft es bisher mit Mira?',
       description: 'Mach weiter mit dem, was funktioniert, oder probier etwas Neues.',
       action: 'Öffnen'
     }
   },
   landing: {
-    title: 'Willkommen bei Hermes Agent',
+    title: 'Willkommen bei Mira Agent',
     titlePortal: 'Willkommen bei Hermes Portal',
     signUp: 'Registrieren und loslegen',
-    placeholderIdeas: 'Gib Hermes eine Aufgabe',
+    placeholderIdeas: 'Gib Mira eine Aufgabe',
     placeholderRetired: 'Gib deinem Agenten eine Aufgabe',
     back: 'Willkommen zurück.',
     subtitleRetired: 'Woran soll dein Agent arbeiten?',
@@ -567,7 +570,7 @@ const de: FirstTimeCopy = {
   },
   held: {
     you: 'Du',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'Gerade eben',
     title: 'Das kann ich erledigen',
     body: 'Registriere dich und ich lege sofort los. Dein eigener Agent ist in etwa einer Minute bereit.',
@@ -581,11 +584,11 @@ const de: FirstTimeCopy = {
     subtitle: 'Das Anmeldefenster wurde geschlossen, bevor wir fertig waren.',
     listLabel: 'Stand der Anmeldung',
     account: 'Dein Konto',
-    accountLine: 'Ein Konto für Hermes und Nous',
+    accountLine: 'Mit Ihrem Nous-Konto anmelden',
     unverified: 'Nicht bestätigt',
     request: 'Deine Anfrage',
     saved: 'Gespeichert',
-    opening: 'Hermes wird geöffnet',
+    opening: 'Mira wird geöffnet',
     openingLine: 'Das dauert nur einen Moment',
     waiting: 'Wartet',
     tryAgain: 'Erneut versuchen',
@@ -595,7 +598,7 @@ const de: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'Wiederbesuch / Rückfrage',
-    title: 'Wie läuft es bisher mit Hermes?',
+    title: 'Wie läuft es bisher mit Mira?',
     subtitle: 'Mach weiter mit dem, was funktioniert, oder probier etwas Neues.',
     listLabel: 'Zum Ausprobieren',
     video: 'Ein Video in eine Seite verwandeln',
@@ -624,10 +627,10 @@ const de: FirstTimeCopy = {
 
 const es: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Te damos la bienvenida a Hermes',
+    eyebrow: 'Mira Agent',
+    title: 'Te damos la bienvenida a Mira',
     subtitle: 'Dale una tarea. Aprende cómo trabajas y sigue mientras no estás.',
-    listLabel: 'Qué hace Hermes',
+    listLabel: 'Qué hace Mira',
     placeNames: { connections: 'Conexiones' },
     lines: {
       chats: {
@@ -639,7 +642,7 @@ const es: FirstTimeCopy = {
         example: 'p. ej. un agente de investigación que conoce tu sector'
       },
       routines: {
-        line: 'Configúrala una vez. Hermes sigue comprobando.',
+        line: 'Configúrala una vez. Mira sigue comprobando.',
         example: 'p. ej. una mesa para 2 que se libera, un artículo agotado que vuelve a estar disponible'
       },
       connections: {
@@ -649,16 +652,17 @@ const es: FirstTimeCopy = {
     },
     style: {
       title: 'Elige tu estilo',
-      line: 'Tema e ilustración de tu Hermes.',
+      line: 'Elige un tema y una foto local de fondo.',
       action: 'Hazlo tuyo'
     },
     theme: {
-      eyebrow: 'Tu Hermes',
+      eyebrow: 'Tu Mira',
       title: 'Hazlo tuyo',
       subtitle: 'Dale una tarea. Aprende cómo trabajas y sigue mientras no estás.',
       back: 'Atrás',
       color: 'Color',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'Azul',
         violet: 'Violeta',
         pink: 'Rosa',
@@ -691,7 +695,7 @@ const es: FirstTimeCopy = {
     lookAround: 'Echar un vistazo',
     start: 'Manos a la obra',
     webApp: {
-      title: 'Hermes también funciona en tu navegador',
+      title: 'Mira también funciona en tu navegador',
       body: 'Abre los agentes de tu máquina en la nube desde cualquier navegador, incluso desde tu teléfono.',
       open: 'Abrir en el navegador',
       dismiss: 'Descartar'
@@ -700,25 +704,25 @@ const es: FirstTimeCopy = {
   tray: {
     signUp: {
       title: '¿Listo para empezar?',
-      description: 'Tu propio Hermes, listo en un minuto aproximadamente.',
+      description: 'Tu propio Mira, listo en un minuto aproximadamente.',
       action: 'Regístrate para empezar'
     },
     meet: {
-      title: 'Conoce Hermes',
+      title: 'Conoce Mira',
       description: 'Mira lo que puede hacer tu agente.',
       action: 'Abrir'
     },
     checkIn: {
-      title: '¿Qué tal te va con Hermes?',
+      title: '¿Qué tal te va con Mira?',
       description: 'Sigue con lo que funciona o prueba algo nuevo.',
       action: 'Abrir'
     }
   },
   landing: {
-    title: 'Te damos la bienvenida a Hermes Agent',
+    title: 'Te damos la bienvenida a Mira Agent',
     titlePortal: 'Te damos la bienvenida a Hermes Portal',
     signUp: 'Regístrate para empezar',
-    placeholderIdeas: 'Dale una tarea a Hermes',
+    placeholderIdeas: 'Dale una tarea a Mira',
     placeholderRetired: 'Dale una tarea a tu agente',
     back: 'Hola de nuevo.',
     subtitleRetired: '¿En qué quieres que trabaje tu agente?',
@@ -731,7 +735,7 @@ const es: FirstTimeCopy = {
   },
   held: {
     you: 'Tú',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'Justo ahora',
     title: 'Puedo hacerlo',
     body: 'Regístrate y empiezo ahora mismo. Tu propio agente estará listo en un minuto aproximadamente.',
@@ -744,11 +748,11 @@ const es: FirstTimeCopy = {
     subtitle: 'La ventana de inicio de sesión se cerró antes de terminar.',
     listLabel: 'Estado del inicio de sesión',
     account: 'Tu cuenta',
-    accountLine: 'Una cuenta para Hermes y Nous',
+    accountLine: 'Inicia sesión con tu cuenta de Nous',
     unverified: 'Sin verificar',
     request: 'Tu petición',
     saved: 'Guardada',
-    opening: 'Abriendo Hermes',
+    opening: 'Abriendo Mira',
     openingLine: 'Solo tardará un momento',
     waiting: 'En espera',
     tryAgain: 'Reintentar',
@@ -758,7 +762,7 @@ const es: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'Regreso / Consulta',
-    title: '¿Qué tal te va con Hermes?',
+    title: '¿Qué tal te va con Mira?',
     subtitle: 'Sigue con lo que funciona o prueba algo nuevo.',
     listLabel: 'Cosas para probar',
     video: 'Convertir un vídeo en una página',
@@ -787,10 +791,10 @@ const es: FirstTimeCopy = {
 
 const ja: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Hermes へようこそ',
+    eyebrow: 'Mira Agent',
+    title: 'Mira へようこそ',
     subtitle: 'タスクを任せてください。あなたの働き方を学び、留守の間も進め続けます。',
-    listLabel: 'Hermes にできること',
+    listLabel: 'Mira にできること',
     placeNames: { connections: '接続' },
     lines: {
       chats: {
@@ -802,7 +806,7 @@ const ja: FirstTimeCopy = {
         example: '例：業界を知っているリサーチエージェント'
       },
       routines: {
-        line: '一度設定すれば、Hermes が確認し続けます。',
+        line: '一度設定すれば、Mira が確認し続けます。',
         example: '例：2 名の席が空いたとき、売り切れ商品が再入荷したとき'
       },
       connections: {
@@ -812,16 +816,17 @@ const ja: FirstTimeCopy = {
     },
     style: {
       title: 'スタイルを選ぶ',
-      line: 'テーマと Hermes のアートワークを選びます。',
+      line: 'テーマとローカルの背景写真を選びます。',
       action: '自分好みに'
     },
     theme: {
-      eyebrow: 'あなたの Hermes',
+      eyebrow: 'あなたの Mira',
       title: '自分好みに',
       subtitle: 'タスクを任せてください。あなたの働き方を学び、留守の間も進め続けます。',
       back: '戻る',
       color: 'カラー',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'ブルー',
         violet: 'バイオレット',
         pink: 'ピンク',
@@ -854,7 +859,7 @@ const ja: FirstTimeCopy = {
     lookAround: '見てまわる',
     start: 'さっそく始める',
     webApp: {
-      title: 'Hermes はブラウザでも使えます',
+      title: 'Mira はブラウザでも使えます',
       body: 'クラウドマシンのエージェントを、スマートフォンを含むどのブラウザからでも開けます。',
       open: 'ブラウザで開く',
       dismiss: '閉じる'
@@ -863,25 +868,25 @@ const ja: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'さっそく始めますか？',
-      description: 'あなた専用の Hermes を、1 分ほどで準備します。',
+      description: 'あなた専用の Mira を、1 分ほどで準備します。',
       action: '登録して始める'
     },
     meet: {
-      title: 'Hermes について',
+      title: 'Mira について',
       description: 'エージェントにできることを見てみましょう。',
       action: '開く'
     },
     checkIn: {
-      title: 'Hermes の使い心地はいかがですか？',
+      title: 'Mira の使い心地はいかがですか？',
       description: 'うまくいっていることを続けるか、新しいことを試しましょう。',
       action: '開く'
     }
   },
   landing: {
-    title: 'Hermes Agent へようこそ',
+    title: 'Mira Agent へようこそ',
     titlePortal: 'Hermes Portal へようこそ',
     signUp: '登録して始める',
-    placeholderIdeas: 'Hermes にタスクを任せる',
+    placeholderIdeas: 'Mira にタスクを任せる',
     placeholderRetired: 'エージェントにタスクを任せる',
     back: 'おかえりなさい。',
     subtitleRetired: 'エージェントに何を任せますか？',
@@ -894,7 +899,7 @@ const ja: FirstTimeCopy = {
   },
   held: {
     you: 'あなた',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'たった今',
     title: 'お任せください',
     body: '登録すれば、すぐに取りかかります。あなた専用のエージェントは 1 分ほどで準備できます。',
@@ -907,11 +912,11 @@ const ja: FirstTimeCopy = {
     subtitle: '完了する前にサインイン画面が閉じました。',
     listLabel: 'サインインの状況',
     account: 'アカウント',
-    accountLine: 'Hermes と Nous で共通のアカウント',
+    accountLine: 'Nous アカウントでログイン',
     unverified: '未確認',
     request: 'リクエスト',
     saved: '保存済み',
-    opening: 'Hermes を開いています',
+    opening: 'Mira を開いています',
     openingLine: 'すぐに終わります',
     waiting: '待機中',
     tryAgain: 'もう一度試す',
@@ -921,7 +926,7 @@ const ja: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: '再訪 / チェックイン',
-    title: 'Hermes の使い心地はいかがですか？',
+    title: 'Mira の使い心地はいかがですか？',
     subtitle: 'うまくいっていることを続けるか、新しいことを試しましょう。',
     listLabel: '試してみること',
     video: '動画をページにまとめる',
@@ -950,10 +955,10 @@ const ja: FirstTimeCopy = {
 
 const zh: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: '欢迎使用 Hermes',
+    eyebrow: 'Mira Agent',
+    title: '欢迎使用 Mira',
     subtitle: '交给它一个任务。它会了解你的工作方式，并在你离开时继续推进。',
-    listLabel: 'Hermes 能做什么',
+    listLabel: 'Mira 能做什么',
     placeNames: { connections: '连接' },
     lines: {
       chats: {
@@ -965,7 +970,7 @@ const zh: FirstTimeCopy = {
         example: '例如：了解你所在行业的研究智能体'
       },
       routines: {
-        line: '设置一次，Hermes 会持续检查。',
+        line: '设置一次，Mira 会持续检查。',
         example: '例如：有 2 人桌空出来时、售罄商品重新到货时'
       },
       connections: {
@@ -975,16 +980,17 @@ const zh: FirstTimeCopy = {
     },
     style: {
       title: '选择你的风格',
-      line: '选择主题和你的 Hermes 插画。',
+      line: '选择主题和本地背景照片。',
       action: '打造你的风格'
     },
     theme: {
-      eyebrow: '你的 Hermes',
+      eyebrow: '你的 Mira',
       title: '打造你的风格',
       subtitle: '交给它一个任务。它会了解你的工作方式，并在你离开时继续推进。',
       back: '返回',
       color: '颜色',
       colors: {
+        wenjing: '文镜',
         blue: '蓝色',
         violet: '紫色',
         pink: '粉色',
@@ -1017,7 +1023,7 @@ const zh: FirstTimeCopy = {
     lookAround: '先看看',
     start: '开始工作',
     webApp: {
-      title: 'Hermes 也能在浏览器中使用',
+      title: 'Mira 也能在浏览器中使用',
       body: '在任意浏览器中打开你云端机器上的智能体，手机也可以。',
       open: '在浏览器中打开',
       dismiss: '关闭'
@@ -1026,25 +1032,25 @@ const zh: FirstTimeCopy = {
   tray: {
     signUp: {
       title: '准备好开始了吗？',
-      description: '你自己的 Hermes，大约一分钟即可设置好。',
+      description: '你自己的 Mira，大约一分钟即可设置好。',
       action: '注册并开始'
     },
     meet: {
-      title: '认识 Hermes',
+      title: '认识 Mira',
       description: '看看你的智能体能做什么。',
       action: '打开'
     },
     checkIn: {
-      title: 'Hermes 用得怎么样？',
+      title: 'Mira 用得怎么样？',
       description: '继续用顺手的，或者试试新东西。',
       action: '打开'
     }
   },
   landing: {
-    title: '欢迎使用 Hermes Agent',
+    title: '欢迎使用 Mira Agent',
     titlePortal: '欢迎使用 Hermes Portal',
     signUp: '注册并开始',
-    placeholderIdeas: '给 Hermes 布置任务',
+    placeholderIdeas: '给 Mira 布置任务',
     placeholderRetired: '给你的智能体布置任务',
     back: '欢迎回来。',
     subtitleRetired: '你想让智能体做些什么？',
@@ -1057,7 +1063,7 @@ const zh: FirstTimeCopy = {
   },
   held: {
     you: '你',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: '刚刚',
     title: '这个我能做',
     body: '注册后我会立刻开始。你自己的智能体大约一分钟就能准备好。',
@@ -1070,11 +1076,11 @@ const zh: FirstTimeCopy = {
     subtitle: '登录窗口在完成前关闭了。',
     listLabel: '登录进度',
     account: '你的账户',
-    accountLine: 'Hermes 与 Nous 共用一个账户',
+    accountLine: '使用 Nous 账户登录',
     unverified: '未验证',
     request: '你的请求',
     saved: '已保存',
-    opening: '正在打开 Hermes',
+    opening: '正在打开 Mira',
     openingLine: '马上就好',
     waiting: '等待中',
     tryAgain: '重试',
@@ -1084,7 +1090,7 @@ const zh: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: '回访 / 问候',
-    title: 'Hermes 用得怎么样？',
+    title: 'Mira 用得怎么样？',
     subtitle: '继续用顺手的，或者试试新东西。',
     listLabel: '可以试试',
     video: '把视频变成一页',
@@ -1113,10 +1119,10 @@ const zh: FirstTimeCopy = {
 
 const zhHant: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: '歡迎使用 Hermes',
+    eyebrow: 'Mira Agent',
+    title: '歡迎使用 Mira',
     subtitle: '交給它一項任務。它會了解你的工作方式，並在你離開時繼續進行。',
-    listLabel: 'Hermes 能做什麼',
+    listLabel: 'Mira 能做什麼',
     placeNames: { connections: '連線' },
     lines: {
       chats: {
@@ -1128,7 +1134,7 @@ const zhHant: FirstTimeCopy = {
         example: '例如：了解你所在產業的研究代理'
       },
       routines: {
-        line: '設定一次，Hermes 會持續檢查。',
+        line: '設定一次，Mira 會持續檢查。',
         example: '例如：有 2 人桌空出來時、售完的商品重新到貨時'
       },
       connections: {
@@ -1138,16 +1144,17 @@ const zhHant: FirstTimeCopy = {
     },
     style: {
       title: '選擇你的風格',
-      line: '選擇主題和你的 Hermes 插畫。',
+      line: '選擇主題和本機背景照片。',
       action: '打造你的風格'
     },
     theme: {
-      eyebrow: '你的 Hermes',
+      eyebrow: '你的 Mira',
       title: '打造你的風格',
       subtitle: '交給它一項任務。它會了解你的工作方式，並在你離開時繼續進行。',
       back: '返回',
       color: '顏色',
       colors: {
+        wenjing: '文鏡',
         blue: '藍色',
         violet: '紫色',
         pink: '粉紅色',
@@ -1180,7 +1187,7 @@ const zhHant: FirstTimeCopy = {
     lookAround: '先看看',
     start: '開始工作',
     webApp: {
-      title: 'Hermes 也能在瀏覽器中使用',
+      title: 'Mira 也能在瀏覽器中使用',
       body: '在任何瀏覽器中開啟你雲端機器上的代理，手機也可以。',
       open: '在瀏覽器中開啟',
       dismiss: '關閉'
@@ -1189,25 +1196,25 @@ const zhHant: FirstTimeCopy = {
   tray: {
     signUp: {
       title: '準備好開始了嗎？',
-      description: '你自己的 Hermes，大約一分鐘即可設定好。',
+      description: '你自己的 Mira，大約一分鐘即可設定好。',
       action: '註冊並開始'
     },
     meet: {
-      title: '認識 Hermes',
+      title: '認識 Mira',
       description: '看看你的代理能做什麼。',
       action: '開啟'
     },
     checkIn: {
-      title: 'Hermes 用得怎麼樣？',
+      title: 'Mira 用得怎麼樣？',
       description: '繼續用順手的，或者試試新東西。',
       action: '開啟'
     }
   },
   landing: {
-    title: '歡迎使用 Hermes Agent',
+    title: '歡迎使用 Mira Agent',
     titlePortal: '歡迎使用 Hermes Portal',
     signUp: '註冊並開始',
-    placeholderIdeas: '交辦任務給 Hermes',
+    placeholderIdeas: '交辦任務給 Mira',
     placeholderRetired: '交辦任務給你的代理',
     back: '歡迎回來。',
     subtitleRetired: '你想讓代理做些什麼？',
@@ -1220,7 +1227,7 @@ const zhHant: FirstTimeCopy = {
   },
   held: {
     you: '你',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: '剛剛',
     title: '這個我能做',
     body: '註冊後我會馬上開始。你自己的代理大約一分鐘就能準備好。',
@@ -1233,11 +1240,11 @@ const zhHant: FirstTimeCopy = {
     subtitle: '登入視窗在完成前關閉了。',
     listLabel: '登入進度',
     account: '你的帳戶',
-    accountLine: 'Hermes 與 Nous 共用一個帳戶',
+    accountLine: '使用 Nous 帳戶登入',
     unverified: '未驗證',
     request: '你的請求',
     saved: '已儲存',
-    opening: '正在開啟 Hermes',
+    opening: '正在開啟 Mira',
     openingLine: '馬上就好',
     waiting: '等待中',
     tryAgain: '再試一次',
@@ -1247,7 +1254,7 @@ const zhHant: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: '回訪 / 問候',
-    title: 'Hermes 用得怎麼樣？',
+    title: 'Mira 用得怎麼樣？',
     subtitle: '繼續用順手的，或者試試新東西。',
     listLabel: '可以試試',
     video: '把影片變成一頁',
@@ -1276,10 +1283,10 @@ const zhHant: FirstTimeCopy = {
 
 const ru: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'Добро пожаловать в Hermes',
-    subtitle: 'Дайте задачу. Hermes изучит, как вы работаете, и продолжит, пока вас нет.',
-    listLabel: 'Что умеет Hermes',
+    eyebrow: 'Mira Agent',
+    title: 'Добро пожаловать в Mira',
+    subtitle: 'Дайте задачу. Mira изучит, как вы работаете, и продолжит, пока вас нет.',
+    listLabel: 'Что умеет Mira',
     placeNames: { connections: 'Подключения' },
     lines: {
       chats: {
@@ -1291,7 +1298,7 @@ const ru: FirstTimeCopy = {
         example: 'напр. исследовательский агент, знающий вашу отрасль'
       },
       routines: {
-        line: 'Настройте один раз. Hermes продолжит проверять.',
+        line: 'Настройте один раз. Mira продолжит проверять.',
         example: 'напр. освободился столик на двоих, распроданный товар снова в наличии'
       },
       connections: {
@@ -1301,16 +1308,17 @@ const ru: FirstTimeCopy = {
     },
     style: {
       title: 'Выберите стиль',
-      line: 'Тема и иллюстрация вашего Hermes.',
+      line: 'Выберите тему и фоновое фото с устройства.',
       action: 'Под себя'
     },
     theme: {
-      eyebrow: 'Ваш Hermes',
+      eyebrow: 'Ваш Mira',
       title: 'Под себя',
-      subtitle: 'Дайте задачу. Hermes изучит, как вы работаете, и продолжит, пока вас нет.',
+      subtitle: 'Дайте задачу. Mira изучит, как вы работаете, и продолжит, пока вас нет.',
       back: 'Назад',
       color: 'Цвет',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'Синий',
         violet: 'Фиолетовый',
         pink: 'Розовый',
@@ -1343,7 +1351,7 @@ const ru: FirstTimeCopy = {
     lookAround: 'Осмотреться',
     start: 'За работу',
     webApp: {
-      title: 'Hermes работает и в браузере',
+      title: 'Mira работает и в браузере',
       body: 'Открывайте агентов своей облачной машины в любом браузере, даже на телефоне.',
       open: 'Открыть в браузере',
       dismiss: 'Закрыть'
@@ -1352,25 +1360,25 @@ const ru: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'Готовы начать?',
-      description: 'Ваш собственный Hermes, готов примерно за минуту.',
+      description: 'Ваш собственный Mira, готов примерно за минуту.',
       action: 'Зарегистрироваться'
     },
     meet: {
-      title: 'Знакомство с Hermes',
+      title: 'Знакомство с Mira',
       description: 'Посмотрите, что умеет ваш агент.',
       action: 'Открыть'
     },
     checkIn: {
-      title: 'Как вам Hermes?',
+      title: 'Как вам Mira?',
       description: 'Продолжайте то, что работает, или попробуйте новое.',
       action: 'Открыть'
     }
   },
   landing: {
-    title: 'Добро пожаловать в Hermes Agent',
+    title: 'Добро пожаловать в Mira Agent',
     titlePortal: 'Добро пожаловать в Hermes Portal',
     signUp: 'Зарегистрироваться',
-    placeholderIdeas: 'Дайте Hermes задачу',
+    placeholderIdeas: 'Дайте Mira задачу',
     placeholderRetired: 'Дайте агенту задачу',
     back: 'С возвращением.',
     subtitleRetired: 'Над чем поработать вашему агенту?',
@@ -1383,7 +1391,7 @@ const ru: FirstTimeCopy = {
   },
   held: {
     you: 'Вы',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'Только что',
     title: 'Я могу это сделать',
     body: 'Зарегистрируйтесь, и я сразу начну. Ваш собственный агент будет готов примерно за минуту.',
@@ -1396,11 +1404,11 @@ const ru: FirstTimeCopy = {
     subtitle: 'Окно входа закрылось раньше, чем мы закончили.',
     listLabel: 'Как идёт вход',
     account: 'Ваш аккаунт',
-    accountLine: 'Один аккаунт для Hermes и Nous',
+    accountLine: 'Войдите с аккаунтом Nous',
     unverified: 'Не подтверждён',
     request: 'Ваш запрос',
     saved: 'Сохранён',
-    opening: 'Открываем Hermes',
+    opening: 'Открываем Mira',
     openingLine: 'Это займёт всего момент',
     waiting: 'Ожидание',
     tryAgain: 'Попробовать снова',
@@ -1410,7 +1418,7 @@ const ru: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'Возвращение / Как дела',
-    title: 'Как вам Hermes?',
+    title: 'Как вам Mira?',
     subtitle: 'Продолжайте то, что работает, или попробуйте новое.',
     listLabel: 'Что попробовать',
     video: 'Превратить видео в страницу',
@@ -1439,10 +1447,10 @@ const ru: FirstTimeCopy = {
 
 const ar: FirstTimeCopy = {
   splash: {
-    eyebrow: 'Hermes Agent',
-    title: 'مرحبًا بك في Hermes',
+    eyebrow: 'Mira Agent',
+    title: 'مرحبًا بك في Mira',
     subtitle: 'أعطه مهمة. يتعلّم طريقة عملك ويواصل أثناء غيابك.',
-    listLabel: 'ما يفعله Hermes',
+    listLabel: 'ما يفعله Mira',
     placeNames: { connections: 'الاتصالات' },
     lines: {
       chats: {
@@ -1454,7 +1462,7 @@ const ar: FirstTimeCopy = {
         example: 'مثلًا: وكيل بحث يعرف مجال عملك'
       },
       routines: {
-        line: 'اضبطه مرة واحدة. يواصل Hermes التحقق.',
+        line: 'اضبطه مرة واحدة. يواصل Mira التحقق.',
         example: 'مثلًا: طاولة لشخصين أصبحت متاحة، منتج نفد عاد إلى المخزون'
       },
       connections: {
@@ -1464,16 +1472,17 @@ const ar: FirstTimeCopy = {
     },
     style: {
       title: 'اختر أسلوبك',
-      line: 'السمة والعمل الفني لـ Hermes الخاص بك.',
+      line: 'اختر سمة وصورة خلفية من جهازك.',
       action: 'اجعله على ذوقك'
     },
     theme: {
-      eyebrow: 'Hermes الخاص بك',
+      eyebrow: 'Mira الخاص بك',
       title: 'اجعله على ذوقك',
       subtitle: 'أعطه مهمة. يتعلّم طريقة عملك ويواصل أثناء غيابك.',
       back: 'رجوع',
       color: 'اللون',
       colors: {
+        wenjing: 'Wenjing',
         blue: 'أزرق',
         violet: 'بنفسجي',
         pink: 'وردي',
@@ -1506,7 +1515,7 @@ const ar: FirstTimeCopy = {
     lookAround: 'ألقِ نظرة',
     start: 'لنبدأ العمل',
     webApp: {
-      title: 'يعمل Hermes في متصفحك أيضًا',
+      title: 'يعمل Mira في متصفحك أيضًا',
       body: 'افتح وكلاء جهازك السحابي من أي متصفح، حتى من هاتفك.',
       open: 'افتح في المتصفح',
       dismiss: 'إغلاق'
@@ -1515,25 +1524,25 @@ const ar: FirstTimeCopy = {
   tray: {
     signUp: {
       title: 'هل أنت مستعد للبدء؟',
-      description: 'نسختك الخاصة من Hermes، جاهزة في نحو دقيقة.',
+      description: 'نسختك الخاصة من Mira، جاهزة في نحو دقيقة.',
       action: 'سجّل للبدء'
     },
     meet: {
-      title: 'تعرّف على Hermes',
+      title: 'تعرّف على Mira',
       description: 'اكتشف ما يستطيع وكيلك فعله.',
       action: 'فتح'
     },
     checkIn: {
-      title: 'كيف تجد Hermes حتى الآن؟',
+      title: 'كيف تجد Mira حتى الآن؟',
       description: 'واصل ما ينجح، أو جرّب شيئًا جديدًا.',
       action: 'فتح'
     }
   },
   landing: {
-    title: 'مرحبًا بك في Hermes Agent',
+    title: 'مرحبًا بك في Mira Agent',
     titlePortal: 'مرحبًا بك في Hermes Portal',
     signUp: 'سجّل للبدء',
-    placeholderIdeas: 'أعطِ Hermes مهمة',
+    placeholderIdeas: 'أعطِ Mira مهمة',
     placeholderRetired: 'أعطِ وكيلك مهمة',
     back: 'مرحبًا بعودتك.',
     subtitleRetired: 'على ماذا تريد أن يعمل وكيلك؟',
@@ -1546,7 +1555,7 @@ const ar: FirstTimeCopy = {
   },
   held: {
     you: 'أنت',
-    hermes: 'Hermes',
+    hermes: 'Mira',
     justNow: 'الآن',
     title: 'يمكنني فعل ذلك',
     body: 'سجّل وسأبدأ عليه فورًا. سيكون وكيلك الخاص جاهزًا في نحو دقيقة.',
@@ -1559,11 +1568,11 @@ const ar: FirstTimeCopy = {
     subtitle: 'أُغلقت نافذة تسجيل الدخول قبل أن ننتهي.',
     listLabel: 'حالة تسجيل الدخول',
     account: 'حسابك',
-    accountLine: 'حساب واحد لـ Hermes و Nous',
+    accountLine: 'سجّل الدخول باستخدام حساب Nous',
     unverified: 'غير مُتحقَّق',
     request: 'طلبك',
     saved: 'محفوظ',
-    opening: 'جارٍ فتح Hermes',
+    opening: 'جارٍ فتح Mira',
     openingLine: 'لن يستغرق ذلك سوى لحظة',
     waiting: 'في الانتظار',
     tryAgain: 'حاول مرة أخرى',
@@ -1573,7 +1582,7 @@ const ar: FirstTimeCopy = {
   },
   checkIn: {
     eyebrow: 'زيارة مجددة / اطمئنان',
-    title: 'كيف تجد Hermes حتى الآن؟',
+    title: 'كيف تجد Mira حتى الآن؟',
     subtitle: 'واصل ما ينجح، أو جرّب شيئًا جديدًا.',
     listLabel: 'أشياء لتجربتها',
     video: 'حوّل مقطع فيديو إلى صفحة',

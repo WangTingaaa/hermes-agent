@@ -34,6 +34,6 @@ export function useWorkspaceComposerHost() {
   return ref
 }
 
-export function useWorkspaceComposerTarget(id: string) {
-  return useStoreSelector($workspaceComposerHosts, hosts => hosts[id])
+export function useWorkspaceComposerTarget(id: string | null) {
+  return useStoreSelector($workspaceComposerHosts, hosts => (id ? hosts[id] : undefined))
 }

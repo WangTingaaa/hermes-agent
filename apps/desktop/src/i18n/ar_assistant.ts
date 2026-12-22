@@ -75,7 +75,7 @@ export const arAssistant = {
       reply: 'رد',
       replyingTo: author => `الرد على ${author}`,
       replyTargetUser: 'أنت',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: 'إلغاء الرد',
       dismissError: 'تجاهل الخطأ',
       errorLayers: {
@@ -152,7 +152,7 @@ export const arAssistant = {
         data_policy_denied: {
           title: 'تحتاج هذه المحادثة إلى نموذج لا يتدرّب على بياناتك',
           body: (provider, model) =>
-            `تحتوي هذه المحادثة على نتيجة من تطبيق متصل. قد يتدرّب ${model || 'هذا النموذج'} لدى ${provider} على بياناتك، لذا لم يرسلها Hermes. اختر نموذجًا لا يفعل ذلك، أو ابدأ محادثة جديدة.`
+            `تحتوي هذه المحادثة على نتيجة من تطبيق متصل. قد يتدرّب ${model || 'هذا النموذج'} لدى ${provider} على بياناتك، لذا لم يرسلها Mira. اختر نموذجًا لا يفعل ذلك، أو ابدأ محادثة جديدة.`
         },
         provider_policy_blocked: {
           title: (provider, model) => `إعدادات ${provider} تحظر ${model || 'هذا النموذج'}`,
@@ -353,23 +353,23 @@ export const arAssistant = {
       allow: 'السماح',
       allowHint: 'حتى إيقاف بيئة العزل',
       denyReason: 'سبب الرفض',
-      denyReasonPlaceholder: 'أخبر Hermes بالسبب (اختياري)',
+      denyReasonPlaceholder: 'أخبر Mira بالسبب (اختياري)',
       access: {
         title: 'الوصول إلى المجلد',
         readOnly: 'قراءة فقط',
         readWrite: 'قراءة وكتابة',
         timedOut: folder =>
-          `انتهت مهلة الطلب — لم يُمنح الوصول إلى المجلد ${folder}. اطلب من Hermes المحاولة مرة أخرى.`,
+          `انتهت مهلة الطلب — لم يُمنح الوصول إلى المجلد ${folder}. اطلب من Mira المحاولة مرة أخرى.`,
         alwaysTitle: 'السماح دائمًا بهذا المجلد؟',
         alwaysDescription:
-          'تتم إضافة المجلد إلى بيئة العزل لهذا الملف الشخصي. لن يسأل Hermes عنه مرة أخرى في أي محادثة.'
+          'تتم إضافة المجلد إلى بيئة العزل لهذا الملف الشخصي. لن يسأل Mira عنه مرة أخرى في أي محادثة.'
       },
       network: {
         title: 'الوصول إلى موقع',
-        timedOut: site => `انتهت مهلة الطلب — لم يُمنح الوصول إلى ${site}. اطلب من Hermes المحاولة مرة أخرى.`,
+        timedOut: site => `انتهت مهلة الطلب — لم يُمنح الوصول إلى ${site}. اطلب من Mira المحاولة مرة أخرى.`,
         alwaysTitle: 'السماح دائمًا بهذا الموقع؟',
         alwaysDescription:
-          'تتم إضافة الموقع إلى المواقع المسموح بها لهذا الملف الشخصي. لن يسأل Hermes عنه مرة أخرى في أي محادثة.'
+          'تتم إضافة الموقع إلى المواقع المسموح بها لهذا الملف الشخصي. لن يسأل Mira عنه مرة أخرى في أي محادثة.'
       },
       device: {
         badge: 'حاسوبك',
@@ -396,7 +396,7 @@ export const arAssistant = {
         device: 'حاسوبك',
         availabilityLabel: 'التوفر',
         availability: { verified: 'تم التحقق الآن', configured: 'مُعدّ، لم يُفحص بعد', unavailable: 'غير متاح', unknown: 'غير معروف' },
-        unavailableNotice: 'غير متاح الآن. لن يُنفَّذ هذا الأمر، ولن ينفّذه Hermes في مكان آخر بدلًا من ذلك.',
+        unavailableNotice: 'غير متاح الآن. لن يُنفَّذ هذا الأمر، ولن ينفّذه Mira في مكان آخر بدلًا من ذلك.',
         filesLabel: 'الملفات',
         files: { host: 'ذلك الجهاز بالكامل', device: 'حاسوبك بالكامل', unknown: 'غير مُبلَّغ عنه' },
         filesNone: 'لا مجلدات مركّبة',

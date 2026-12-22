@@ -524,3 +524,13 @@
   [data-glass-raised] {
   background: var(--artwork-stage-noise), linear-gradient(var(--artwork-veil));
 }
+/* Tint only the fixed photo. The other painters already repeat this stack under their content. */
+:root[data-shell='portal'][data-local-wallpaper] {
+  --wallpaper-mask: color-mix(in srgb, var(--portal-surface-canvas) var(--wallpaper-transparency), transparent);
+  --artwork-paint: linear-gradient(var(--wallpaper-mask), var(--wallpaper-mask)),
+    var(--local-wallpaper) center / cover no-repeat fixed, linear-gradient(var(--portal-surface-canvas));
+  --artwork-blend: normal;
+  --portal-surface-stage-veil: transparent;
+  --portal-surface-stage-veil-conversation: transparent;
+  --artwork-stage-noise: linear-gradient(transparent);
+}

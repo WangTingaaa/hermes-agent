@@ -20,7 +20,7 @@ import {
   setArtworkShown
 } from '../redesign/artwork'
 import { appearanceAdvancedCopy } from '../settings/appearance-advanced-copy'
-import { appearanceOverviewCopy } from '../settings/appearance-overview-copy'
+import { LocalWallpaper } from '../settings/local-wallpaper'
 
 import { CustomAccentSwatch } from './custom-accent-swatch'
 import { useFirstTimeCopy } from './first-time-copy'
@@ -35,14 +35,12 @@ const MODES = ['system', 'light', 'dark'] as const
 export function MakeItYours() {
   const { locale, t } = useI18n()
   const copy = useFirstTimeCopy().splash.theme
-  const artworkCopy = appearanceOverviewCopy(locale)
   const [spacingTitle] = appearanceAdvancedCopy(locale).density
   const spacingLabels = {
     comfortable: t.settings.appearance.sessionDensityComfortable,
     compact: t.settings.appearance.sessionDensityCompact
   }
-  const { defaultThemeName, mode, setMode, setTheme, themeName } = useTheme()
-  const ownsArtwork = themeName === defaultThemeName
+  const { mode, setMode } = useTheme()
   const density = useStore($portalDensity)
   const group = useId()
 
@@ -98,12 +96,8 @@ export function MakeItYours() {
           </fieldset>
         </div>
       </div>
-      <ArtworkPicker
-        disabled={!ownsArtwork}
-        disabledNote={artworkCopy.artworkDisabledNote}
-        onResetTheme={() => setTheme(defaultThemeName)}
-        resetThemeLabel={artworkCopy.switchToPortal}
-      />
+      {/* <ArtworkPicker /> */}
+      <LocalWallpaper />
     </>
   )
 }

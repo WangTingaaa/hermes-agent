@@ -36,7 +36,7 @@ export const zhNotices = {
     title: '您的免费额度已用尽',
     body: time =>
       (time ? `您的免费额度将于 ${time} 重置。` : '') +
-      '付费套餐每月 20 美元起，包含适用于所有模型的使用额度，还可让 Hermes 在云端运行。即使您关闭电脑，Hermes 也能继续工作。',
+      '付费套餐每月 20 美元起，包含适用于所有模型的使用额度，还可让 Mira 在云端运行。即使您关闭电脑，Mira 也能继续工作。',
     status: time => (time ? `免费额度已用尽 · ${time} 重置` : '免费额度已用尽'),
     viewPlans: '查看套餐',
     sendWhenResets: '额度重置后发送',

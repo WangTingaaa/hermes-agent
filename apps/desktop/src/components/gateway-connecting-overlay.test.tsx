@@ -1,6 +1,7 @@
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render as renderView, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '@/i18n'
 import { en } from '@/i18n/en'
 import { $desktopBoot } from '@/store/boot'
 import { $gatewaySwitching } from '@/store/gateway-switch'
@@ -12,6 +13,12 @@ import { $shellChoice } from '@/store/shell-variant'
 
 import { BootFailureOverlay } from './boot-failure-overlay'
 import { GatewayConnectingOverlay } from './gateway-connecting-overlay'
+
+function render(view: React.ReactElement) {
+  return renderView(view, {
+    wrapper: ({ children }) => <I18nProvider configClient={null} initialLocale="en">{children}</I18nProvider>
+  })
+}
 
 // Repro for the "remote gateway → stuck on CONNECTING, no way to settings"
 // report. The connecting overlay (full-screen, pointer-events on) used
@@ -255,10 +262,8 @@ it('leaves when the saved rows name a Cloud primary while its first dial is stil
         primary: 'night-owl'
       } as never)
     })
-    // The exit choreography: text out, then the overlay fades.
-    for (let step = 0; step < 3; step += 1) {
-      await act(async () => vi.advanceTimersByTime(1_000))
-    }
+    // The loading screen leaves after a single fade.
+    await act(async () => vi.advanceTimersByTime(500))
 
     expect(loadingShown()).toBe(false)
     expect($desktopBoot.get().running).toBe(true)
@@ -289,10 +294,8 @@ describe('first-run starting screen', () => {
 
     await act(async () => $introView.set('intro'))
 
-    // The exit choreography: text out, then the overlay fades.
-    for (let step = 0; step < 3; step += 1) {
-      await act(async () => vi.advanceTimersByTime(1_000))
-    }
+    // The loading screen leaves after a single fade.
+    await act(async () => vi.advanceTimersByTime(500))
 
     expect(loadingShown()).toBe(false)
   })
@@ -313,6 +316,7 @@ describe('loading copy by host', () => {
 
     expect(screen.getByText(DESKTOP_HEADLINE)).toBeTruthy()
     expect(screen.getByText(SUBTITLE)).toBeTruthy()
+    expect(document.querySelector('canvas')).toBeNull()
     expect(screen.queryByText(WEBAPP_HEADLINE)).toBeNull()
   })
 
@@ -323,6 +327,7 @@ describe('loading copy by host', () => {
 
     expect(screen.getByText(WEBAPP_HEADLINE)).toBeTruthy()
     expect(screen.getByText(SUBTITLE)).toBeTruthy()
+    expect(document.querySelector('canvas')).toBeNull()
     expect(screen.queryByText(DESKTOP_HEADLINE)).toBeNull()
   })
 })
@@ -341,7 +346,7 @@ function stubReducedMotion(on: boolean) {
   }))
 }
 
-// Under reduced motion the exit choreography is skipped outright — no dissolve, no fade — so the
+// Under reduced motion the exit choreography is skipped outright — no fade — so the
 // screen leaves the instant the gateway opens, with no frame or timer to wait on.
 describe('reduced motion', () => {
   it('unmounts the loading screen the moment the gateway opens', async () => {

@@ -1,7 +1,7 @@
 import type { ApprovalCopy } from './types_approval'
 
 export const ruApproval: Partial<ApprovalCopy> = {
-  gatewayDisconnected: 'Шлюз Hermes не подключён',
+  gatewayDisconnected: 'Шлюз Mira не подключён',
   sendFailed: 'Не удалось отправить ответ на подтверждение',
   run: 'Выполнить',
   command: 'Команда',
@@ -18,23 +18,23 @@ export const ruApproval: Partial<ApprovalCopy> = {
   allow: 'Разрешить',
   allowHint: 'До выключения песочницы',
   denyReason: 'Причина запрета',
-  denyReasonPlaceholder: 'Объясните Hermes причину (необязательно)',
+  denyReasonPlaceholder: 'Объясните Mira причину (необязательно)',
   access: {
     title: 'Доступ к папке',
     readOnly: 'Только чтение',
     readWrite: 'Чтение и запись',
     timedOut: folder =>
-      `Время ожидания запроса истекло — доступ к папке ${folder} не предоставлен. Попросите Hermes попробовать ещё раз.`,
+      `Время ожидания запроса истекло — доступ к папке ${folder} не предоставлен. Попросите Mira попробовать ещё раз.`,
     alwaysTitle: 'Всегда разрешать эту папку?',
-    alwaysDescription: 'Папка добавляется в песочницу этого профиля. Hermes больше не спросит о ней ни в одном чате.'
+    alwaysDescription: 'Папка добавляется в песочницу этого профиля. Mira больше не спросит о ней ни в одном чате.'
   },
   network: {
     title: 'Доступ к сайту',
     timedOut: site =>
-      `Время ожидания запроса истекло — доступ к ${site} не предоставлен. Попросите Hermes попробовать ещё раз.`,
+      `Время ожидания запроса истекло — доступ к ${site} не предоставлен. Попросите Mira попробовать ещё раз.`,
     alwaysTitle: 'Всегда разрешать этот сайт?',
     alwaysDescription:
-      'Сайт добавляется в разрешённые сайты этого профиля. Hermes больше не спросит о нём ни в одном чате.'
+      'Сайт добавляется в разрешённые сайты этого профиля. Mira больше не спросит о нём ни в одном чате.'
   },
   device: {
     badge: 'Ваш компьютер',
@@ -61,7 +61,7 @@ export const ruApproval: Partial<ApprovalCopy> = {
     device: 'Ваш компьютер',
     availabilityLabel: 'Доступность',
     availability: { verified: 'Проверено сейчас', configured: 'Настроено, ещё не проверено', unavailable: 'Недоступно', unknown: 'Неизвестно' },
-    unavailableNotice: 'Сейчас недоступно. Команда не будет выполнена, и Hermes не выполнит её где-то ещё вместо этого.',
+    unavailableNotice: 'Сейчас недоступно. Команда не будет выполнена, и Mira не выполнит её где-то ещё вместо этого.',
     filesLabel: 'Файлы',
     files: { host: 'Вся эта машина', device: 'Весь ваш компьютер', unknown: 'Не сообщается' },
     filesNone: 'Папки не подключены',

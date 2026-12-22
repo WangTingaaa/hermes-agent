@@ -17,11 +17,11 @@ export const esBoot = {
     },
     // Los textos de arranque de la Webapp: una pestaña del navegador no nombra la app de escritorio (lib/boot-copy).
     webapp: {
-      ready: 'Hermes está listo',
+      ready: 'Mira está listo',
       loadingHeadline: 'Cargando la app web…',
       steps: {
         startingConnection: 'Iniciando la conexión',
-        startingHermes: 'Iniciando Hermes…'
+        startingHermes: 'Iniciando Mira…'
       }
     },
     errors: {

@@ -42,7 +42,7 @@ export const deNotices = {
     title: 'Ihr kostenloses Kontingent ist aufgebraucht',
     body: time =>
       (time ? `Ihr kostenloses Kontingent wird um ${time} zurückgesetzt. ` : '') +
-      'Tarife ab 20 US-Dollar im Monat enthalten ein Kontingent für alle Modelle. Hermes arbeitet in der Cloud weiter, auch wenn Ihr Computer ausgeschaltet ist.',
+      'Tarife ab 20 US-Dollar im Monat enthalten ein Kontingent für alle Modelle. Mira arbeitet in der Cloud weiter, auch wenn Ihr Computer ausgeschaltet ist.',
     status: time => (time ? `Gratis-Kontingent aufgebraucht · Zurücksetzung um ${time}` : 'Gratis-Kontingent aufgebraucht'),
     viewPlans: 'Tarife ansehen',
     sendWhenResets: 'Nach dem Zurücksetzen senden',

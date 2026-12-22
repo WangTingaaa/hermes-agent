@@ -39,6 +39,7 @@ export interface BackupTransferTranslations {
   pitchTitle: string
   pitchPoints: string[]
   /** The pick step: this computer's agents, each ticked, with a rename field on a collision. */
+  uploadNotice: string
   agentsTitle: string
   /** A local agent whose name the cloud machine already uses. */
   collision: (cloud: string, name: string) => string

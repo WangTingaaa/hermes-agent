@@ -28,5 +28,5 @@ export const esPersonalities: PersonalitiesTranslations = {
   deleteTitle: name => `¿Eliminar la personalidad ${name}?`,
   deleteDescription: 'Si está seleccionada, los chats nuevos vuelven a no tener personalidad.',
   deleteUnsupported:
-    'Este agente no puede eliminar personalidades desde aquí: su Hermes es más antiguo o un gestor de paquetes administra su configuración. Quita la entrada donde se guarda su configuración.'
+    'Este agente no puede eliminar personalidades desde aquí: su Mira es más antiguo o un gestor de paquetes administra su configuración. Quita la entrada donde se guarda su configuración.'
 }

@@ -99,7 +99,7 @@ export const esOnboarding: TranslationOverrides['onboarding'] = {
   startChatting: 'Empezar',
   docs: provider => `Docs de ${provider}`,
   cliSignIn: {
-    intro: 'Tu navegador abre la página de inicio de sesión. Apruébala allí y Hermes hace el resto.',
+    intro: 'Tu navegador abre la página de inicio de sesión. Apruébala allí y Mira hace el resto.',
     runYourself: '¿Prefieres la terminal? Ejecuta el comando tú',
     starting: 'Abriendo la página de inicio de sesión…',
     opened:
@@ -113,10 +113,10 @@ export const esOnboarding: TranslationOverrides['onboarding'] = {
     accountAddedTitle: 'Cuenta añadida',
     signedInAgainTitle: 'Sesión iniciada',
     accountAdded: provider =>
-      `Se añadió otra cuenta de ${provider}. Hermes pasa a la siguiente cuando una alcanza el límite de su plan.`,
+      `Se añadió otra cuenta de ${provider}. Mira pasa a la siguiente cuando una alcanza el límite de su plan.`,
     signedInAgain: provider => `La cuenta de ${provider} volvió a iniciar sesión.`,
     accountsTitle: 'Cuentas',
-    accountsIntro: 'Hermes usa una cuenta a la vez y pasa a la siguiente cuando alcanza el límite de su plan.',
+    accountsIntro: 'Mira usa una cuenta a la vez y pasa a la siguiente cuando alcanza el límite de su plan.',
     addAccount: provider => `Añadir otra cuenta de ${provider}`,
     stateActive: 'En uso',
     stateReady: 'Lista',
@@ -125,6 +125,6 @@ export const esOnboarding: TranslationOverrides['onboarding'] = {
     signInAgain: 'Volver a iniciar sesión',
     remove: label => `Quitar ${label}`,
     removeDetail:
-      'Hermes deja de usar esta cuenta y olvida su inicio de sesión en este equipo. La cuenta en sí no cambia.'
+      'Mira deja de usar esta cuenta y olvida su inicio de sesión en este equipo. La cuenta en sí no cambia.'
   }
 }

@@ -659,6 +659,10 @@
   cursor: pointer;
 }
 
+:root[data-shell='portal'] .discovery-theme-color[data-accent='wenjing'] {
+  --discovery-swatch: var(--portal-raw-wenjing);
+}
+
 :root[data-shell='portal'] .discovery-theme-color[data-accent='violet'] {
   --discovery-swatch: var(--portal-raw-violet);
 }

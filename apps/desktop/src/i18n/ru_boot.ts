@@ -17,11 +17,11 @@ export const ruBoot = {
     },
     // Тексты запуска Webapp: вкладка браузера не называет десктопное приложение (lib/boot-copy).
     webapp: {
-      ready: 'Hermes готов',
+      ready: 'Mira готов',
       loadingHeadline: 'Загрузка веб-приложения…',
       steps: {
         startingConnection: 'Запуск подключения',
-        startingHermes: 'Запускаем Hermes…'
+        startingHermes: 'Запускаем Mira…'
       }
     },
     errors: {

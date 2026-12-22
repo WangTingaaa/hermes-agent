@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Codicon } from '@/components/ui/codicon'
@@ -269,6 +271,7 @@ export interface AgentsPanelProps {
  *  field. Copy stays off until every chosen name is free there and unique here. */
 export function AgentsPanel({ busy, cloud, copy, onCancel, onChange, onCopy, rows }: AgentsPanelProps) {
   const redesign = usePortalShell()
+  const noticeId = useId()
   const chosen = rows?.filter(row => row.chosen) ?? []
   const ready = chosen.length > 0 && chosen.every(row => !row.problem)
 
@@ -317,6 +320,7 @@ export function AgentsPanel({ busy, cloud, copy, onCancel, onChange, onCopy, row
           ))}
         </ul>
       )}
+      <p className="text-sm leading-5" id={noticeId}>{copy.uploadNotice}</p>
       <p className="text-xs text-muted-foreground">{copy.botNote(cloud)}</p>
       {busy && (
         <p className="text-sm" role="status">
@@ -327,7 +331,7 @@ export function AgentsPanel({ busy, cloud, copy, onCancel, onChange, onCopy, row
         <Button onClick={onCancel} variant="text">
           {copy.cancel}
         </Button>
-        <Button disabled={!ready || Boolean(busy)} onClick={onCopy}>
+        <Button aria-describedby={noticeId} disabled={!ready || Boolean(busy)} onClick={onCopy}>
           {copy.copyAgents(chosen.length, cloud)}
         </Button>
       </div>

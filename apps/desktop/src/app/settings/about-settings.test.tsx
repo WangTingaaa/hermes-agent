@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render as renderView, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { setApiRequestConnection, setApiRequestProfile } from '@/api/client'
@@ -34,6 +34,13 @@ import { machineVersionCopy } from './machine-version-copy'
 import { settingsPagesCopy } from './settings-pages-copy'
 
 const machineCopy = machineVersionCopy('en')
+
+function render(view: Parameters<typeof renderView>[0]) {
+  return renderView(view, {
+    wrapper: ({ children }) => <I18nProvider configClient={null} initialLocale="en">{children}</I18nProvider>
+  })
+}
+
 const checkHermesUpdate = vi.hoisted(() => vi.fn<(...args: unknown[]) => Promise<unknown>>())
 
 vi.mock('@/api/system', async (importOriginal): Promise<Record<string, unknown>> => ({
@@ -736,11 +743,7 @@ describe('AboutSettings', (): void => {
       $updateStatus.set({ supported: true, mechanism: 'electron-updater', channel: 'stable' })
       $backendUpdateStatus.set({ supported: true, behind: 0, channel: 'canary', channelSelectable: true })
 
-      render(
-        <I18nProvider>
-          <AboutSettings />
-        </I18nProvider>
-      )
+      render(<AboutSettings />)
 
       // Client keeps read-only packaged channel row; remote machine gets its own interactive selector.
       expect(screen.getByText(about.title)).toBeTruthy()

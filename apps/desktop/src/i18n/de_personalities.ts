@@ -28,5 +28,5 @@ export const dePersonalities: PersonalitiesTranslations = {
   deleteTitle: name => `Persönlichkeit ${name} löschen?`,
   deleteDescription: 'Ist sie ausgewählt, starten neue Chats wieder ohne Persönlichkeit.',
   deleteUnsupported:
-    'Dieser Agent kann Persönlichkeiten hier nicht löschen: Sein Hermes ist älter, oder ein Paketmanager verwaltet seine Konfiguration. Entferne den Eintrag dort, wo seine Konfiguration liegt.'
+    'Dieser Agent kann Persönlichkeiten hier nicht löschen: Sein Mira ist älter, oder ein Paketmanager verwaltet seine Konfiguration. Entferne den Eintrag dort, wo seine Konfiguration liegt.'
 }

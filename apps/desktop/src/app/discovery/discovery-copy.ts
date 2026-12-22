@@ -96,12 +96,12 @@ const en: DiscoveryCopy = {
     unread: 'Unread',
     notifications: count => `${count} ${count === 1 ? 'notification' : 'notifications'}`,
     appUpdates: 'App updates',
-    fromHermes: 'From Hermes',
+    fromHermes: 'From Mira',
     opensInNewTab: 'opens in a new tab',
     openIntroduction: 'Open introduction'
   },
   renameItem: {
-    title: 'Hermes got a new look',
+    title: 'Mira got a new look',
     description: 'See the new names and where your work lives',
     action: 'Open'
   },
@@ -117,15 +117,15 @@ const en: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'Update ready',
-    title: 'A new version of Hermes is ready',
+    title: 'A new version of Mira is ready',
     description: 'It loads when you start a new chat. Nothing you’re doing is lost.',
-    notice: 'A new Hermes is ready. It loads when you start a new chat.',
+    notice: 'A new Mira is ready. It loads when you start a new chat.',
     refresh: 'Refresh now',
     later: 'Later'
   },
   renameSplash: {
     eyebrow: 'Welcome back / What moved',
-    title: 'Hermes got a new look',
+    title: 'Mira got a new look',
     subtitle: 'New names, familiar concepts. Select a row to find its new home.',
     listLabel: 'What was renamed',
     renamed: (classic, current) => `${classic}, now ${current}`,
@@ -162,12 +162,12 @@ const fr: DiscoveryCopy = {
     unread: 'Non lu',
     notifications: count => `${count} notification${count === 1 ? '' : 's'}`,
     appUpdates: 'Mises à jour de l’app',
-    fromHermes: 'De Hermes',
+    fromHermes: 'De Mira',
     opensInNewTab: 's’ouvre dans un nouvel onglet',
     openIntroduction: 'Ouvrir la présentation'
   },
   renameItem: {
-    title: 'Hermes fait peau neuve',
+    title: 'Mira fait peau neuve',
     description: 'Voyez les nouveaux noms et où se trouve votre travail',
     action: 'Ouvrir'
   },
@@ -183,15 +183,15 @@ const fr: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'Mise à jour prête',
-    title: 'Une nouvelle version de Hermes est prête',
+    title: 'Une nouvelle version de Mira est prête',
     description: 'Elle se charge quand vous lancez une nouvelle discussion. Rien de ce que vous faites n’est perdu.',
-    notice: 'Une nouvelle version de Hermes est prête. Elle se charge quand vous lancez une nouvelle discussion.',
+    notice: 'Une nouvelle version de Mira est prête. Elle se charge quand vous lancez une nouvelle discussion.',
     refresh: 'Actualiser',
     later: 'Plus tard'
   },
   renameSplash: {
     eyebrow: 'Bon retour / Ce qui a changé',
-    title: 'Hermes fait peau neuve',
+    title: 'Mira fait peau neuve',
     subtitle: 'Nouveaux noms, concepts familiers. Choisissez une ligne pour trouver sa nouvelle place.',
     listLabel: 'Ce qui a été renommé',
     renamed: (classic, current) => `${classic}, désormais ${current}`,
@@ -228,12 +228,12 @@ const de: DiscoveryCopy = {
     unread: 'Ungelesen',
     notifications: count => `${count} Benachrichtigung${count === 1 ? '' : 'en'}`,
     appUpdates: 'App-Updates',
-    fromHermes: 'Von Hermes',
+    fromHermes: 'Von Mira',
     opensInNewTab: 'öffnet in einem neuen Tab',
     openIntroduction: 'Einführung öffnen'
   },
   renameItem: {
-    title: 'Hermes sieht jetzt neu aus',
+    title: 'Mira sieht jetzt neu aus',
     description: 'Sieh dir die neuen Namen an und wo deine Arbeit liegt',
     action: 'Öffnen'
   },
@@ -249,15 +249,15 @@ const de: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'Update bereit',
-    title: 'Eine neue Version von Hermes ist bereit',
+    title: 'Eine neue Version von Mira ist bereit',
     description: 'Sie lädt, wenn du einen neuen Chat startest. Nichts, woran du arbeitest, geht verloren.',
-    notice: 'Eine neue Version von Hermes ist bereit. Sie lädt, wenn du einen neuen Chat startest.',
+    notice: 'Eine neue Version von Mira ist bereit. Sie lädt, wenn du einen neuen Chat startest.',
     refresh: 'Jetzt neu laden',
     later: 'Später'
   },
   renameSplash: {
     eyebrow: 'Willkommen zurück / Was sich geändert hat',
-    title: 'Hermes sieht jetzt neu aus',
+    title: 'Mira sieht jetzt neu aus',
     subtitle: 'Neue Namen, vertraute Konzepte. Wähl eine Zeile, um zu sehen, wo sie jetzt liegt.',
     listLabel: 'Was umbenannt wurde',
     renamed: (classic, current) => `${classic}, jetzt ${current}`,
@@ -294,12 +294,12 @@ const es: DiscoveryCopy = {
     unread: 'No leído',
     notifications: count => `${count} ${count === 1 ? 'notificación' : 'notificaciones'}`,
     appUpdates: 'Actualizaciones de la app',
-    fromHermes: 'De Hermes',
+    fromHermes: 'De Mira',
     opensInNewTab: 'se abre en una pestaña nueva',
     openIntroduction: 'Abrir la presentación'
   },
   renameItem: {
-    title: 'Hermes tiene un nuevo aspecto',
+    title: 'Mira tiene un nuevo aspecto',
     description: 'Mira los nuevos nombres y dónde está tu trabajo',
     action: 'Abrir'
   },
@@ -315,15 +315,15 @@ const es: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'Actualización lista',
-    title: 'Hay una nueva versión de Hermes lista',
+    title: 'Hay una nueva versión de Mira lista',
     description: 'Se carga cuando empiezas un chat nuevo. No se pierde nada de lo que estás haciendo.',
-    notice: 'Hay una nueva versión de Hermes lista. Se carga cuando empiezas un chat nuevo.',
+    notice: 'Hay una nueva versión de Mira lista. Se carga cuando empiezas un chat nuevo.',
     refresh: 'Actualizar ahora',
     later: 'Más tarde'
   },
   renameSplash: {
     eyebrow: 'Bienvenido de nuevo / Qué ha cambiado',
-    title: 'Hermes tiene un nuevo aspecto',
+    title: 'Mira tiene un nuevo aspecto',
     subtitle: 'Nombres nuevos, conceptos conocidos. Elige una fila para ver dónde está ahora.',
     listLabel: 'Qué cambió de nombre',
     renamed: (classic, current) => `${classic}, ahora ${current}`,
@@ -360,12 +360,12 @@ const ja: DiscoveryCopy = {
     unread: '未読',
     notifications: count => `${count} 件の通知`,
     appUpdates: 'アプリのアップデート',
-    fromHermes: 'Hermes から',
+    fromHermes: 'Mira から',
     opensInNewTab: '新しいタブで開きます',
     openIntroduction: '紹介を開く'
   },
   renameItem: {
-    title: 'Hermes が新しくなりました',
+    title: 'Mira が新しくなりました',
     description: '新しい名前と、作業の置き場所を確認',
     action: '開く'
   },
@@ -381,15 +381,15 @@ const ja: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'アップデート準備完了',
-    title: 'Hermes の新しいバージョンの準備ができました',
+    title: 'Mira の新しいバージョンの準備ができました',
     description: '新しいチャットを始めたときに読み込まれます。作業中の内容は失われません。',
-    notice: 'Hermes の新しいバージョンの準備ができました。新しいチャットを始めると読み込まれます。',
+    notice: 'Mira の新しいバージョンの準備ができました。新しいチャットを始めると読み込まれます。',
     refresh: '今すぐ更新',
     later: 'あとで'
   },
   renameSplash: {
     eyebrow: 'おかえりなさい / 変わったところ',
-    title: 'Hermes が新しくなりました',
+    title: 'Mira が新しくなりました',
     subtitle: '名前は新しく、考え方はそのまま。行を選ぶと新しい場所がわかります。',
     listLabel: '名前が変わったもの',
     renamed: (classic, current) => `${classic} は ${current} になりました`,
@@ -426,12 +426,12 @@ const zh: DiscoveryCopy = {
     unread: '未读',
     notifications: count => `${count} 条通知`,
     appUpdates: '应用更新',
-    fromHermes: '来自 Hermes',
+    fromHermes: '来自 Mira',
     opensInNewTab: '在新标签页中打开',
     openIntroduction: '打开介绍'
   },
   renameItem: {
-    title: 'Hermes 换了新面貌',
+    title: 'Mira 换了新面貌',
     description: '看看新名字，以及你的工作在哪里',
     action: '打开'
   },
@@ -447,15 +447,15 @@ const zh: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: '更新已就绪',
-    title: 'Hermes 新版本已就绪',
+    title: 'Mira 新版本已就绪',
     description: '开始新对话时就会加载。你正在做的事不会丢失。',
-    notice: 'Hermes 新版本已就绪。开始新对话时就会加载。',
+    notice: 'Mira 新版本已就绪。开始新对话时就会加载。',
     refresh: '立即刷新',
     later: '稍后'
   },
   renameSplash: {
     eyebrow: '欢迎回来 / 有哪些变化',
-    title: 'Hermes 换了新面貌',
+    title: 'Mira 换了新面貌',
     subtitle: '名字是新的，概念还是熟悉的。选择一行，看看它的新位置。',
     listLabel: '改名的内容',
     renamed: (classic, current) => `${classic}，现在叫 ${current}`,
@@ -492,12 +492,12 @@ const zhHant: DiscoveryCopy = {
     unread: '未讀',
     notifications: count => `${count} 則通知`,
     appUpdates: '應用程式更新',
-    fromHermes: '來自 Hermes',
+    fromHermes: '來自 Mira',
     opensInNewTab: '在新分頁中開啟',
     openIntroduction: '開啟介紹'
   },
   renameItem: {
-    title: 'Hermes 換了新面貌',
+    title: 'Mira 換了新面貌',
     description: '看看新名稱，以及你的工作在哪裡',
     action: '開啟'
   },
@@ -513,15 +513,15 @@ const zhHant: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: '更新已就緒',
-    title: 'Hermes 新版本已就緒',
+    title: 'Mira 新版本已就緒',
     description: '開始新對話時就會載入。你正在做的事不會遺失。',
-    notice: 'Hermes 新版本已就緒。開始新對話時就會載入。',
+    notice: 'Mira 新版本已就緒。開始新對話時就會載入。',
     refresh: '立即重新整理',
     later: '稍後'
   },
   renameSplash: {
     eyebrow: '歡迎回來 / 有哪些變化',
-    title: 'Hermes 換了新面貌',
+    title: 'Mira 換了新面貌',
     subtitle: '名稱是新的，概念還是熟悉的。選一列，看看它的新位置。',
     listLabel: '改名的內容',
     renamed: (classic, current) => `${classic}，現在叫 ${current}`,
@@ -559,12 +559,12 @@ const ru: DiscoveryCopy = {
     notifications: count =>
       `${count} ${count === 1 ? 'уведомление' : count >= 2 && count <= 4 ? 'уведомления' : 'уведомлений'}`,
     appUpdates: 'Обновления приложения',
-    fromHermes: 'От Hermes',
+    fromHermes: 'От Mira',
     opensInNewTab: 'открывается в новой вкладке',
     openIntroduction: 'Открыть знакомство'
   },
   renameItem: {
-    title: 'Hermes выглядит по-новому',
+    title: 'Mira выглядит по-новому',
     description: 'Новые названия и где теперь ваша работа',
     action: 'Открыть'
   },
@@ -580,15 +580,15 @@ const ru: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'Обновление готово',
-    title: 'Новая версия Hermes готова',
+    title: 'Новая версия Mira готова',
     description: 'Она загрузится, когда вы начнёте новый чат. Ничего из того, что вы делаете, не потеряется.',
-    notice: 'Новая версия Hermes готова. Она загрузится, когда вы начнёте новый чат.',
+    notice: 'Новая версия Mira готова. Она загрузится, когда вы начнёте новый чат.',
     refresh: 'Обновить сейчас',
     later: 'Позже'
   },
   renameSplash: {
     eyebrow: 'С возвращением / Что изменилось',
-    title: 'Hermes выглядит по-новому',
+    title: 'Mira выглядит по-новому',
     subtitle: 'Новые названия, знакомые понятия. Выберите строку, чтобы найти её новое место.',
     listLabel: 'Что переименовано',
     renamed: (classic, current) => `${classic}, теперь ${current}`,
@@ -625,12 +625,12 @@ const ar: DiscoveryCopy = {
     unread: 'غير مقروء',
     notifications: count => (count === 1 ? 'إشعار واحد' : `${count} إشعارات`),
     appUpdates: 'تحديثات التطبيق',
-    fromHermes: 'من Hermes',
+    fromHermes: 'من Mira',
     opensInNewTab: 'يفتح في علامة تبويب جديدة',
     openIntroduction: 'فتح التعريف'
   },
   renameItem: {
-    title: 'Hermes بشكل جديد',
+    title: 'Mira بشكل جديد',
     description: 'اطّلع على الأسماء الجديدة وأين يوجد عملك',
     action: 'فتح'
   },
@@ -646,15 +646,15 @@ const ar: DiscoveryCopy = {
   },
   newVersion: {
     eyebrow: 'التحديث جاهز',
-    title: 'إصدار جديد من Hermes جاهز',
+    title: 'إصدار جديد من Mira جاهز',
     description: 'يُحمَّل عندما تبدأ محادثة جديدة. لن يضيع شيء مما تعمل عليه.',
-    notice: 'إصدار جديد من Hermes جاهز. يُحمَّل عندما تبدأ محادثة جديدة.',
+    notice: 'إصدار جديد من Mira جاهز. يُحمَّل عندما تبدأ محادثة جديدة.',
     refresh: 'التحديث الآن',
     later: 'لاحقًا'
   },
   renameSplash: {
     eyebrow: 'مرحبًا بعودتك / ما الذي تغيّر',
-    title: 'Hermes بشكل جديد',
+    title: 'Mira بشكل جديد',
     subtitle: 'أسماء جديدة، ومفاهيم مألوفة. اختر صفًا لتجد مكانه الجديد.',
     listLabel: 'ما الذي تغيّر اسمه',
     renamed: (classic, current) => `${classic}، أصبحت ${current}`,

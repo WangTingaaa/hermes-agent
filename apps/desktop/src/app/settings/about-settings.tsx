@@ -23,6 +23,7 @@ import {
 } from '@/store/updates'
 import { packagedUpdateChannel, sourceUpdateChannel, sourceUpdateTrack } from '@/store/updates-channel'
 
+import { MiraLicenses } from './mira-licenses'
 import { MachineVersionList } from './machine-version-rows'
 import { SectionHeading, SettingsContent, ToggleRow } from './primitives'
 import {
@@ -122,6 +123,7 @@ function AppUpdatesSettings({ includeUninstall }: AppUpdatesSettingsProps): Reac
           </>
         )}
         {version && <VersionDetails target={detailsTarget} version={version} />}
+        <MiraLicenses />
         {includeUninstall && <UninstallSection />}
       </div>
     </SettingsContent>
@@ -186,6 +188,7 @@ function RedesignAbout({ clientOwned, includeUninstall, remote, showBackend, ver
             <VersionDetails showVersions={false} target={detailsTarget} version={version} />
           </SettingsDisclosure>
         )}
+        <MiraLicenses />
         {includeUninstall && <UninstallSection />}
       </SettingsOverview>
     </SettingsContent>

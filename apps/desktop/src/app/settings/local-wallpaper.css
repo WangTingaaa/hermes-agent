@@ -1,0 +1,56 @@
+.local-wallpaper {
+  background: var(--portal-surface-card);
+  color: var(--ui-text-primary);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  font-size: var(--portal-type-ui-size);
+  min-width: 0;
+}
+.local-wallpaper-row,
+.local-wallpaper-actions,
+.local-wallpaper-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.local-wallpaper-row,
+.local-wallpaper-actions {
+  flex-wrap: wrap;
+}
+.local-wallpaper-actions {
+  gap: 0.5rem;
+}
+.local-wallpaper-info {
+  flex: 1 1 14rem;
+}
+.local-wallpaper-info p {
+  color: var(--ui-text-secondary);
+  margin-top: 0.25rem;
+}
+.local-wallpaper-preview {
+  width: 6rem;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.5rem;
+  background: var(--wallpaper-mask);
+  background-image: linear-gradient(var(--wallpaper-mask), var(--wallpaper-mask)), var(--local-wallpaper);
+  background-position: center;
+  background-size: cover;
+}
+.local-wallpaper-slider {
+  margin-top: 1rem;
+}
+.local-wallpaper-slider input {
+  accent-color: var(--portal-raw-accent);
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+.local-wallpaper-slider span {
+  min-width: 3rem;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.local-wallpaper [role='alert'] {
+  color: var(--destructive);
+  margin-top: 0.5rem;
+}

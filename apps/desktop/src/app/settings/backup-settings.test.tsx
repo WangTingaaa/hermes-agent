@@ -3,6 +3,7 @@ import { atom } from 'nanostores'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '@/i18n'
 import type { DesktopCloudAgent } from '@/global'
 import type * as AgentTransferProfiles from '@/lib/agent-transfer-profiles'
 import { $webappOauthPending } from '@/lib/browser-saved-connection-oauth'
@@ -112,7 +113,9 @@ afterEach(() => {
 const renderPage = (entry = '/settings?tab=backup') =>
   render(
     <MemoryRouter initialEntries={[entry]}>
-      <BackupSettings />
+      <I18nProvider configClient={null} initialLocale="en">
+        <BackupSettings />
+      </I18nProvider>
     </MemoryRouter>
   )
 
@@ -153,6 +156,8 @@ describe('Transfer to Hermes Cloud', () => {
     expect((screen.getByLabelText('New name for alpha') as HTMLInputElement).value).toBe('alpha-mybox')
     expect(screen.queryByLabelText('New name for beta')).toBeNull()
     expect(copyButton().textContent).toBe('Copy 3 agents to Agent One')
+    const notice = document.getElementById(copyButton().getAttribute('aria-describedby')!)
+    expect(notice?.textContent).toContain('API keys to Hermes Cloud, operated by Nous Research')
     expect(copyButton()).toHaveProperty('disabled', false)
   })
 

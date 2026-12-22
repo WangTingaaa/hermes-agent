@@ -17,11 +17,11 @@ export const frBoot = {
     },
     // Les textes de démarrage de la Webapp : un onglet de navigateur ne nomme pas l’app de bureau (lib/boot-copy).
     webapp: {
-      ready: 'Hermes est prêt',
+      ready: 'Mira est prêt',
       loadingHeadline: 'Chargement de l’app web…',
       steps: {
         startingConnection: 'Démarrage de la connexion',
-        startingHermes: 'Démarrage de Hermes…'
+        startingHermes: 'Démarrage de Mira…'
       }
     },
     errors: {

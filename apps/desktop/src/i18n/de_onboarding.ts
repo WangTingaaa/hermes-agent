@@ -100,7 +100,7 @@ export const deOnboarding: TranslationOverrides['onboarding'] = {
   startChatting: 'Loslegen',
   docs: provider => `${provider}-Doku`,
   cliSignIn: {
-    intro: 'Ihr Browser öffnet die Anmeldeseite. Bestätigen Sie dort, den Rest erledigt Hermes.',
+    intro: 'Ihr Browser öffnet die Anmeldeseite. Bestätigen Sie dort, den Rest erledigt Mira.',
     runYourself: 'Lieber im Terminal? Befehl selbst ausführen',
     starting: 'Anmeldeseite wird geöffnet…',
     opened:
@@ -114,10 +114,10 @@ export const deOnboarding: TranslationOverrides['onboarding'] = {
     accountAddedTitle: 'Konto hinzugefügt',
     signedInAgainTitle: 'Angemeldet',
     accountAdded: provider =>
-      `Weiteres ${provider}-Konto hinzugefügt. Hermes wechselt zum nächsten Konto, wenn eines sein Planlimit erreicht.`,
+      `Weiteres ${provider}-Konto hinzugefügt. Mira wechselt zum nächsten Konto, wenn eines sein Planlimit erreicht.`,
     signedInAgain: provider => `${provider}-Konto erneut angemeldet.`,
     accountsTitle: 'Konten',
-    accountsIntro: 'Hermes nutzt jeweils ein Konto und wechselt zum nächsten, wenn es sein Planlimit erreicht.',
+    accountsIntro: 'Mira nutzt jeweils ein Konto und wechselt zum nächsten, wenn es sein Planlimit erreicht.',
     addAccount: provider => `Weiteres ${provider}-Konto hinzufügen`,
     stateActive: 'In Verwendung',
     stateReady: 'Bereit',
@@ -126,6 +126,6 @@ export const deOnboarding: TranslationOverrides['onboarding'] = {
     signInAgain: 'Erneut anmelden',
     remove: label => `${label} entfernen`,
     removeDetail:
-      'Hermes verwendet dieses Konto nicht mehr und vergisst seine Anmeldung auf diesem Computer. Das Konto selbst bleibt unverändert.'
+      'Mira verwendet dieses Konto nicht mehr und vergisst seine Anmeldung auf diesem Computer. Das Konto selbst bleibt unverändert.'
   }
 }
