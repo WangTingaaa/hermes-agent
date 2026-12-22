@@ -1,6 +1,6 @@
 /* Mira workspace presentation. Keep brand/layout overrides here to minimize
    changes when updating Hermes. Existing editor and navigation actions remain authoritative. */
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell])) {
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window]) {
   --mira-accent: var(--dt-primary);
   --mira-ink: color-mix(in srgb, var(--dt-foreground) 82%, var(--dt-primary));
   --mira-muted: var(--ui-text-secondary);
@@ -11,10 +11,10 @@ html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([dat
   --mira-detail: color-mix(in srgb, var(--dt-muted) 55%, var(--dt-card));
   --mira-width: 73.75rem;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-chat-surface] {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-chat-surface] {
   --composer-width: var(--mira-width);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-chat-surface] > div[aria-hidden]:has(> img) {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-chat-surface] > div[aria-hidden]:has(> img) {
   display: none;
 }
 
@@ -323,18 +323,18 @@ html .mira-workspace__composer-host [data-slot='composer-fade'] {
 }
 
 /* Home owns an in-flow editor. Transcript views retain the measured bottom dock. */
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell])) [data-chat-surface]:has(.mira-workspace) {
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window]) [data-chat-surface][data-mira-workspace] {
   overflow-y: auto;
   overflow-x: hidden;
 }
-html[data-hermes-theme='mesoInsights']:not([data-shell='portal'], :has([data-hud-shell]))
-  [data-chat-surface]:has(.mira-workspace) {
+html[data-hermes-theme='mesoInsights']:not([data-shell='portal'], [data-hud-window])
+  [data-chat-surface][data-mira-workspace] {
   background:
     radial-gradient(ellipse at 70% 35%, color-mix(in srgb, var(--dt-primary) 5%, transparent), transparent 60%),
     var(--mira-paper);
 }
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
-  [data-chat-surface]:has(.mira-workspace)
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window])
+  [data-chat-surface][data-mira-workspace]
   > [data-slot='composer-bounds'] {
   flex: 1 0 auto;
   min-height: 100%;
@@ -342,27 +342,27 @@ html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([dat
   contain: none;
   background: transparent;
 }
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
-  [data-chat-surface]:has(.mira-workspace)
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window])
+  [data-chat-surface][data-mira-workspace]
   :is([data-slot='thread'], [data-slot='thread'] > div, [data-slot='aui_thread-viewport']) {
   height: 100% !important;
   overflow: visible;
   contain: none;
 }
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
-  [data-chat-surface]:has(.mira-workspace)
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window])
+  [data-chat-surface][data-mira-workspace]
   [data-slot='aui_thread-content'] {
   min-height: 100%;
   justify-content: center;
   max-width: calc(var(--mira-width) + 5rem);
   padding: 2.5rem 2.5rem 2rem;
 }
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
-  [data-chat-surface]:has(.mira-workspace)
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window])
+  [data-chat-surface][data-mira-workspace]
   [data-slot='aui_thread-content']
   > div:has(.mira-workspace),
-html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
-  [data-chat-surface]:has(.mira-workspace)
+html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window])
+  [data-chat-surface][data-mira-workspace]
   [data-slot='aui_thread-content']
   > div
   > div:has(> .mira-workspace) {
@@ -415,8 +415,8 @@ html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([dat
   }
 }
 @media (max-width: 700px) {
-  html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([data-hud-shell]))
-    [data-chat-surface]:has(.mira-workspace)
+  html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not([data-hud-window])
+    [data-chat-surface][data-mira-workspace]
     [data-slot='aui_thread-content'] {
     padding: 1.5rem 1.25rem;
   }
@@ -424,7 +424,7 @@ html:is([data-hermes-theme='mesoInsights'], [data-shell='portal']):not(:has([dat
 
 /* One composer, with the host InputBox's multiline surface and bottom toolbar.
    Floating/HUD and edit composers keep their existing compact layouts. */
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]:not([data-hud-shell])
   [data-slot='composer-root']:not([data-popped-out]),
 .mira-workspace__composer-host [data-slot='composer-root']:not([data-popped-out]) {
@@ -439,7 +439,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   border-radius: 1rem;
 }
 
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]:not([data-hud-shell])
   [data-slot='composer-root']:not([data-popped-out])
   [data-slot='composer-surface'] {
@@ -449,14 +449,14 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
     0 2px 6px color-mix(in srgb, var(--mira-ink) 4%, transparent);
 }
 
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]:not([data-hud-shell])
   [data-slot='composer-root']:not([data-popped-out]):focus-within
   [data-slot='composer-surface'] {
   border-color: color-mix(in srgb, var(--mira-accent) 55%, var(--mira-line)) !important;
 }
 
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]:not([data-hud-shell])
   [data-slot='composer-root']:not([data-popped-out])
   [data-slot='composer-layout'] {
@@ -466,14 +466,14 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   gap: 0.75rem;
 }
 
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]
   [data-slot='composer-root']:not([data-popped-out])
   [data-slot='composer-menu'] {
   align-self: center;
   transform: none;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]
   [data-slot='composer-root']:not([data-popped-out])
   [data-slot='composer-menu']
@@ -483,7 +483,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   color: var(--dt-primary);
   background: color-mix(in srgb, var(--dt-primary) 5%, var(--dt-card));
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]
   [data-slot='composer-root']:not([data-popped-out])
   [data-slot='composer-controls']
@@ -493,7 +493,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   background: var(--dt-primary);
   box-shadow: 0 3px 10px color-mix(in srgb, var(--dt-primary) 18%, transparent);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-chat-surface]
   [data-slot='composer-root']:not([data-popped-out])
   [data-slot='composer-controls']
@@ -502,20 +502,20 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   box-shadow: none;
 }
 
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-slot='sidebar-inner'] {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-slot='sidebar-inner'] {
   background: var(--mira-sidebar);
   border-color: var(--mira-line);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-slot='sidebar-menu-button'] {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-slot='sidebar-menu-button'] {
   min-height: 2.125rem;
   border-radius: 0.5rem;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-slot='sidebar-menu-button'][data-active='true'] {
   color: var(--dt-accent-foreground);
   background: color-mix(in srgb, var(--dt-primary) 9%, var(--dt-card));
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-slot='sidebar-input'] {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-slot='sidebar-input'] {
   min-height: 2rem;
   border-radius: 0.5rem;
   border-color: var(--mira-line);
@@ -523,25 +523,25 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-slot='s
 
 /* Shell chrome uses existing tab/drop targets, so drag and split controls
    retain their original hit boxes. */
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-tour='sessions-sidebar'] {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-tour='sessions-sidebar'] {
   background: var(--mira-sidebar);
   border-color: var(--mira-line);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-slot='sidebar-menu-button']:has([data-tour='sidebar-nav-new-session']) {
   background: color-mix(in srgb, var(--mira-accent) 9%, var(--mira-surface));
   color: var(--dt-accent-foreground);
   margin-block-end: 0.25rem;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-panel-header]:has([data-tree-tab='sessions']) {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-panel-header]:has([data-tree-tab='sessions']) {
   background: var(--mira-sidebar);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-zone-tabstrip]:has([data-tree-tab='sessions']) {
   padding: 0.125rem 0.5rem;
   background: var(--mira-sidebar);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-zone-tabstrip]:has([data-tree-tab='sessions'])
   [role='tablist'] {
   padding: 0.1875rem;
@@ -549,7 +549,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   border-radius: 0.625rem;
   background: var(--dt-muted);
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-zone-tabstrip]:has([data-tree-tab='sessions'])
   [role='tab'] {
   flex: 1;
@@ -559,7 +559,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
   border-radius: 0.4375rem;
   background: transparent;
 }
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
+html[data-hermes-theme='mesoInsights']:not([data-hud-window])
   [data-zone-tabstrip]:has([data-tree-tab='sessions'])
   [role='tab'][aria-selected='true'] {
   background: var(--mira-surface);
@@ -568,7 +568,7 @@ html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell]))
 
 /* A split pane can be narrower than the native window. Fit the toolbar to
    its own container rather than the window's media breakpoint. */
-html[data-hermes-theme='mesoInsights']:not(:has([data-hud-shell])) [data-slot='composer-fade'] {
+html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-slot='composer-fade'] {
   container-type: inline-size;
 }
 @container (max-width: 240px) {

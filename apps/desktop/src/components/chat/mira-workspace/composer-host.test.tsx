@@ -47,6 +47,7 @@ it('preserves one editor and its draft through workspace, floating and conversat
   const editor = screen.getByLabelText('Draft') as HTMLInputElement
   const host = editor.closest('[data-composer-owner]')!
   fireEvent.change(editor, { target: { value: 'Keep this unsent text' } })
+  expect(screen.getByTestId('chat').hasAttribute('data-mira-workspace')).toBe(true)
   expect(screen.getByTestId('home-slot').contains(editor)).toBe(true)
   act(() => setComposerPoppedOut(true))
   expect(host.parentElement).toBe(globalThis.document.body)
@@ -54,6 +55,7 @@ it('preserves one editor and its draft through workspace, floating and conversat
   expect(screen.getByTestId('home-slot').contains(editor)).toBe(true)
   fireEvent.click(screen.getByText('Show conversation'))
   expect(screen.queryByTestId('home-slot')).toBeNull()
+  expect(screen.getByTestId('chat').hasAttribute('data-mira-workspace')).toBe(false)
   expect(screen.getByTestId('chat').contains(editor)).toBe(true)
   expect(screen.getByLabelText('Draft')).toBe(editor)
   expect(editor.value).toBe('Keep this unsent text')

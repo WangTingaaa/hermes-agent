@@ -19,12 +19,15 @@ export function useWorkspaceComposerHost() {
       return undefined
     }
 
+    const surface = host.closest('[data-chat-surface]')
+    surface?.setAttribute('data-mira-workspace', '')
     $workspaceComposerHosts.set({ ...$workspaceComposerHosts.get(), [id]: host })
 
     return () => {
       const next = { ...$workspaceComposerHosts.get() }
 
       if (next[id] === host) {
+        surface?.removeAttribute('data-mira-workspace')
         delete next[id]
         $workspaceComposerHosts.set(next)
       }
