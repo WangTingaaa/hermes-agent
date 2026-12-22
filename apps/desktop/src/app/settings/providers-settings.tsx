@@ -1104,6 +1104,7 @@ export function ProvidersSettings({
   if (showApiKeys && redesign) {
     return (
       <RedesignProviderKeys
+        hasCustomEndpoint={hasCustomEndpoint}
         header={viewTabs}
         keyGroups={keyGroups}
         onLocalEndpoint={() => startManualLocalEndpoint(null, requestScope)}
@@ -1212,6 +1213,7 @@ function matchesKeyQuery(group: ProviderKeyGroup, q: string): boolean {
 }
 
 interface RedesignProviderKeysProps {
+  hasCustomEndpoint: boolean
   header?: ReactNode
   keyGroups: ProviderKeyGroup[]
   openProvider: null | string
@@ -1225,6 +1227,7 @@ interface RedesignProviderKeysProps {
 /** API keys in the redesign (895:21016): the providers that have a key, as one card ending in
  *  "+ Add key", which opens the searchable list of every other provider (and the custom endpoint). */
 function RedesignProviderKeys({
+  hasCustomEndpoint,
   header,
   keyGroups,
   openProvider,
@@ -1279,7 +1282,7 @@ function RedesignProviderKeys({
               value={query}
             />
             <SettingsCard className="provider-keys-card">
-              <LocalEndpointRow configured={false} onOpen={onLocalEndpoint} />
+              <LocalEndpointRow configured={hasCustomEndpoint} onOpen={onLocalEndpoint} />
               {others.length > 0 ? rows(others) : <SettingsEmptyRow title={t.settings.providers.noKeysMatch} />}
             </SettingsCard>
           </div>

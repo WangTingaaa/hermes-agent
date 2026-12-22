@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react'
 const wenjingHost = vi.hoisted(() => ({ value: false }))
 vi.mock('@/themes/context', () => ({ useTheme: () => ({ isWenjingHost: wenjingHost.value }) }))
 import { GatewayReauthRequiredError } from '@hermes/shared'
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render as renderUi, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { I18nProvider } from '@/i18n'
@@ -17,6 +18,13 @@ import { clearWebappSession, seedWebappSession } from '@/test/webapp-session'
 import { cloudMachinesCopy } from './cloud-machines-copy'
 import { GatewaySettings } from './gateway-settings'
 import { SETTING_IDS, settingElementId } from './settings-manifest'
+
+const render = (ui: ReactNode) =>
+  renderUi(
+    <I18nProvider configClient={null} initialLocale="en">
+      {ui}
+    </I18nProvider>
+  )
 
 const cloudCopy = cloudMachinesCopy('en')
 

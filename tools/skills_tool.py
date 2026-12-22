@@ -373,13 +373,13 @@ def _declared_skill_name(skill_md: Path):
 
 
 def _catalog_row_fields(text: str) -> tuple:
-    """``(frontmatter, description)`` of a catalog row's (truncated) SKILL.md text."""
+    """``(frontmatter, description, detail)`` of a catalog row's (truncated) SKILL.md text."""
     frontmatter, body = _parse_frontmatter(text)
     description = frontmatter.get("description", "")
     if not description:  # first non-heading body line (a null value stays null)
         description = next((ln for ln in map(str.strip, body.strip().split("\n"))
                             if ln and not ln.startswith("#")), description)
-    return frontmatter, description
+    return frontmatter, description, _skill_catalog_detail(str(description or ""), body)
 
 
 def _parse_tags(tags_value) -> list[str]:
@@ -462,14 +462,14 @@ def _skill_catalog(*, skip_disabled: bool = False, include_hidden: bool = False)
                 if any(part in _EXCLUDED_SKILL_DIRS for part in skill_md.parts):
                     continue
                 try:
-                    frontmatter, description = _memo_parse(
+                    frontmatter, description, detail = _memo_parse(
                         "row", skill_md, _read_skill_text(skill_md)[:4000], _catalog_row_fields)
                     if not isinstance(description, str):  # memo-shared value: detach it
                         description = copy.deepcopy(description)
                     rows.append((
                         skill_md, frontmatter,
                         frontmatter.get("name", skill_md.parent.name)[:MAX_NAME_LENGTH],
-                        _truncate_description(description),
+                        _truncate_description(description), detail,
                     ))
                 except (UnicodeDecodeError, PermissionError) as e:
                     logger.debug("Failed to read skill file %s: %s", skill_md, e)
@@ -481,10 +481,11 @@ def _skill_catalog(*, skip_disabled: bool = False, include_hidden: bool = False)
                 root_keys = [k for k in list(_SKILLS_CACHE) if isinstance(k, tuple) and k and k[0] == "_root"]
                 for stale_key in root_keys[:-64]:
                     _SKILLS_CACHE.pop(stale_key, None)
-        for skill_md, frontmatter, name, description in rows:
+        for skill_md, frontmatter, name, description, detail in rows:
             scanned.append({
                 "name": name,
                 "description": description,
+                "detail": detail,
                 "category": _get_category_from_path(skill_md), "tier": tier, "root": scan_dir,
                 "path": skill_md, "visible": bool(skill_matches_platform(frontmatter)
                                                   and skill_matches_environment(frontmatter)

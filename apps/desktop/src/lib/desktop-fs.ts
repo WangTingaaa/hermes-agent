@@ -71,7 +71,7 @@ function usesGatewayFileAccess() {
 function routesToGateway(scope?: DesktopFsSessionScope): boolean {
   const connectionId = scope?.owner?.connectionId?.trim()
 
-  return usesGatewayFileAccess() || Boolean(connectionId && connectionId !== LOCAL_CONNECTION_ID)
+  return isDesktopFsRemoteMode() || Boolean(connectionId && connectionId !== LOCAL_CONNECTION_ID)
 }
 
 /** Whether "Open containing folder" can work for a session's workspace: only
@@ -246,7 +246,7 @@ export class DesktopFileMissingError extends Error {
 }
 
 export async function readDesktopDir(path: string, scope?: DesktopFsSessionScope): Promise<HermesReadDirResult> {
-  if (!routesToGateway(scope)) {
+  if (!isWenjingEmbeddedDesktop() && !routesToGateway(scope)) {
     return bridge().readDir(path)
   }
 
