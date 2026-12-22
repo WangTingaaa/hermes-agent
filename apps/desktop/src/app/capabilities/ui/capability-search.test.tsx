@@ -35,6 +35,6 @@ it.each([false, true])('keeps search, clear, and catalog actions independent (V2
   fireEvent.click(screen.getByRole('button', { name: 'Install from Git' }))
   expect(install).toHaveBeenCalledOnce()
   expect(input.value).toBe('memory')
-  fireEvent.click(screen.getByRole('button', { name: 'Clear search' }))
+  fireEvent.click(screen.getByRole('button', { name: '清除搜索' }))
   expect(input.value).toBe('')
 })

@@ -38,10 +38,10 @@ import {
 } from '@/store/onboarding'
 import { $setupGuidePhase } from '@/store/onboarding-phase'
 import { $onboardingSurfaces, onboardingSurfaceActive } from '@/store/onboarding-presence'
-import { useTheme } from '@/themes/context'
 import { $guideRecovery, $guideSuspended, suspendOnboarding } from '@/store/setup-guide'
 import { $setupGuideOnboarding } from '@/store/shell-policy'
 import { usePortalShell } from '@/store/shell-variant'
+import { useTheme } from '@/themes/context'
 import type { OAuthProvider } from '@/types/hermes'
 
 import { DocsLink, FlowPanel, Status } from './flow'
@@ -140,6 +140,7 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
 // OAuth / external providers are intentionally excluded here — they go through
 // the OAuth picker / sign-in flow, not a pasted key.
 function useApiKeyCatalog(scope: OnboardingContext['scope']): ApiKeyOption[] {
+  const { t } = useI18n()
   const [rows, setRows] = useState<ModelOptionProvider[]>([])
 
   useEffect(() => {
@@ -187,7 +188,7 @@ function useApiKeyCatalog(scope: OnboardingContext['scope']): ApiKeyOption[] {
         id: row.slug,
         name: row.name,
         envKey,
-        description: `Direct API access to ${row.name}.`,
+        description: t.desktopUi.apiAccess(row.name),
         docsUrl: ''
       })
     }
@@ -197,7 +198,7 @@ function useApiKeyCatalog(scope: OnboardingContext['scope']): ApiKeyOption[] {
     derived.sort((a, b) => a.name.localeCompare(b.name))
 
     return [...API_KEY_OPTIONS.filter(o => curatedByEnv.has(o.envKey)), ...derived]
-  }, [rows])
+  }, [rows, t.desktopUi])
 }
 
 // Exit choreography, mirroring the gateway "connecting" overlay's timing:
@@ -951,7 +952,7 @@ export function ApiKeyForm({
             type="button"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-medium">{o.name}</span>
+              <span className="text-sm font-medium">{o.envKey === 'OPENAI_BASE_URL' ? t.desktopUi.localEndpoint : o.name}</span>
               {isSet?.(o.envKey) ? <Check className="size-3.5 text-muted-foreground" /> : null}
             </div>
             {(t.onboarding.apiKeyOptions[o.id]?.short ?? o.short) ? (

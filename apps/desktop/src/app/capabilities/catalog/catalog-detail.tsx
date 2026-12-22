@@ -1,4 +1,3 @@
-import { catalogSkillCopy } from './catalog-localization'
 import { type ReactNode, useLayoutEffect, useRef } from 'react'
 
 import { CompactMarkdown } from '@/components/chat/compact-markdown'
@@ -14,8 +13,10 @@ import { ExternalLink } from '@/lib/external-link'
 import { cn } from '@/lib/utils'
 import { usePortalShell } from '@/store/shell-variant'
 
-import { catalogIcon, CatalogImage } from './catalog-card'
+import { catalogIcon } from './catalog-card'
+import { CatalogCover, useWenjingCovers } from './catalog-cover'
 import { catalogAuthor, type CatalogEntry, type CatalogKind } from './catalog-data'
+import { catalogSkillCopy } from './catalog-localization'
 import { CatalogDates, CatalogHeaderMeta, CatalogMetadata } from './catalog-metadata'
 
 interface CatalogDetailProps {
@@ -80,6 +81,7 @@ export function CatalogDetail({
   const { t, locale } = useI18n()
   const copy = catalogSkillCopy(entry, kind, locale)
   const redesign = usePortalShell()
+  const wenjing = useWenjingCovers()
   const c = t.catalog
   const root = useRef<HTMLDivElement>(null)
 
@@ -90,6 +92,17 @@ export function CatalogDetail({
     }
   }, [dialog, entry.id])
 
+  const showOriginal = locale === 'zh' && entry.description && copy.description !== entry.description
+  const overview = entry.overview && entry.overview !== entry.description && (
+    redesign ? (
+      <CompactMarkdown className="capability-markdown" text={entry.overview} />
+    ) : (
+      <p className="whitespace-pre-wrap break-words text-[length:var(--conversation-caption-font-size)] leading-relaxed text-(--ui-text-tertiary)">
+        {entry.overview}
+      </p>
+    )
+  )
+
   const metadata = [
     [c.platforms, entry.platforms.join(', ')],
     [c.requires, entry.requiresHermes ? t.assistant.catalogInstall.requiresHermes(entry.requiresHermes) : ''],
@@ -97,32 +110,24 @@ export function CatalogDetail({
   ] as [string, ReactNode][]
 
   return (
-    <div className={cn('min-w-0 space-y-5', dialog && 'pb-4 [&>:not(img)]:mx-4 [&>:first-child:not(img)]:mt-4')} data-catalog-detail={kind} ref={root}>
-      {entry.imageUrl && (
-        <CatalogImage
-          className={cn(
-            'aspect-[2/1] object-cover',
-            dialog ? 'w-full rounded-t-xl' : 'w-full rounded-md'
-          )}
-          key={entry.imageUrl}
-          src={entry.imageUrl}
-        />
-      )}
+    <div className={cn('min-w-0 space-y-5', dialog && 'pb-4 [&>:not(.catalog-detail-cover)]:mx-4 [&>:first-child:not(.catalog-detail-cover)]:mt-4')} data-catalog-detail={kind} ref={root}>
+      <CatalogCover
+        className={cn('catalog-detail-cover aspect-[2/1] object-cover', dialog ? 'rounded-t-xl' : 'rounded-md')}
+        entry={entry}
+        wenjing={wenjing}
+      />
       <CatalogDetailHeader action={action} dialog={dialog} entry={entry} kind={kind} />
 
       <p className="whitespace-pre-wrap break-words text-[length:var(--conversation-caption-font-size)] leading-relaxed text-(--ui-text-secondary)">
         {copy.description}
       </p>
-      {entry.overview &&
-        entry.overview !== entry.description &&
-        (redesign ? (
-          // Feed overviews are markdown (links, emphasis); the redesign renders them.
-          <CompactMarkdown className="capability-markdown" text={entry.overview} />
-        ) : (
-          <p className="whitespace-pre-wrap break-words text-[length:var(--conversation-caption-font-size)] leading-relaxed text-(--ui-text-tertiary)">
-            {entry.overview}
-          </p>
-        ))}
+      {showOriginal ? (
+        <details className="text-sm text-(--ui-text-secondary)">
+          <summary className="cursor-pointer">查看原文与使用说明（{entry.name}）</summary>
+          <p className="whitespace-pre-wrap break-words">{entry.description}</p>
+          {overview}
+        </details>
+      ) : overview}
 
       <div className="space-y-3">
         <CatalogMetadata entry={entry} limit={Infinity} onCategory={onCategory} onSearch={onSearch} onTag={onTag} />
@@ -201,13 +206,13 @@ export function CatalogDetail({
                 onClick={() => onRelated?.(item)}
               >
                 {item.imageUrl ? (
-                  <CatalogImage className="aspect-[2/1] w-full rounded-t-md object-contain" src={item.imageUrl} />
+                  <CatalogCover className="aspect-[2/1] rounded-t-md" entry={item} wenjing={wenjing} />
                 ) : (
                   <span className="flex aspect-[2/1] w-full items-center justify-center bg-(--ui-bg-quaternary) text-(--ui-text-tertiary)">
                     <Codicon name={catalogIcon(item.category)} size="1.25rem" />
                   </span>
                 )}
-                <span className="w-full truncate px-2 pb-2 text-xs font-medium">{item.name}</span>
+                <span className="w-full truncate px-2 pb-2 text-xs font-medium">{catalogSkillCopy(item, kind, locale).name}</span>
               </RowButton>
             ))}
           </div>

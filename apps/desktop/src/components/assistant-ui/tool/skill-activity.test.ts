@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { en } from '@/i18n/en'
+
 import { summarizeToolRun } from './run-summary'
 
 const skill = { type: 'tool-call' as const, toolName: 'skill_view', args: { name: 'research-notes' } }
@@ -12,7 +14,8 @@ describe('skill activity identity', () => {
         { ...skill, args: { name: 'second-skill' }, result: { error: 'not found' } },
         { toolName: 'terminal', args: { command: 'echo ok' }, result: { stdout: 'ok' } }
       ],
-      false
+      false,
+      en
     )
 
     expect(summary).toContain('Loaded skill: research-notes')

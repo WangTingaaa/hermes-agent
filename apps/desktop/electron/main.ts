@@ -1,4 +1,3 @@
-import { isMediaCapturePermission } from './media-capture-permission'
 import { type ChildProcess, execFileSync, spawn } from 'node:child_process'
 
 import { createGlobalRemoteSessionRoute, probeRemoteAuthMode } from './global-remote-session-route'
@@ -7,6 +6,7 @@ import type { GatewayEndpoint } from './local-gateway'
 import { configurePythonGatewayTicketClient, createLocalGatewayDials, createStaleGatewayRestarter, ensureLocalGateway, gatewayOwnerProfile, localGatewayDial, nativeGatewayHttpHeaders, primaryGatewayLaunch, registerRemoteGatewayTickets, restartLocalGatewayBehind, runGatewayEnsure, runGatewayOwnerRestart } from './local-gateway'
 import { closeGatewayTicketBridges, createGatewayTicketResolver } from './local-gateway-python'
 import { looksBinary } from './looks-binary'
+import { isMediaCapturePermission } from './media-capture-permission'
 import { createPluginWsUrlHandler } from './plugin-ws-url'
 const localGatewayDials = createLocalGatewayDials()
 configurePythonGatewayTicketClient(
@@ -239,7 +239,6 @@ import { looksLikeDesktopAppBinary } from './desktop-app-binary'
 import { loadOrCreateInstallationId, sshOwnershipId } from './desktop-installation'
 import { createDesktopLogBuffer } from './desktop-log-buffer'
 import { formatApiRequestFailure, formatDesktopLogLine, formatLogStamp } from './desktop-log-line'
-import { installDesktopMediaPermissions } from './desktop-preview'
 import {
   createDesktopProfilePreferences,
   DESKTOP_PROFILE_NAME_RE,
@@ -419,8 +418,9 @@ import {
   NativeAuthChangedError
 } from './native-access-token'
 import { oauthSessionIsLive, resolveJsonBody, resolveReadinessProbeAuth } from './native-auth-decisions'
-import { registerNativeFileActions } from './native-file-preview'
 import { buildNativeWindowState } from './native-chrome'
+import { imageSaveFilters, isChinese, nativeText } from './native-copy'
+import { registerNativeFileActions } from './native-file-preview'
 import {
   nativeRefreshUrl,
   type NativeTokenSet,
@@ -5374,9 +5374,9 @@ async function saveImageFromUrl(rawUrl) {
   }
 
   const saveOpts = {
-    title: 'Save Image',
+    title: nativeText(app.getLocale(), 'Save Image'),
     defaultPath: downloadsDir ? path.join(downloadsDir, fallbackName) : fallbackName,
-    filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'svg'] }, { name: 'All Files', extensions: ['*'] }]
+    filters: imageSaveFilters(app.getLocale())
   }
   const result = await (mainWindow ? dialog.showSaveDialog(mainWindow, saveOpts) : dialog.showSaveDialog(saveOpts))
 
@@ -6065,9 +6065,9 @@ function sendWindowStateChanged(nextIsFullscreen?: boolean, target = mainWindow)
 
 function buildApplicationMenu() {
   const template: MenuItemConstructorOptions[] = []
-
+  const locale = app.getLocale()
   const checkForUpdatesItem = {
-    label: 'Check for Updates…',
+    label: nativeText(locale, 'Check for Updates…'),
     click: () => sendOpenUpdatesRequested()
   }
 
@@ -6075,7 +6075,7 @@ function buildApplicationMenu() {
     template.push({
       label: APP_NAME,
       submenu: [
-        { label: `About ${APP_NAME}`, click: () => showAboutPanelFresh() },
+        { label: `${nativeText(locale, 'About')} ${APP_NAME}`, click: () => showAboutPanelFresh() },
         checkForUpdatesItem,
         { type: 'separator' },
         { role: 'services' },
@@ -6090,16 +6090,16 @@ function buildApplicationMenu() {
   }
 
   template.push({
-    label: 'File',
+    label: nativeText(locale, 'File'),
     submenu: [
       // No accelerator: ⌘⇧N is a rebindable renderer keybind (session.newWindow);
       // a menu accelerator would fight the rebind panel and (on macOS) be
       // swallowed before the renderer sees it. Here purely for discoverability.
-      { click: () => createInstanceWindow(), label: 'New Window' },
+      { click: () => createInstanceWindow(), label: nativeText(locale, 'New Window') },
       // Same no-accelerator rationale: ⌘O is the rebindable renderer keybind
       // (workspace.openFolder). Clicking runs the same open-folder-as-project
       // flow through the renderer.
-      { click: () => sendOpenFolderRequested(), label: 'Open Folder…' },
+      { click: () => sendOpenFolderRequested(), label: nativeText(locale, 'Open Folder…') },
       { type: 'separator' },
       IS_MAC
         ? {
@@ -6110,17 +6110,17 @@ function buildApplicationMenu() {
             // renderer's close-active-tab. Clicking the item still closes the tab
             // (or window) via the same request.
             click: () => sendClosePreviewRequested(),
-            label: 'Close'
+            label: nativeText(locale, 'Close')
           }
         : { role: 'quit' }
     ]
   })
   template.push({
-    label: 'Edit',
-    submenu: editMenuTemplate(IS_MAC)
+    label: nativeText(locale, 'Edit'),
+    submenu: editMenuTemplate(IS_MAC, locale)
   })
   template.push({
-    label: 'View',
+    label: nativeText(locale, 'View'),
     submenu: [
       // Not `role: 'reload'`: that hard-reloads the RENDERER (every pane, the
       // whole shell) and a focused in-app browser needs ⌘R to mean "reload
@@ -6130,23 +6130,23 @@ function buildApplicationMenu() {
       // No accelerator: ⌘R is claimed in `installPreviewShortcut`, which works
       // on every platform (this menu exists only on macOS). Declaring it here
       // too would fire the item and the input hook for one keypress.
-      { click: () => sendPreviewNavCommand('reload'), label: 'Reload' },
+      { click: () => sendPreviewNavCommand('reload'), label: nativeText(locale, 'Reload') },
       { role: 'forceReload' },
       {
-        label: 'Toggle Developer Tools',
+        label: nativeText(locale, 'Toggle Developer Tools'),
         accelerator: process.platform === 'darwin' ? 'Alt+Cmd+I' : 'Ctrl+Shift+I',
         click: (_menuItem, browserWindow) => toggleDevTools(browserWindow || mainWindow)
       },
       { type: 'separator' },
       {
-        label: 'Actual Size',
+        label: nativeText(locale, 'Actual Size'),
         accelerator: 'CommandOrControl+0',
         click: () => {
           setAndPersistZoomLevel(mainWindow, DEFAULT_ZOOM_LEVEL)
         }
       },
       {
-        label: 'Zoom In',
+        label: nativeText(locale, 'Zoom In'),
         accelerator: 'CommandOrControl+Plus',
         click: () => {
           if (mainWindow && !mainWindow.isDestroyed()) {
@@ -6155,7 +6155,7 @@ function buildApplicationMenu() {
         }
       },
       {
-        label: 'Zoom Out',
+        label: nativeText(locale, 'Zoom Out'),
         accelerator: 'CommandOrControl+-',
         click: () => {
           if (mainWindow && !mainWindow.isDestroyed()) {
@@ -6167,9 +6167,9 @@ function buildApplicationMenu() {
       { role: 'togglefullscreen' }
     ]
   })
-  template.push(windowMenuTemplate(IS_MAC))
+  template.push(windowMenuTemplate(IS_MAC, locale))
   template.push({
-    label: 'Help',
+    label: nativeText(locale, 'Help'),
     role: 'help',
     submenu: [checkForUpdatesItem]
   })
@@ -6464,15 +6464,9 @@ function installDownloadHandling() {
 
     try {
       item.setSaveDialogOptions({
-        title: 'Save File',
+        title: nativeText(app.getLocale(), 'Save File'),
         defaultPath: path.join(app.getPath('downloads'), filename),
-        filters:
-          extension || /^image\//i.test(item.getMimeType() || '')
-            ? [
-                { name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'svg'] },
-                { name: 'All Files', extensions: ['*'] }
-              ]
-            : undefined
+        filters: extension || /^image\//i.test(item.getMimeType() || '') ? imageSaveFilters(app.getLocale()) : undefined
       })
     } catch {
       // No Downloads directory to offer — keep Chromium's default prompt.
@@ -7198,6 +7192,7 @@ async function saveGatewayFile(
   )
 
   const deps: GatewayFileSaveDeps = {
+    locale: app.getLocale(),
     showSaveDialog: (options: GatewaySaveDialogOptions): Promise<GatewaySaveDialogResult> =>
       destination
         ? Promise.resolve({ canceled: false, filePath: destination })
@@ -12971,9 +12966,9 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
           rememberLog(
             '[renderer] Windows stack-cookie crash loop (0xC0000409) with GPU fallback unavailable; surfacing error page (#108047)'
           )
-          if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, {
+          if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, { locale: app.getLocale(),
             errorCode: details?.exitCode,
-            errorDescription: 'The desktop renderer crashed repeatedly (Windows STATUS_STACK_BUFFER_OVERRUN / 0xC0000409). GPU fallback could not recover the window.',
+            errorDescription: isChinese(app.getLocale()) ? '桌面界面多次崩溃（Windows STATUS_STACK_BUFFER_OVERRUN / 0xC0000409），切换图形渲染方式后仍无法恢复。' : 'The desktop renderer crashed repeatedly (Windows STATUS_STACK_BUFFER_OVERRUN / 0xC0000409). GPU fallback could not recover the window.',
             repairHint: 'hermes desktop --force-build',
             reloadUrl: DEV_SERVER || pathToFileURL(resolveRendererIndex()).toString()
           }) }
@@ -13027,10 +13022,10 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
           `[renderer:main] load-failure budget exhausted; loading visible error page` +
             `${details?.errorCode === undefined ? '' : ` code=${String(details.errorCode)}`}`
         )
-        if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, {
+        if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, { locale: app.getLocale(),
             errorCode: details?.errorCode,
             url: details?.url,
-            errorDescription: 'The desktop renderer failed to load repeatedly after the update.',
+            errorDescription: isChinese(app.getLocale()) ? '更新后桌面界面多次加载失败。' : 'The desktop renderer failed to load repeatedly after the update.',
             repairHint: 'hermes desktop --force-build',
             reloadUrl: DEV_SERVER || pathToFileURL(resolveRendererIndex()).toString()
           }) }
@@ -13049,9 +13044,10 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
         const reason = details?.reason ? String(details.reason) : 'unknown'
         const exit = details?.exitCode === undefined ? '' : `, exit code ${String(details.exitCode)}`
         rememberLog(`[renderer:main] renderer terminated while live (reason=${reason}${exit}); surfacing recovery page`)
-        if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, {
-            title: 'Mira desktop UI was terminated',
-            errorDescription: `The desktop UI process was terminated unexpectedly (reason: ${reason}${exit}). Your sessions and the background gateway are unaffected — reload to continue.`,
+        if (mainWindow) { void loadRendererLoadErrorPage(mainWindow, { locale: app.getLocale(),
+            title: isChinese(app.getLocale()) ? 'Mira 桌面界面已停止运行' : 'Mira desktop UI was terminated',
+            errorCode: isChinese(app.getLocale()) ? details?.exitCode : undefined,
+            errorDescription: isChinese(app.getLocale()) ? `界面进程意外终止（${reason}）。对话和后台网关不受影响，请重新加载以继续。` : `The desktop UI process was terminated unexpectedly (reason: ${reason}${exit}). Your sessions and the background gateway are unaffected — reload to continue.`,
             reloadUrl: DEV_SERVER || pathToFileURL(resolveRendererIndex()).toString()
           }) }
       }
@@ -13092,9 +13088,9 @@ function createWindow(bootRenderer?: { index: string; missing: string[] } | null
       `[renderer] primary window: chosen renderer bundle ${rendererIndex} is incomplete ` +
         `(${tornAssets.length} missing asset(s)); loading visible repair page instead of a white screen`
     )
-    void loadRendererLoadErrorPage(mainWindow, {
+    void loadRendererLoadErrorPage(mainWindow, { locale: app.getLocale(),
       errorCode: 'ERR_FILE_NOT_FOUND',
-      errorDescription: `The desktop renderer bundle is incomplete after the last update (${tornAssets.length} missing file(s)).`,
+      errorDescription: isChinese(app.getLocale()) ? `上次更新后，桌面应用缺少 ${tornAssets.length} 个文件。` : `The desktop renderer bundle is incomplete after the last update (${tornAssets.length} missing file(s)).`,
       missingAssets: tornAssets,
       repairHint: 'hermes desktop --force-build',
       reloadUrl: pathToFileURL(rendererIndex).toString()
@@ -15437,7 +15433,7 @@ ipcMain.handle('hermes:selectPaths', async (_event, options: any = {}) => {
   }
 
   const openOpts = {
-    title: options?.title || 'Add context',
+    title: options?.title || nativeText(app.getLocale(), 'Add context'),
     defaultPath: resolvedDefaultPath,
     properties: properties as any,
     filters: Array.isArray(options?.filters) ? options.filters : undefined
@@ -16021,7 +16017,7 @@ ipcMain.handle('hermes:setting:defaultProjectDir:set', async (_event, dir) => {
 
 ipcMain.handle('hermes:setting:defaultProjectDir:pick', async () => {
   const result = await dialog.showOpenDialog({
-    title: 'Choose default project directory',
+    title: nativeText(app.getLocale(), 'Choose default project directory'),
     properties: ['openDirectory', 'createDirectory'],
     defaultPath: readDefaultProjectDir() || app.getPath('home')
   })

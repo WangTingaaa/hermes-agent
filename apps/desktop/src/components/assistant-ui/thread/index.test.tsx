@@ -1,6 +1,8 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
+import { enDesktopUi } from '@/i18n/en_desktop_ui'
+
 /**
  * Issue #95595 proposed-fix #3: the `messageComponents` map handed to
  * ThreadMessageList must keep its REFERENCE IDENTITY across a session switch.
@@ -36,6 +38,7 @@ vi.mock('@/i18n', () => ({
   translateNow: (key: string) => key,
   useI18n: () => ({
     t: {
+      desktopUi: enDesktopUi,
       assistant: {
         thread: {
           restoreBody: 'restore body',

@@ -7,6 +7,7 @@ import { Codicon } from '@/components/ui/codicon'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
 import { CheckCircle2 } from '@/lib/icons'
+import { marketLabels } from '@/lib/market-copy'
 import { fmtDateTime, relativeTime } from '@/lib/time'
 
 import { type CatalogEntry, catalogLabel } from './catalog-data'
@@ -36,12 +37,13 @@ interface CatalogChip {
 
 /** Source and version, leading the card footer. Stars sit opposite them. */
 export function CatalogHeaderMeta({ entry }: { entry: CatalogEntry }) {
+  const { locale } = useI18n()
   return (
     <span className="flex min-w-0 items-center justify-start gap-1">
       {entry.source && (
         <Badge className="max-w-full" size="xs" variant={SOURCE_TONE[entry.source] ?? 'muted'}>
           {entry.source === 'verified' && <CheckCircle2 aria-hidden className="size-3 shrink-0" />}
-          <span className="truncate">{catalogLabel(entry.source)}</span>
+          <span className="truncate">{(locale === 'zh' && marketLabels.get(entry.source)) || catalogLabel(entry.source)}</span>
         </Badge>
       )}
       {entry.updateAvailable && <CatalogUpdateBadge />}
@@ -88,7 +90,7 @@ export function CatalogRating({ entry }: { entry: CatalogEntry }) {
 
 /** One metadata projection for Skills and Plugins, in cards, lists and details. */
 export function CatalogMetadata({ entry, onCategory, onTag, onSearch, onOpen, limit }: CatalogMetadataProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const c = t.catalog
   const [expanded, setExpanded] = useState(false)
   const interactive = Boolean(onCategory || onTag)
@@ -98,7 +100,7 @@ export function CatalogMetadata({ entry, onCategory, onTag, onSearch, onOpen, li
   const primary: CatalogChip[] = [
     {
       id: 'category',
-      label: catalogLabel(entry.categoryLabel),
+      label: (locale === 'zh' && marketLabels.get(entry.category)) || catalogLabel(entry.categoryLabel),
       onClick: onCategory ? () => onCategory(entry.category) : undefined
     },
     ...entry.platforms.map(value => ({

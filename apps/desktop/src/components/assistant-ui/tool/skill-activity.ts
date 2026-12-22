@@ -1,4 +1,4 @@
-import { translateNow } from '@/i18n'
+import { runtimeTranslations } from '@/i18n/runtime'
 import { firstStringField } from '@/lib/text'
 
 import { parseMaybeObject, toolCallFailed } from './fallback-model/format'
@@ -13,7 +13,11 @@ interface SkillCall {
 
 /** Loading instructions is not the same action as reading a skill resource,
  * and neither proves the task described by the skill has been completed. */
-export function skillActivityTitle(part: SkillCall, live = true): string | undefined {
+export function skillActivityTitle(
+  part: SkillCall,
+  live = true,
+  copy = runtimeTranslations().assistant.tool.skillActivity
+): string | undefined {
   if (part.toolName !== 'skill_view' && part.toolName !== 'skills_list') {
     return undefined
   }
@@ -26,15 +30,16 @@ export function skillActivityTitle(part: SkillCall, live = true): string | undef
   const name = firstStringField(args, ['name'])
   const target = [name, file].filter(Boolean).join(' → ')
 
-  const keys =
+  const keys = (
     part.toolName === 'skills_list'
       ? { pending: 'listing', done: 'listed', failed: 'listFailed' }
       : file
         ? { pending: 'readingResource', done: 'readResource', failed: 'resourceFailed' }
         : { pending: 'loading', done: 'loaded', failed: 'loadFailed' }
+  ) satisfies Record<string, keyof typeof copy>
 
   const key = failed ? keys.failed : missing ? 'unavailable' : pending ? keys.pending : keys.done
-  const label = translateNow(`assistant.tool.skillActivity.${key}`)
+  const label = copy[key]
 
   return target ? `${label}: ${target}` : label
 }

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -11,10 +11,13 @@ import { $cronJobs } from '@/store/cron'
 import { $freeTierRoute, setFreeTierRoute } from '@/store/free-tier'
 import { $dismissedFreeTierNoticeIds, $freeTierNotices, setFreeTierNotices } from '@/store/free-tier-notices'
 import { $freeTierSignIn } from '@/store/free-tier-sign-in'
+import { $guidanceLedger } from '@/store/guidance-ledger'
 import { _resetMobileAppPaidPlanForTests, forgetMobileAppPlan } from '@/store/mobile-app-notice'
 import { $trayCleared, $traySeen } from '@/store/notification-tray'
 import { $connection, $gatewayState } from '@/store/session'
+import { $sharedMetricsConsent } from '@/store/shared-metrics'
 import { $backendUpdateApply, $updateOverlayOpen, $updateOverlayTarget, resetUpdateApplyState } from '@/store/updates'
+import { renderInEnglish as render } from '@/test/render-in-english'
 import type { CronJob } from '@/types/cron'
 
 import { discoveryCopy } from './discovery-copy'
@@ -103,6 +106,29 @@ afterEach(() => {
   mobileMocks.route = { connectionId: 'local', profile: 'default' }
   mobileMocks.email = 'a@example.com'
   _resetMobileAppPaidPlanForTests()
+})
+
+it.each([
+  ['Wenjing', { hostAppearance: {} }, ['first-time-splash']],
+  ['standalone', {}, ['usage-stats', 'first-time-splash', 'mobile-app']]
+] as const)('counts only the notices available in %s', (_, bridge, expected) => {
+  const ledger = $guidanceLedger.get()
+  const consent = $sharedMetricsConsent.get()
+
+  try {
+    vi.stubGlobal('hermesDesktop', bridge)
+    $gatewayState.set('open')
+    $sharedMetricsConsent.set({ decided: false, enabled: false, send: false })
+    $guidanceLedger.set({ firstTimeSplash: 'seen', usageStatsOffer: 'deferred' })
+
+    expect(notificationTray.$listed.get().map(item => item.id)).toEqual(expected)
+    expect(notificationTray.$unseen.get()).toEqual(new Set(expected))
+    notificationTray.markItemSeen('first-time-splash')
+    expect(notificationTray.$unseen.get().size).toBe(expected.length - 1)
+  } finally {
+    $guidanceLedger.set(ledger)
+    $sharedMetricsConsent.set(consent)
+  }
 })
 
 describe('the routine result in the notifications tray', () => {

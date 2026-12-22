@@ -256,8 +256,8 @@ function discardDraftProfile(draft: string, target: string) {
     : deleteBot({ name: draft })
 
   void Promise.resolve(discard)
-    .then(() => host.notify({ kind: 'success', message: `Draft agent "${draft}" discarded` }))
-    .catch(err => host.notifyError(err, `Could not clean up draft profile "${draft}"`))
+    .then(() => host.notify({ kind: 'success', message: sdk.translateNow('desktopUi.discardDraft', draft) }))
+    .catch(err => host.notifyError(err, sdk.translateNow('desktopUi.discardFailed', draft)))
 }
 
 /** The Advanced tab's staged Skills / Tools / MCP checklists: the clone
@@ -1177,7 +1177,7 @@ export function CreateAgentDialog({ open, onClose, onConfigureModel, roster }: C
           {labeled(
             b.editor.title,
             <>
-              <Input onChange={event => setTitle(event.target.value)} placeholder="Inbox Triage" value={title} />
+              <Input onChange={event => setTitle(event.target.value)} placeholder={t.desktopUi.triage} value={title} />
               <FieldHint>{b.editor.titleHint}</FieldHint>
             </>
           )}

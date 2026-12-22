@@ -522,7 +522,7 @@ function MainModelDefaults({
               </SelectContent>
             </Select>
           }
-          description={unifiedLayout ? 'How hard the main model thinks before responding.' : undefined}
+          description={unifiedLayout ? t.desktopUi.reasoningDescription : undefined}
           title={m.reasoning}
         />
       )}
@@ -724,7 +724,7 @@ function AuxiliaryModelsSection({
                             onValueChange={value => onSetDraft(prev => ({ ...prev, provider: value, model: '' }))}
                             value={findCatalogProvider(providers, auxDraft.provider)?.slug ?? auxDraft.provider}
                           >
-                            <SelectTrigger aria-label={`${copy.label} provider`} className={cn('min-w-32', CONTROL_TEXT)}>
+                            <SelectTrigger aria-label={t.desktopUi.modelProvider(copy.label)} className={cn('min-w-32', CONTROL_TEXT)}>
                               <SelectValue placeholder={m.provider} />
                             </SelectTrigger>
                             <SelectContent>
@@ -736,7 +736,7 @@ function AuxiliaryModelsSection({
                             </SelectContent>
                           </Select>
                           <ModelSelect
-                            aria-label={`${copy.label} model`}
+                            aria-label={t.desktopUi.modelName(copy.label)}
                             className="min-w-48"
                             models={auxDraftProviderModels}
                             onValueChange={value => onSetDraft(prev => ({ ...prev, model: value }))}
@@ -752,7 +752,7 @@ function AuxiliaryModelsSection({
                             value={auxDraft.reasoningEffort}
                           >
                             <SelectTrigger
-                              aria-label={`${copy.label} reasoning effort`}
+                              aria-label={t.desktopUi.modelEffort(copy.label)}
                               className={cn('min-w-32', CONTROL_TEXT)}
                             >
                               <SelectValue />

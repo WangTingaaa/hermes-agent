@@ -135,3 +135,16 @@ test('a terminated-UI page never recommends a rebuild; a broken-install page nam
     /hermes desktop --force-build/
   )
 })
+
+test('Chinese recovery explains missing files and keeps the repair command intact', () => {
+  const html = buildRendererLoadErrorPage({
+    locale: 'zh-CN',
+    missingAssets: ['assets/missing.js'],
+    repairHint: 'hermes desktop --force-build'
+  })
+
+  assert.match(html, /无法启动 Mira 桌面端/)
+  assert.match(html, /缺少 1 个模块文件/)
+  assert.match(html, /重新加载/)
+  assert.match(html, /hermes desktop --force-build/)
+})

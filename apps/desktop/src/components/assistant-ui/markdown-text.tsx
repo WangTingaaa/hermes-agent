@@ -33,6 +33,7 @@ import { ZoomableImage } from '@/components/chat/zoomable-image'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { useContributions } from '@/contrib'
 import { useMediaImage } from '@/hooks/use-media-image'
+import { useI18n } from '@/i18n'
 import { detectArtifact } from '@/lib/artifact-detect'
 import { renderMediaTags } from '@/lib/chat-messages/parts'
 import { ExternalLink, normalizeExternalUrl, PrettyLink } from '@/lib/external-link'
@@ -424,6 +425,7 @@ function MarkdownImageContent({
   style,
   ...props
 }: ComponentProps<'img'>) {
+  const { t: desktopText } = useI18n()
   const rawSrc = typeof src === 'string' ? src : ''
   const image = useMediaImage(rawSrc, COLD_IMAGE_RATIO, validImageDimensions(width, height))
   const { open, openFailed } = useOpenMediaFile(rawSrc)
@@ -438,9 +440,9 @@ function MarkdownImageContent({
   if (image.failed) {
     return (
       <span className="my-2 block text-sm text-muted-foreground" data-slot="aui_markdown-image">
-        Couldn&apos;t load {name}.{' '}
+        {desktopText.desktopUi.failedMedia(name)}{' '}
         <button className="ref font-medium text-foreground" onClick={open} type="button">
-          Open image
+          {desktopText.desktopUi.openImage}
         </button>
         {openFailed && <OpenMediaFailedNote name={name} />}
       </span>
@@ -488,7 +490,7 @@ function MarkdownImageContent({
         />
       ) : (
         <span className={cn('block overflow-hidden text-sm text-muted-foreground', framed && 'absolute inset-0')}>
-          Loading {name}...
+          {desktopText.desktopUi.loadingMedia(name)}
         </span>
       )}
     </span>

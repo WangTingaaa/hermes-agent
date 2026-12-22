@@ -102,6 +102,9 @@ import { ChatView } from '.'
 
 const NO_MESSAGES: ChatMessage[] = []
 
+const RETRY_SESSION = 'Session is still available — retry resuming it.'
+const UNAVAILABLE_SESSION = 'Session unavailable — you can retry resuming it.'
+
 export const WRONG_BACKEND_TILE_ERROR =
   'Wrong backend — this session lives on another connection. Reconnect to that backend to open it.'
 
@@ -124,10 +127,10 @@ export function sessionTileResumeFailure(
   }
 
   if (durableSessionFound) {
-    return 'Session is still available — retry resuming it.'
+    return RETRY_SESSION
   }
 
-  return 'Session unavailable — you can retry resuming it.'
+  return UNAVAILABLE_SESSION
 }
 
 /** True when a persisted tile's owner is a different backend than the one that
@@ -607,7 +610,6 @@ function useTileResumeStallRecovery(
 
 export function SessionTilePane({ storedSessionId }: { storedSessionId: string }) {
   const { t } = useI18n()
-  const portal = usePortalShell()
   const tiles = useStore($sessionTiles)
   const tile = tiles.find(t => t.storedSessionId === storedSessionId)
   const ownerRoute = tile?.ownerRoute
@@ -843,16 +845,21 @@ export function SessionTilePane({ storedSessionId }: { storedSessionId: string }
   const content = sessionTileContent(runtimeId, paintedRuntimeId, tile?.error, hasMessages)
 
   if (content.kind === 'error') {
+    const errors: Record<string, string> = {
+      [WRONG_BACKEND_TILE_ERROR]: t.desktopUi.wrongConnection,
+      [RETRY_SESSION]: t.desktopUi.retrySession,
+      [UNAVAILABLE_SESSION]: t.desktopUi.unavailableSession
+    }
+
     return (
       <div className="grid h-full place-items-center p-4">
         <div className="max-w-[24rem] space-y-2 text-center font-mono text-[11px]">
-          {/* Classic keeps its fixed English; the redesign speaks the app's language. */}
           <div className="text-(--ui-danger,#f87171)">
-            {portal ? t.desktop.sessionOpenFailed : "Couldn't open this session"}
+            {t.desktop.sessionOpenFailed}
           </div>
-          <div className="break-words text-(--ui-text-quaternary)">{content.error}</div>
+          <div className="break-words text-(--ui-text-quaternary)">{Object.hasOwn(errors, content.error) ? errors[content.error] : content.error}</div>
           <Button onClick={() => retryTileFromCard(storedSessionId)} size="sm" variant="outline">
-            {portal ? t.common.retry : 'Retry'}
+            {t.common.retry}
           </Button>
         </div>
       </div>

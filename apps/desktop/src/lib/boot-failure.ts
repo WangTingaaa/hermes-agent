@@ -190,6 +190,9 @@ export function showBootFailure(
   const alert = document.createElement('div')
   alert.setAttribute('role', 'alert')
   alert.append(heading, message)
-  notice.append(brandWing(), alert, actions)
+  if (!window.hermesDesktop?.hostAppearance) {
+    notice.append(brandWing())
+  }
+  notice.append(alert, actions)
   root.append(notice)
 }

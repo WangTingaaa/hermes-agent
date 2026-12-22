@@ -23,6 +23,7 @@ import { browserUiScale } from '@/lib/browser-zoom'
 import { PanelLeftIcon, Search } from '@/lib/icons'
 import { lastInputModality } from '@/lib/input-modality'
 import { isEditableTarget } from '@/lib/keybinds/combo'
+import { marketTitle } from '@/lib/market-copy'
 import { cn } from '@/lib/utils'
 import { openCommandPalette } from '@/store/command-palette'
 import { $cronJobs } from '@/store/cron'
@@ -327,6 +328,7 @@ function hasKeyboardFocus(): boolean {
 /** Manages global nav sidebar width CSS var sync, `[` keyboard toggle, edge drag-resize/collapse and
  *  the splitter's keyboard/resize contract (HADESK-326). */
 function useGlobalNavResize() {
+  const { t: desktopText } = useI18n()
   const widthClass = useStore($widthClass)
   const compact = widthClass === 'compact'
   const storedCollapsed = useStore($globalNavCollapsed)
@@ -596,7 +598,7 @@ function useGlobalNavResize() {
 
       if (!wasCollapsed && next < GLOBAL_NAV_COLLAPSE_SNAP_PX && !crossedCollapseSnap.current) {
         crossedCollapseSnap.current = true
-        setAnnouncement('Release to collapse')
+        setAnnouncement(desktopText.desktopUi.collapseHint)
       }
     }
 
@@ -734,7 +736,7 @@ function useGlobalNavResize() {
   }
 
   const collapsingPreview = !collapsed && dragging && dragWidth !== null && dragWidth < GLOBAL_NAV_COLLAPSE_SNAP_PX
-  const resizeHint = collapsed ? 'Drag to resize · click to expand' : 'Drag to resize · click to collapse'
+  const resizeHint = collapsed ? desktopText.desktopUi.resizeExpand : desktopText.desktopUi.resizeCollapse
 
   return {
     announcement,
@@ -766,7 +768,7 @@ function useGlobalNavResize() {
  *  labelled sidebar that resizes 200–240px and collapses to an 80px icon strip, one row tree at
  *  every width so the glyphs and their labels interpolate instead of swapping. */
 export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { pathname, search } = useLocation()
   const focusedSessionIsTile = useStore($focusedSessionIsTile)
   // Chats goes to the main chat's route, never a tile's: the route names the main chat, so a focused
@@ -851,7 +853,7 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
     },
     {
       id: 'capabilities',
-      label: 'Mira Market',
+      label: marketTitle(locale),
       icon: 'plug',
       area: 'capabilities',
       route: CAPABILITIES_ROUTE,
@@ -1012,14 +1014,14 @@ export function SimplifiedGlobalNav({ onNavigate, footer }: SimplifiedGlobalNavP
         <>
           <div aria-hidden className="portal-nav-collapse-outline" data-slot="global-nav-collapse-outline" />
           <span aria-hidden className="portal-nav-drag-pill" data-slot="global-nav-drag-pill">
-            Release to collapse
+            {t.desktopUi.collapseHint}
           </span>
         </>
       )}
       <Tip label={resizeHint} onOpenChange={onResizeTipOpenChange} open={tipOpen} placement="left-rail">
         <div
           aria-controls={navId}
-          aria-label={collapsed ? 'Expand sidebar' : 'Resize or collapse sidebar'}
+          aria-label={collapsed ? t.desktopUi.expandNavigation : t.desktopUi.resizeNavigation}
           aria-orientation="vertical"
           aria-valuemax={GLOBAL_NAV_MAX_WIDTH}
           aria-valuemin={GLOBAL_NAV_COLLAPSED_WIDTH}

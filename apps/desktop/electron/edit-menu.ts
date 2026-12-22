@@ -1,15 +1,16 @@
 import type { MenuItemConstructorOptions } from 'electron'
 
 import { requestUndo } from './archive-undo-shortcut'
+import { nativeText } from './native-copy'
 
 /**
  * The Edit menu. Undo is not `role: 'undo'`: on macOS that accelerator claims
  * ⌘Z before the page sees it. `requestUndo` routes the chord to the renderer's
  * focus-aware archive undo, or the native editing command otherwise.
  */
-export function editMenuTemplate(isMac: boolean): MenuItemConstructorOptions[] {
+export function editMenuTemplate(isMac: boolean, locale = 'en'): MenuItemConstructorOptions[] {
   return [
-    { click: requestUndo, label: 'Undo' },
+    { click: requestUndo, label: nativeText(locale, 'Undo') },
     { role: 'redo' },
     { type: 'separator' },
     { role: 'cut' },
@@ -27,7 +28,7 @@ export function editMenuTemplate(isMac: boolean): MenuItemConstructorOptions[] {
       ? ([
           { type: 'separator' },
           {
-            label: 'Substitutions',
+            label: nativeText(locale, 'Substitutions'),
             submenu: [{ role: 'showSubstitutions' }, { type: 'separator' }, { role: 'toggleTextReplacement' }]
           }
         ] satisfies MenuItemConstructorOptions[])

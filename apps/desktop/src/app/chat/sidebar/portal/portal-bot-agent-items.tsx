@@ -19,6 +19,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
+import { useI18n } from '@/i18n'
 import { Monitor } from '@/lib/icons'
 import { ensureBotMetadata, ensureBotProfile } from '@/plugins/hermes-bots/canonical-chat'
 import { $botMeta, saveBotMeta } from '@/plugins/hermes-bots/data'
@@ -139,6 +140,7 @@ export function AgentSectionSubmenu({
 /** Bot Mode actions inside the Redesign agent kebab & right-click menu. Mounted only while the
  *  hermes-bots plugin is loaded; keeps every verb functional and styled in the design system. */
 export function PortalBotAgentItems({ agent, kit }: { agent: SimplifiedAgent; kit: AgentMenuKit }) {
+  const { t: desktopText } = useI18n()
   const b = useBots()
   const meta = useStore($botMeta)
   const activityToasts = useStore($activityToasts)
@@ -169,11 +171,11 @@ export function PortalBotAgentItems({ agent, kit }: { agent: SimplifiedAgent; ki
       <kit.Separator />
       <kit.Item onSelect={() => void openRosterBot(bot, { intent: 'tab', label: agent.label })}>
         <Codicon aria-hidden name="go-to-file" size="1rem" />
-        <span>Open in new tab</span>
+        <span>{desktopText.desktopUi.openInTab}</span>
       </kit.Item>
       <kit.Item disabled={!hasRecent} onSelect={() => void openBotRecentSession(bot)}>
         <Codicon aria-hidden name="history" size="1rem" />
-        <span>Open recent session</span>
+        <span>{desktopText.desktopUi.recentSession}</span>
       </kit.Item>
       <kit.Item onSelect={togglePin}>
         <Codicon aria-hidden name="pin" size="1rem" />
@@ -217,7 +219,7 @@ export function PortalBotAgentItems({ agent, kit }: { agent: SimplifiedAgent; ki
         className="portal-agent-menu-setting"
         onSelect={() => setActivityToasts(!activityToasts)}
       >
-        Activity notifications
+        {desktopText.desktopUi.activityNotifications}
       </kit.CheckboxItem>
     </>
   )

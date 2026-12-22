@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { MemoryRouter, useNavigate } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -8,7 +8,7 @@ import { group, split } from '@/components/pane-shell/tree/model'
 import { $layoutTree, noteActiveTreeGroup } from '@/components/pane-shell/tree/store'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import type { CronJob } from '@/hermes'
-import { en } from '@/i18n/en'
+import { resolveTranslations } from '@/i18n'
 import { $cronJobs } from '@/store/cron'
 import {
   $globalNavCollapsed,
@@ -30,6 +30,7 @@ import {
   $updateStatus,
   resetUpdateApplyState
 } from '@/store/updates'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { usePageSidebarOpen } from '../../overlays/page-sidebar'
 import { $widthClass } from '../../redesign/breakpoints'
@@ -37,6 +38,7 @@ import { sessionRoute } from '../../routes'
 import { $routineSelection, selectRoutine } from '../../routines/routines-store'
 
 import { SimplifiedGlobalNav } from './simplified-global-nav'
+const en = resolveTranslations('en', 'redesign')
 const CONNECTIONS = connectionsCopy('en').page.title
 
 afterEach(() => {

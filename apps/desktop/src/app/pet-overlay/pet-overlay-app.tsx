@@ -8,6 +8,7 @@ import { PetBubble } from '@/components/pet/pet-bubble'
 import { PetSprite } from '@/components/pet/pet-sprite'
 import { type PetZoomAnchor, usePetZoomGesture } from '@/components/pet/use-pet-zoom-gesture'
 import { translateNow } from '@/i18n'
+import { useI18n } from '@/i18n'
 import { Mail, X } from '@/lib/icons'
 import { isSubmitEnter } from '@/lib/ime'
 import { $petActivity, $petInfo, hasPetArt, setPetInfo } from '@/store/pet'
@@ -66,6 +67,7 @@ interface DragState {
 }
 
 export function PetOverlayApp() {
+  const { t: desktopText } = useI18n()
   const info = useStore($petInfo)
   const active = info.enabled && hasPetArt(info)
   const [composerOpen, setComposerOpen] = useState(false)
@@ -426,7 +428,7 @@ export function PetOverlayApp() {
               setComposerOpen(false)
             }
           }}
-          placeholder="Message…"
+          placeholder={desktopText.desktopUi.message}
           ref={inputRef}
           style={{
             background: 'var(--ui-bg-elevated)',
@@ -482,7 +484,7 @@ export function PetOverlayApp() {
               stopPropagation keeps a click from starting a window drag. */}
           {unread && (
             <button
-              aria-label="Open in Mira"
+              aria-label={desktopText.desktopUi.openInMira}
               onClick={openApp}
               onPointerDown={e => e.stopPropagation()}
               onPointerUp={e => e.stopPropagation()}
@@ -503,7 +505,7 @@ export function PetOverlayApp() {
                 top: 0,
                 width: 24
               }}
-              title="Open in Mira"
+              title={desktopText.desktopUi.openInMira}
               type="button"
             >
               <Mail style={{ height: 13, width: 13 }} />

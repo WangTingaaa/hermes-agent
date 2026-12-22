@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { summarizeToolRun, type ToolCallLike } from './run-summary'
+import { DEFAULT_LOCALE } from '@/i18n/languages'
+import { setRuntimeI18nLocale } from '@/i18n/runtime'
+
+import { summarizeToolRun, type ToolCallLike, toolPresentVerb } from './run-summary'
 
 function tool(toolName: string, args: Record<string, unknown> = {}, result?: unknown): ToolCallLike {
   return { args, result, toolCallId: `${toolName}-${Math.random()}`, toolName }
@@ -24,6 +27,16 @@ const running = (tools: ToolCallLike[]) => summarizeToolRun(tools, true)
 // edits and other cards are split out before a run is summarized, so there is
 // no "Edited …" clause to test here — that work shows as its own diff card.
 describe('summarizeToolRun', () => {
+  beforeEach(() => setRuntimeI18nLocale('en'))
+  afterEach(() => setRuntimeI18nLocale(DEFAULT_LOCALE))
+
+  it('uses Chinese verbs, counters and punctuation without changing file names', () => {
+    setRuntimeI18nLocale('zh')
+    expect(settled([read('one.ts'), read('two.ts'), ran('pwd')])).toBe('已查看 2 个文件，已执行 1 条命令')
+    expect(running([read('one.ts')])).toBe('正在查看 one.ts')
+    expect(toolPresentVerb('terminal')).toBe('正在执行')
+  })
+
   it('names a lone target and counts the rest', () => {
     expect(settled([searched('toolRuns'), read('a.ts'), read('b.ts'), read('c.ts')])).toBe('Explored 4 files')
   })

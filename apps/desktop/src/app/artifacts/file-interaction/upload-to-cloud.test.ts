@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { openSession } from '@/app/open-session'
@@ -80,6 +81,8 @@ it('creates and opens a distinct owner-scoped conversation, then submits the exa
   )
   expect(submitToSession.mock.calls[0][1]).toContain('import_file')
   expect(submitToSession.mock.calls[0][1]).toContain('meso-insights')
+  expect(submitToSession.mock.calls[0][1]).toContain('文件元数据')
+  expect(submitToSession.mock.calls[0][1]).not.toContain('Use the configured')
 })
 
 it('does not retry an upload when the accepting session cannot be verified', async () => {

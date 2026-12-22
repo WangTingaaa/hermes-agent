@@ -1,12 +1,14 @@
 import type { MenuItemConstructorOptions } from 'electron'
 
+import { nativeText } from './native-copy'
+
 interface WindowMenuItem extends MenuItemConstructorOptions {
   submenu: MenuItemConstructorOptions[]
 }
 
-function windowMenuTemplate(isMac: boolean): WindowMenuItem {
+function windowMenuTemplate(isMac: boolean, locale = 'en'): WindowMenuItem {
   return {
-    label: 'Window',
+    label: nativeText(locale, 'Window'),
     // Mark the macOS menu as AppKit's standard Window menu. Without this role,
     // macOS still exposes tiling from the green button but does not attach its
     // Move & Resize commands (and their keyboard shortcuts) to the app menu.
@@ -22,7 +24,7 @@ function windowMenuTemplate(isMac: boolean): WindowMenuItem {
           { role: 'minimize' },
           {
             click: (_menuItem, window) => window?.close(),
-            label: 'Close',
+            label: nativeText(locale, 'Close'),
             registerAccelerator: false
           }
         ]

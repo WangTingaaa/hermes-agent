@@ -541,7 +541,7 @@ function AppearanceThemeSettings({
             {filteredThemes.length === 0 ? (
               needle ? (
                 <p className="text-[length:var(--conversation-caption-font-size)] text-(--ui-text-tertiary)">
-                  No installed themes match "{query.trim()}".
+                  {t.desktopUi.themeMissing(query.trim())}
                 </p>
               ) : null
             ) : (

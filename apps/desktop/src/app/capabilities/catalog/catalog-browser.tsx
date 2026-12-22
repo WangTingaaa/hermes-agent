@@ -53,7 +53,7 @@ import { CatalogDiscovery } from './catalog-discovery'
 import { type CatalogDrilldown, CatalogDrilldownHead, useCatalogDrilldown } from './catalog-drilldown'
 import { CatalogFilterBar, CatalogToolbar } from './catalog-filter-bar'
 import { CatalogListRow } from './catalog-list-row'
-import { catalogSkillSearchEntry } from './catalog-localization'
+import { catalogSkillCopy, catalogSkillSearchEntry } from './catalog-localization'
 import { CatalogMoreButton } from './catalog-more-button'
 import { CATALOG_POINTER_ENABLED, trackCatalogPointer } from './catalog-pointer'
 import {
@@ -225,6 +225,11 @@ const catalogRows = memoArgs(
   }
 )
 
+// Index localized terms once per feed, not once per keystroke on a six-figure catalog.
+const searchableCatalog = memoArgs((entries: CatalogEntry[], kind: CatalogKind) =>
+  entries.map(entry => catalogSkillSearchEntry(entry, kind))
+)
+
 const catalogResults = memoArgs(
   (
     visible: CatalogEntry[],
@@ -236,7 +241,8 @@ const catalogResults = memoArgs(
   ) => {
     // Searching always ranks by name first (exact, prefix, contains, then metadata and prose); the
     // chosen order (Relevance = most starred) only orders rows inside each tier.
-    const ordered = sortCatalog(filterCatalog(query ? visible.map(entry => catalogSkillSearchEntry(entry, kind)) : visible, facets, query, isInstalled, kind), sort, kind)
+    const rows = query ? searchableCatalog(visible, kind) : visible
+    const ordered = sortCatalog(filterCatalog(rows, facets, query, isInstalled, kind), sort, kind)
 
     return query ? rankCatalogMatches(ordered, query, isInstalled) : ordered
   }
@@ -265,13 +271,14 @@ function CatalogEntryInstall({
   labeled?: boolean
   onInstall: () => void
 }) {
+  const { locale } = useI18n()
   return (
     <CatalogAddButton
       disabled={installedPending || installed || (kind === 'skills' && !entry.installIdentifier)}
       installed={installed}
       installing={installing}
       labeled={labeled}
-      name={entry.name}
+      name={catalogSkillCopy(entry, kind, locale).name}
       onInstall={onInstall}
     />
   )
@@ -1018,17 +1025,20 @@ function AgentCatalog({
             key={section.id}
             title={section.title}
           >
-            {shown.map(entry => (
-              <AgentCapabilityRow
-                controls={renderAction(entry)}
-                description={entry.description}
-                entryId={entry.id}
-                key={entry.id}
-                name={entry.name}
-                onOpen={() => open(entry)}
-                tags={agentCatalogTags(kind, entry)}
-              />
-            ))}
+            {shown.map(entry => {
+              const localized = catalogSkillCopy(entry, kind, locale)
+              return (
+                <AgentCapabilityRow
+                  controls={renderAction(entry)}
+                  description={localized.description}
+                  entryId={entry.id}
+                  key={entry.id}
+                  name={localized.name}
+                  onOpen={() => open(entry)}
+                  tags={agentCatalogTags(kind, entry)}
+                />
+              )
+            })}
           </AgentCapabilitySection>
         )
       })}
@@ -1271,7 +1281,7 @@ export const CatalogBrowser = memo(function CatalogBrowser({
   drilldownActive,
   onDrilldownChange
 }: CatalogBrowserProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const c = t.catalog
   const redesign = usePortalShell()
   // The redesigned page gives this tab its own tools row under the tab row (HADESK-336); classic,
@@ -1377,8 +1387,8 @@ export const CatalogBrowser = memo(function CatalogBrowser({
   // A merged skills category folds several raw feed keys; drilling it selects all of them so
   // the menu checkbox, drill trail and one-click clear describe the same canonical category.
   const grouping = useMemo(
-    () => (redesign && kind === 'skills' ? skillCategoryGrouping(categories) : null),
-    [redesign, kind, categories]
+    () => (redesign && kind === 'skills' ? skillCategoryGrouping(categories, locale) : null),
+    [redesign, kind, categories, locale]
   )
   const resolveCategoryValues = useCallback(
     (value: string) => (grouping ? categoryValues(value, grouping) : [value]),
@@ -1499,11 +1509,11 @@ export const CatalogBrowser = memo(function CatalogBrowser({
       placement?: React.CSSProperties
     ) => (
       <CatalogCard
-        kind={kind}
         accentIndex={accentIndex}
         action={entryAction(entry, variant === 'hero')}
         entry={entry}
         key={entry.id}
+        kind={kind}
         onCategory={drill}
         onOpen={openEntry}
         onSearch={searchFor}

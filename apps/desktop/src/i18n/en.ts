@@ -17,6 +17,7 @@ import { enConnectorCard } from './en_connector_card'
 import { enCronControl } from './en_cron_control'
 import { enGatewayGroupOpen, enSkillDeepLink } from './en_deep_links'
 import { enDesktopHalf } from './en_desktop_half'
+import { enDesktopUi } from './en_desktop_ui'
 import { enErrorCard } from './en_error_card'
 import { enErrorCodes } from './en_error_codes'
 import { enExternalOpenFailed } from './en_external_open'
@@ -45,8 +46,8 @@ import { enSharedMetrics } from './en_shared_metrics'
 import { enThemePicker } from './en_theme_picker'
 import { enUninstallSection } from './en_uninstall_section'
 import { enUpdateChannel } from './en_update_channel'
-import { miraWorkspaceCopy } from './mira-workspace'
 import { enUpdateWait } from './en_update_wait'
+import { miraWorkspaceCopy } from './mira-workspace'
 import { simplifiedAgentsCopy } from './simplified-agents'
 import type { Translations } from './types'
 
@@ -69,6 +70,7 @@ export const en: Translations = {
   connectors: enConnectorCard,
 
   catalog: enCatalog,
+  desktopUi: enDesktopUi,
   // `connectors.*` above stays the onboarding and chat vocabulary; these are the page's own, and the two are not shared.
   connectorsPage: {
     title: 'Connectors',

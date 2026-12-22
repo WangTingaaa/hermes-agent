@@ -6,6 +6,8 @@ import { CountSkeleton } from '@/components/ui/skeleton'
 import { previewSkillHub, type ProfileScope, profileScopeKey } from '@/hermes'
 import { useI18n } from '@/i18n'
 import { Loader2 } from '@/lib/icons'
+import { marketLabels } from '@/lib/market-copy'
+import { localizeSkillDescription, localizeSkillName } from '@/lib/skill-localization'
 import type { OfficialSkillInfo } from '@/types/hermes'
 
 import { PanelPill } from '../../overlays/panel'
@@ -26,7 +28,8 @@ export function OfficialSkillDetail({
   profile?: ProfileScope
   skill: OfficialSkillInfo
 }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const official = { ...skill, enabled: true, official: true }
 
   const previewQuery = useQuery({
     queryKey: ['official-skill-preview', skill.identifier, profileScopeKey(profile)],
@@ -43,14 +46,14 @@ export function OfficialSkillDetail({
   return (
     <>
       <DetailHeader
-        description={asText(skill.description) || t.skills.noDescription}
+        description={asText(localizeSkillDescription(official, locale)) || t.skills.noDescription}
         pills={
           <>
-            <PanelPill>{prettyName(skill.category)}</PanelPill>
+            <PanelPill>{(locale === 'zh' && marketLabels.get(skill.category)) || prettyName(skill.category)}</PanelPill>
             <PanelPill tone="muted">{t.skills.officialPill}</PanelPill>
           </>
         }
-        title={skill.name}
+        title={localizeSkillName(official, locale)}
       />
       <div className="flex items-center gap-2">
         <Button disabled={installing} onClick={onInstall} size="xs" variant="textStrong">

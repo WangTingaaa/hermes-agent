@@ -155,6 +155,7 @@ function ToolPayloadDisclosure({
   maxChars?: number
   result: unknown
 }) {
+  const { t: desktopText } = useI18n()
   const [open, setOpen] = useState(false)
 
   return (
@@ -170,7 +171,7 @@ function ToolPayloadDisclosure({
         type="button"
       >
         <DisclosureCaret className="text-(--ui-text-tertiary)" open={open} size="0.625rem" />
-        Tool payload
+        {desktopText.desktopUi.payload}
       </button>
       {open && (
         <pre className={cn(TOOL_PAYLOAD_PRE_CLASS, 'mt-1 whitespace-pre-wrap wrap-anywhere')}>
@@ -962,6 +963,7 @@ function ToolEntryBody({
   toolViewMode,
   view
 }: ToolEntryBodyProps) {
+  const { t: desktopText } = useI18n()
   const hasCopyableOutput = typeof copyAction.text === 'function' || Boolean(copyAction.text)
 
   return (
@@ -993,7 +995,7 @@ function ToolEntryBody({
         <div className="max-w-full text-[length:calc(0.75rem*var(--conversation-meta-scale,1))] leading-relaxed text-(--ui-text-secondary)">
           {view.searchQuery && (
             <p className="mb-1 flex min-w-0 gap-1.5 wrap-anywhere">
-              <span className="shrink-0 font-medium text-(--ui-text-tertiary)">Search</span>
+              <span className="shrink-0 font-medium text-(--ui-text-tertiary)">{desktopText.desktopUi.search}</span>
               <span>{view.searchQuery}</span>
             </p>
           )}
@@ -1226,7 +1228,7 @@ interface ToolRunState {
 // re-render the group on every text delta in the turn. The run only changes
 // when a call arrives or one finishes; cache on exactly that.
 function useToolRun(startIndex: number, endIndex: number): ToolRunState {
-  const { locale } = useI18n()
+  const { locale, t } = useI18n()
   const cache = useRef<null | { signature: string; tools: readonly ToolPart[]; value: ToolRunState }>(null)
 
   return useAuiState(state => {
@@ -1295,7 +1297,7 @@ function useToolRun(startIndex: number, endIndex: number): ToolRunState {
                   : Math.min(earliest, tool.timestamp),
             undefined
           ),
-          summary: summarizeToolRun(tools, live),
+          summary: summarizeToolRun(tools, live, t),
           userDevice: tools.some(ranOnUserDevice)
         }
       }

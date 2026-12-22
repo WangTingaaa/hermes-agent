@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, useLocation, useNavigate } from 'react-router'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -8,6 +8,7 @@ import { I18nProvider, resolveTranslations } from '@/i18n'
 import { $notifications, clearNotifications } from '@/store/notifications'
 import { $activeGatewayProfile } from '@/store/profile'
 import { $shellChoice } from '@/store/shell-variant'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { ModelSettings } from './model-settings'
 import { SettingsOwnerContext } from './profile-scope'
@@ -633,7 +634,7 @@ describe('ModelSettings', () => {
         expect.objectContaining({
           kind: 'success',
           title: 'Main model updated',
-          message: 'New sessions will use hermes-4.'
+          message: 'New chats will use hermes-4.'
         })
       )
     )

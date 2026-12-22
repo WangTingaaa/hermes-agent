@@ -7,14 +7,14 @@ import { Codicon } from '@/components/ui/codicon'
 import { useI18n } from '@/i18n'
 import { DOCS_URL } from '@/lib/docs'
 import { openExternalLink } from '@/lib/external-link'
-import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
+// import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
 import {
   Activity,
   Archive,
-  BarChart3,
+  // BarChart3,
   Bell,
   Book,
-  CloudUpload,
+  // CloudUpload,
   Cpu,
   ExternalLink,
   Gateway,
@@ -22,7 +22,7 @@ import {
   Keyboard,
   Palette,
   Settings2,
-  Users,
+  // Users,
   Zap
 } from '@/lib/icons'
 import type { IconComponent } from '@/lib/icons'
@@ -139,8 +139,8 @@ export function SettingsHome() {
   const pluginEntries = usePluginSettingsEntries()
   const navigate = useNavigate()
   // A Webapp Hermes Cloud serves is backup only: that tab IS a cloud agent (settings/index.tsx).
-  const cloudServed = servedByHermesCloud()
-  const backupLabel = cloudServed ? t.settings.nav.backupOnly : t.settings.nav.backup
+  // const cloudServed = servedByHermesCloud()
+  // const backupLabel = cloudServed ? t.settings.nav.backupOnly : t.settings.nav.backup
 
   const openTab = (tab: string) => void navigate(`${SETTINGS_ROUTE}?tab=${tab}`)
   const openProviders = () =>
@@ -160,33 +160,33 @@ export function SettingsHome() {
       title: copy.sections.account.title,
       description: copy.sections.account.description,
       rows: [
-        {
-          id: 'billing',
-          label: labels.billing,
-          description: copy.rows.billing,
-          icon: Users,
-          onSelect: () => openTab('billing')
-        },
-        {
-          id: 'usage',
-          label: labels.usage,
-          description: copy.rows.usage,
-          icon: BarChart3,
-          onSelect: () => openTab('usage')
-        },
+        // {
+        //   id: 'billing',
+        //   label: labels.billing,
+        //   description: copy.rows.billing,
+        //   icon: Users,
+        //   onSelect: () => openTab('billing')
+        // },
+        // {
+        //   id: 'usage',
+        //   label: labels.usage,
+        //   description: copy.rows.usage,
+        //   icon: BarChart3,
+        //   onSelect: () => openTab('usage')
+        // },
+        // {
+        //   id: 'backup',
+        //   label: backupLabel,
+        //   description: copy.rows.backup,
+        //   icon: cloudServed ? Archive : CloudUpload,
+        //   onSelect: () => openTab('backup')
+        // },
         {
           id: 'sessions',
           label: labels.sessions,
           description: copy.rows.sessions,
           icon: Archive,
           onSelect: () => openTab('sessions')
-        },
-        {
-          id: 'backup',
-          label: backupLabel,
-          description: copy.rows.backup,
-          icon: cloudServed ? Archive : CloudUpload,
-          onSelect: () => openTab('backup')
         }
       ]
     },

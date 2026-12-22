@@ -33,7 +33,7 @@ describe('SearchField', () => {
       <SearchField aria-label="find" onChange={onChange} placeholder="Search" value="query" />
     )
 
-    fireEvent.click(getByRole('button', { name: /clear/i }))
+    fireEvent.click(getByRole('button', { name: '清除搜索' }))
 
     expect(onChange).toHaveBeenCalledWith('')
   })
@@ -41,11 +41,11 @@ describe('SearchField', () => {
   it('renders no clear button while empty or loading', () => {
     const { queryByRole, rerender } = render(<SearchField onChange={() => {}} placeholder="Search" value="" />)
 
-    expect(queryByRole('button', { name: /clear/i })).toBeNull()
+    expect(queryByRole('button', { name: '清除搜索' })).toBeNull()
 
     rerender(<SearchField loading onChange={() => {}} placeholder="Search" value="query" />)
 
-    expect(queryByRole('button', { name: /clear/i })).toBeNull()
+    expect(queryByRole('button', { name: '清除搜索' })).toBeNull()
   })
 
   it('with escapeClears: one Escape clears the text, the next leaves the field, and neither travels on', () => {

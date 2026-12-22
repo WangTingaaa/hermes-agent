@@ -122,7 +122,7 @@ export function PreviewAttachment({ target }: { target: string }) {
         const result = await window.hermesDesktop?.openDir?.(path)
 
         if (!result?.ok) {
-          throw new Error(result?.error || `Could not open directory: ${path}`)
+          throw new Error(result?.error || t.desktopUi.directoryFailed(path))
         }
       } else {
         const revealed = await window.hermesDesktop?.revealPath?.(path)
@@ -185,7 +185,7 @@ export function PreviewAttachment({ target }: { target: string }) {
       }
 
       if (!preview) {
-        throw new Error(`Could not open preview target: ${requestTarget}`)
+        throw new Error(t.desktopUi.previewFailed(requestTarget))
       }
 
       if (preview.previewKind === 'directory' && preview.path) {

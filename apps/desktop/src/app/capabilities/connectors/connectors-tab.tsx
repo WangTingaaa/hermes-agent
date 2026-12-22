@@ -36,6 +36,7 @@ import {
   localServerName
 } from './derive'
 import { DisconnectConfirm, type Disconnecting } from './disconnect-confirm'
+import { hostedDescriptionZh } from './hosted-copy'
 import { HostedConnectorDialog, type PendingRename } from './hosted-dialog'
 import { HostedNotice } from './hosted-notice'
 import { LocalConnectorDialog } from './local-dialog'
@@ -69,7 +70,7 @@ export function ConnectorsTab({
   redesignLayout = false,
   onSubviewChange
 }: ConnectorsTabProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const navigate = useNavigate()
   const copy = t.connectorsPage
   const connectionsCopy = useConnectionsCopy()
@@ -130,10 +131,15 @@ export function ConnectorsTab({
         hosted: forgetAbandoned(hosted.rows, new Set(abandoned)),
         local: servers,
         titles: hosted.titles
+      }).map(card => {
+        if (locale !== 'zh' || card.residency === 'local') {
+          return card
+        }
+        return { ...card, description: hostedDescriptionZh(card.description) }
       }),
       ...providerApps.cards.map(card => ({ ...card, description: connectionsCopy.provider.descriptions[card.slug] }))
     ],
-    [abandoned, connectionsCopy.provider.descriptions, hosted.rows, hosted.titles, providerApps.cards, servers]
+    [abandoned, connectionsCopy.provider.descriptions, hosted.rows, hosted.titles, locale, providerApps.cards, servers]
   )
 
   useEffect(startConnectorPersistence, [])

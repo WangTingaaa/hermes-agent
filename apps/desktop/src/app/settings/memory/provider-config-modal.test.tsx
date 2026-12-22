@@ -2,9 +2,11 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
 import { providePortalPresentation } from '@/store/shell-presentation'
 import type { MemoryProviderConfig, MemoryProviderField } from '@/types/hermes'
 
+const t = TRANSLATIONS[DEFAULT_LOCALE]
 const saveMemoryProviderConfig = vi.fn()
 
 vi.mock('@/hermes', () => ({
@@ -105,7 +107,7 @@ describe('ProviderConfigModal', () => {
     const { onSaved, onOpenChange } = await renderModal()
 
     fireEvent.click(await screen.findByRole('switch'))
-    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    fireEvent.click(screen.getByRole('button', { name: t.desktopUi.saveChanges }))
 
     // A save must never ratify rendered defaults the backend does not store.
     await waitFor(() => expect(saveMemoryProviderConfig).toHaveBeenCalledWith('honcho', { saveMessages: 'false' }))
@@ -114,8 +116,8 @@ describe('ProviderConfigModal', () => {
   })
 
   it.each([
-    [false, 'profile'],
-    [true, 'agent']
+    [false, '配置文件'],
+    [true, '智能体']
   ])('names the scope in each shell’s vocabulary (redesign=%s)', (redesign, noun) => {
     providePortalPresentation(atom(redesign))
     render(
@@ -129,8 +131,10 @@ describe('ProviderConfigModal', () => {
       />
     )
 
-    expect(screen.getByText(/^Every Honcho option for the/).textContent).toBe(
-      `Every Honcho option for the work ${noun}. Blank fields fall back to the resolved host or built-in default.`
+    expect(screen.getByText(t.desktopUi.memoryOptions('Honcho', 'work', redesign))).toBeTruthy()
+    expect(TRANSLATIONS.zh.desktopUi.memoryOptions('Honcho', 'work', redesign)).toContain(`${noun}「work」`)
+    expect(TRANSLATIONS.en.desktopUi.memoryOptions('Honcho', 'work', redesign)).toContain(
+      `work ${redesign ? 'agent' : 'profile'}`
     )
     providePortalPresentation(atom(false))
   })

@@ -103,20 +103,20 @@ export function renderRosterDialogs({
       />
       {grouping ? <GroupDialog bot={grouping} onClose={() => setGrouping(null)} onCreated={(group, origin) => openGroupChat(group, origin)} /> : null}
       <ConfirmDialog
-        busyLabel="Deleting…"
+        busyLabel={t.desktopUi.agentDeleting}
         confirmLabel={t.common.delete}
         description={
           deleting ? (
             <span>
-              {'This will permanently delete the bot '}
+              {t.desktopUi.deleteAgent}
               <span className="font-medium text-foreground">{deleting.name}</span>
-              {' and its associated Hermes profile at '}
-              <span className="font-mono text-xs">{deleting.path}</span>. This cannot be undone.
+              {t.desktopUi.deleteProfile}
+              <span className="font-mono text-xs">{deleting.path}</span>{t.desktopUi.permanent}
             </span>
           ) : null
         }
         destructive
-        doneLabel="Deleted"
+        doneLabel={t.desktopUi.profileDeleted}
         onClose={() => setDeleting(null)}
         onConfirm={async () => {
           if (!deleting) {
@@ -128,7 +128,7 @@ export function renderRosterDialogs({
           await refetch()
           host.notify({
             kind: 'success',
-            message: `Deleted profile ${name}`
+            message: t.desktopUi.agentDeleted(name)
           })
         }}
         open={Boolean(deleting)}

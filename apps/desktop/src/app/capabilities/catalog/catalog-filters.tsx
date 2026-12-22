@@ -7,6 +7,7 @@ import { SidebarPanelLabel } from '@/app/shell/sidebar-label'
 import { Button } from '@/components/ui/button'
 import { CheckboxMark } from '@/components/ui/checkbox'
 import { useI18n } from '@/i18n'
+import { marketLabels } from '@/lib/market-copy'
 
 import { catalogLabel } from './catalog-data'
 import type { CatalogFacets } from './catalog-query'
@@ -98,7 +99,7 @@ export function CatalogFilters({
   sortControl,
   className
 }: CatalogFiltersProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const c = t.catalog
   const filtered = facets.sources.length + facets.categories.length + facets.tags.length > 0 || facets.installedOnly
 
@@ -126,14 +127,14 @@ export function CatalogFilters({
         }
         label={c.source}
         onSelect={onSource}
-        rows={sources.map(value => ({ value, label: catalogLabel(value) }))}
+        rows={sources.map(value => ({ value, label: (locale === 'zh' && marketLabels.get(value)) || catalogLabel(value) }))}
       />
       <Facet
         active={facets.categories}
         all={c.allCategories}
         label={c.category}
         onSelect={onCategory}
-        rows={categories.map(([value, { label, count }]) => ({ value, label: catalogLabel(label), count }))}
+        rows={categories.map(([value, { label, count }]) => ({ value, label: (locale === 'zh' && marketLabels.get(value)) || catalogLabel(label), count }))}
       />
       <Facet active={facets.tags} label={c.tags} onSelect={onTag} rows={tags} />
       {sidebarActions}

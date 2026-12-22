@@ -1,7 +1,8 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { $artifactRegistry, $artifactVersionSelection, artifactPreviewTarget, upsertArtifact } from '@/store/artifacts'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { ArtifactPreview } from './preview-artifact'
 
@@ -140,7 +141,7 @@ describe('ArtifactPreview', () => {
       render(<ArtifactPreview onClose={onClose} target={target} />)
     })
 
-    expect(screen.getByText('Artifact unavailable')).toBeTruthy()
+    expect(screen.getByText('Item unavailable')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(onClose).toHaveBeenCalledOnce()
   })

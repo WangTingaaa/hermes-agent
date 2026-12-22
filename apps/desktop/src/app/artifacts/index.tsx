@@ -142,8 +142,8 @@ function ClassicArtifactsView(props: React.ComponentProps<'section'>) {
         const otherFailures = failures.length - safeLimitFailures
 
         const detail = [
-          safeLimitFailures ? `${safeLimitFailures} exceeded the safe transcript load limit.` : '',
-          otherFailures ? `${otherFailures} could not be read.` : ''
+          safeLimitFailures ? t.desktopUi.libraryLimit(safeLimitFailures) : '',
+          otherFailures ? t.desktopUi.libraryRead(otherFailures) : ''
         ]
           .filter(Boolean)
           .join(' ')
@@ -152,7 +152,7 @@ function ClassicArtifactsView(props: React.ComponentProps<'section'>) {
           id: 'artifacts-partial-load',
           kind: 'warning',
           title: a.failedLoad,
-          message: `Skipped ${failures.length} of ${sessions.length} recent sessions while indexing artifacts.`,
+          message: t.desktopUi.librarySkipped(failures.length, sessions.length),
           detail,
           durationMs: 10_000
         })
@@ -167,7 +167,7 @@ function ClassicArtifactsView(props: React.ComponentProps<'section'>) {
       refreshInFlightRef.current = false
       setRefreshing(false)
     }
-  }, [a])
+  }, [a, t.desktopUi])
 
   useRefreshHotkey(refreshArtifacts)
 

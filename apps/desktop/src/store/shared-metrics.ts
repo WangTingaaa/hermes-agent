@@ -1,6 +1,8 @@
 import type { SharedMetricsConsentResult } from '@hermes/shared'
 import { atom } from 'nanostores'
 
+import { isWenjingEmbeddedDesktop } from '@/lib/platform'
+
 import { captureDesktopMetricsGate, recordOnboarding } from './desktop-metrics'
 
 /** Public page describing exactly what shared metrics contain and how consent windows work. */
@@ -85,7 +87,7 @@ export function closeSharedMetricsDetails(): void {
 
 /** The first-run offer is still unanswered for the focused profile. */
 export function sharedMetricsOfferPending(consent: SharedMetricsConsent | null): boolean {
-  return !window.hermesDesktop?.hostAppearance && consent?.decided === false
+  return !isWenjingEmbeddedDesktop() && consent?.decided === false
 }
 
 /** Record a first-run answer; the strip and the dialog retire as soon as the backend reports it decided. */

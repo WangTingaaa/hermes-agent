@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useSessionView } from '@/app/chat/session-view'
 import { TranscriptVideo } from '@/components/chat/transcript-video'
 import { useMediaPlaybackSrc } from '@/hooks/use-media-playback-src'
+import { useI18n } from '@/i18n'
 import { openExternalLink } from '@/lib/external-link'
 import { downloadGatewayMediaFile, isRemoteGateway, mediaExternalUrl, mediaName } from '@/lib/media'
 
@@ -31,14 +32,17 @@ export function useOpenMediaFile(path: string) {
 }
 
 export function OpenMediaFailedNote({ name }: { name: string }) {
+  const { t } = useI18n()
+
   return (
     <span className="mt-1 block text-xs text-muted-foreground">
-      Couldn&apos;t fetch {name} from the gateway (missing, unreadable, or too large).
+      {t.desktopUi.mediaMissing(name)}
     </span>
   )
 }
 
 function OpenMediaButton({ kind, path }: { kind: 'audio' | 'video'; path: string }) {
+  const { t: desktopText } = useI18n()
   const { open, openFailed } = useOpenMediaFile(path)
 
   return (
@@ -48,7 +52,7 @@ function OpenMediaButton({ kind, path }: { kind: 'audio' | 'video'; path: string
         onClick={open}
         type="button"
       >
-        Open {kind} file
+        {desktopText.desktopUi.open} {kind} file
       </button>
       {openFailed && <OpenMediaFailedNote name={mediaName(path)} />}
     </span>
@@ -56,6 +60,7 @@ function OpenMediaButton({ kind, path }: { kind: 'audio' | 'video'; path: string
 }
 
 export function OpenMediaAttachmentLink({ path }: { path: string }) {
+  const { t: desktopText } = useI18n()
   const { open, openFailed } = useOpenMediaFile(path)
   const name = mediaName(path)
 
@@ -69,7 +74,7 @@ export function OpenMediaAttachmentLink({ path }: { path: string }) {
           open()
         }}
       >
-        Open {name}
+        {desktopText.desktopUi.open} {name}
       </a>
       {openFailed && <OpenMediaFailedNote name={name} />}
     </span>

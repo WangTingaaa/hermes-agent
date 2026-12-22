@@ -1,4 +1,3 @@
-import { $connection } from '@/store/session'
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
 import { Dialog as DialogPrimitive } from 'radix-ui'
@@ -59,6 +58,7 @@ import {
   Wrench,
   Zap
 } from '@/lib/icons'
+import { marketTitle } from '@/lib/market-copy'
 import { getServers } from '@/lib/mcp-servers'
 import { normalize } from '@/lib/text'
 import { cn } from '@/lib/utils'
@@ -94,7 +94,7 @@ import {
   requestStartWorkSession,
   scanAndRecordRepos
 } from '@/store/projects'
-import { $cronSessions, $gatewayState, $messagingSessions, $sessions } from '@/store/session'
+import { $connection, $cronSessions, $gatewayState, $messagingSessions, $sessions } from '@/store/session'
 import { $unconfirmedPinWrites } from '@/store/session-pin-sync'
 import { $removedSessionIds } from '@/store/session-removal'
 import { $setupGuideOnboarding } from '@/store/shell-policy'
@@ -505,9 +505,6 @@ const toSessionEntry = (session: SessionRow): SessionEntry => ({
 const sessionKeywords = (session: SessionEntry, ...tags: string[]): string[] =>
   [...tags, 'chat', 'session', session.preview, session.git_branch].filter((word): word is string => !!word)
 
-/** The redesign's rail name for the destination classic calls "Capabilities". */
-const REDESIGN_CAPABILITIES_LABEL = 'Mira Market'
-
 interface ConnectionsSearchTermsOptions {
   /** The Capabilities heading the row sits under. */
   capLabel: string
@@ -655,14 +652,14 @@ export function CommandPalette() {
 }
 
 function useConnectionsPaletteTerms(portal: boolean) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const connCopy = useConnectionsCopy()
-  const capLabel = portal ? REDESIGN_CAPABILITIES_LABEL : t.commandCenter.nav.capabilities.title
+  const capLabel = portal ? marketTitle(locale) : t.commandCenter.nav.capabilities.title
   const classicTitle = t.connectorsPage.title
   const redesignTitle = connCopy.page.title
 
   return useMemo(
-    () => connectionsSearchTerms({ capLabel, classicTitle, portal, redesignTitle }),
+    () => ({ capLabel, ...connectionsSearchTerms({ capLabel, classicTitle, portal, redesignTitle }) }),
     [capLabel, classicTitle, portal, redesignTitle]
   )
 }
@@ -1020,7 +1017,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
                   icon: Wrench,
                   id: 'nav-capabilities',
                   keywords: ['skills', 'plugins', 'tools', 'capabilities', 'hermes market', 'market'],
-                  label: REDESIGN_CAPABILITIES_LABEL,
+                  label: connections.capLabel,
                   run: go(CAPABILITIES_ROUTE)
                 }
               ]
@@ -1289,19 +1286,15 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
       })
     }
 
-    // Deep-link straight to a Capabilities sub-tab. The root "Go to" entry only
-    // lands on the top-level Skills view; typing "mcp"/"tools"/"skills" should
-    // jump to the exact tab (matches the "not just the top lvl" ask).
-    const capLabel = portal ? REDESIGN_CAPABILITIES_LABEL : t.commandCenter.nav.capabilities.title
-
+    // Deep-link searches for MCP, tools or skills to their own tabs instead of the default Skills view.
     result.push({
-      heading: capLabel,
+      heading: connections.capLabel,
       items: [
         {
           icon: Wrench,
           id: 'cap-skills',
           keywords: ['skills', 'capabilities'],
-          label: `${capLabel}: ${t.skills.tabSkills}`,
+          label: `${connections.capLabel}: ${t.skills.tabSkills}`,
           run: go(`${CAPABILITIES_ROUTE}?tab=skills`)
         },
         {
@@ -1310,7 +1303,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
           keywords: ['tools', 'toolsets', 'capabilities'],
           label: portal
             ? `${t.simplifiedAgents.settings}: ${t.skills.tabToolsets}`
-            : `${capLabel}: ${t.skills.tabToolsets}`,
+            : `${connections.capLabel}: ${t.skills.tabToolsets}`,
           run: go(toolsRoute(portal, $activeGatewayProfile.get()))
         },
         {
@@ -1324,7 +1317,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
           icon: Package,
           id: 'cap-plugins',
           keywords: ['plugins', 'extensions', 'desktop plugins', 'agent plugins', 'catalog', 'addon', 'add-on'],
-          label: `${capLabel}: ${t.skills.tabPlugins}`,
+          label: `${connections.capLabel}: ${t.skills.tabPlugins}`,
           run: go(`${CAPABILITIES_ROUTE}?tab=plugins`)
         }
       ]

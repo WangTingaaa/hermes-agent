@@ -8,6 +8,7 @@ import { PixelIcon } from '@/components/ui/pixel-icon'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tip } from '@/components/ui/tooltip'
+import { useI18n } from '@/i18n'
 import { readDesktopFileText } from '@/lib/desktop-fs'
 import { ESCAPE_PRIORITY, isTopEscapeLayer } from '@/lib/escape-layers'
 import { fmtDateTime } from '@/lib/time'
@@ -41,6 +42,7 @@ export function MarkdownPreviewView({
   onOpenChat,
   onOpenExternal
 }: MarkdownPreviewViewProps) {
+  const { t: desktopText } = useI18n()
   const copy = useLibraryCopy()
   const chat = chatOfItem(chats, item)
   const ownerConnectionId = chat?.connectionId
@@ -131,10 +133,10 @@ export function MarkdownPreviewView({
             <p>{state.error}</p>
             <div className="flex items-center gap-2">
               <Button onClick={() => setReloadKey(count => count + 1)} size="sm" variant="secondary">
-                Retry
+                {desktopText.common.retry}
               </Button>
               <Button onClick={() => onOpenExternal(item)} size="sm" variant="ghost">
-                Open file
+                {desktopText.desktopUi.openFile}
               </Button>
             </div>
           </div>
@@ -180,7 +182,7 @@ export function MarkdownPreviewView({
             </Button>
           </Tip>
           <Button onClick={() => onOpenExternal(item)} size="sm" variant="secondary">
-            Open file
+            {desktopText.desktopUi.openFile}
           </Button>
           <Button onClick={() => onOpenChat(item)}>{copy.openChat}</Button>
         </div>

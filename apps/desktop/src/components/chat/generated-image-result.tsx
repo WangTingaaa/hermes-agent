@@ -9,7 +9,7 @@ import { DiffusionCanvas } from '@/components/chat/image-generation-placeholder'
 import { ImageActionButton, ImageLightbox } from '@/components/chat/zoomable-image'
 import { useImageDownload } from '@/hooks/use-image-download'
 import { useMediaImage } from '@/hooks/use-media-image'
-import { useI18n } from '@/i18n'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import { generatedImageDimensionsFromResult, generatedImageFromResult } from '@/lib/generated-images'
 import {
   downloadGatewayMediaFile,
@@ -50,7 +50,7 @@ async function sessionFileOrigin(storedSessionId: null | string, runtimeId: null
       return { sessionId: runtimeId }
     }
 
-    throw new Error('No session to resolve a relative image path in')
+    throw new Error(runtimeTranslations().desktopUi.noImageSession)
   }
 
   const scope = profileScopeForSessionOwner(await resolveSessionOwner(storedSessionId))
@@ -144,7 +144,7 @@ export const GeneratedImage: FC<{ aspectRatio?: string; result?: unknown }> = ({
             type="button"
           >
             <img
-              alt="Generated image"
+              alt={t.desktopUi.generatedImage}
               className={cn(
                 'absolute inset-0 size-full object-contain opacity-0 transition-opacity duration-500 ease-out',
                 loaded && 'opacity-100'
@@ -162,7 +162,7 @@ export const GeneratedImage: FC<{ aspectRatio?: string; result?: unknown }> = ({
       </span>
       {src && (
         <ImageLightbox
-          alt="Generated image"
+          alt={t.desktopUi.generatedImage}
           copy={copy}
           onClick={download}
           onOpenChange={open => setLightboxOpen(open ? media.key : null)}

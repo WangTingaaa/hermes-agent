@@ -55,9 +55,9 @@ import { $selectedStoredSessionId, knownSessionProfile, ownerLookupSessionRows }
 import { usePortalShell } from '@/store/shell-variant'
 import { canOpenBrowserWindow, isBrowserWindow } from '@/store/windows'
 
-import { OfficeAwareFilePreview as LocalFilePreview } from './office-aware-file-preview'
 import { previewPartitionForProfile } from '../../../../electron/preview-guest-throttle'
 
+import { OfficeAwareFilePreview as LocalFilePreview } from './office-aware-file-preview'
 import { placeAnnotateCard, PreviewAnnotateCard } from './preview-annotate-card'
 import {
   captureAnnotateCrop,
@@ -670,12 +670,12 @@ export function PreviewPane({
     if (isBrowserWindow()) {
       const result = tabId
         ? await handoffPreviewAnnotateStack(tabId, pins, currentUrl)
-        : { error: 'This Browser window has no tab identity.', ok: false }
+        : { error: t.desktopUi.browserIdentity, ok: false }
 
       if (!result.ok) {
         notify({
           kind: 'warning',
-          message: result.error || 'Could not add Browser comments to the original chat.',
+          message: result.error || t.desktopUi.browserComment,
           title: copy.annotate
         })
 
@@ -702,7 +702,7 @@ export function PreviewPane({
       await hideAnnotateDraft(guest).catch(() => undefined)
       await syncAnnotatePins(guest, []).catch(() => undefined)
     }
-  }, [annotateGuest, copy.annotate, currentUrl, tabId])
+  }, [annotateGuest, copy.annotate, currentUrl, t.desktopUi, tabId])
 
   const startAnnotate = useCallback(async () => {
     const guest = annotateGuest()
@@ -952,7 +952,7 @@ export function PreviewPane({
       const webview = webviewRef.current
 
       if (!webview?.executeJavaScript) {
-        throw new Error('preview webview is not ready')
+        throw new Error(t.desktopUi.webviewNotReady)
       }
 
       const text = await withPreviewDeadline(
@@ -970,7 +970,7 @@ export function PreviewPane({
       lifetime.abort()
       unregister()
     }
-  }, [tabId, usesWebview])
+  }, [t.desktopUi.webviewNotReady, tabId, usesWebview])
 
   usePreviewDriveChannels(webviewRef, tabId, usesWebview)
 

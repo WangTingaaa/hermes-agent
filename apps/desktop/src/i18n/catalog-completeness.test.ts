@@ -4,6 +4,7 @@ import { BUNDLED_LOCALES, TRANSLATIONS } from './catalog'
 import { deOverrides } from './de'
 import { esOverrides } from './es'
 import { frOverrides } from './fr'
+import { resolveTranslations } from './registry'
 import type { BundledLocale } from './types'
 
 // Locales that shipped fully translated. They are `defineLocale` overlays like
@@ -110,5 +111,34 @@ describe.each(COMPLETE_LOCALES)('%s desktop catalog', locale => {
         expect((catalog.get(path) as unknown[]).length, path).toBe(value.length)
       }
     }
+  })
+})
+
+describe.each(['classic', 'redesign'] as const)('Simplified Chinese %s', shell => {
+  it('renders Chinese copy for multi-word messages, including formatted task and error text', () => {
+    const untranslated: string[] = []
+    for (const { path, value } of leaves(resolveTranslations('zh', shell))) {
+      let rendered = value
+
+      if (typeof value === 'function') {
+        try {
+          rendered = value(...Array.from({ length: value.length }, (_, index) => `⟦${index}⟧`))
+        } catch {
+          continue // Structured arguments need their own feature fixtures.
+        }
+      }
+
+      for (const text of Array.isArray(rendered) ? rendered : [rendered]) {
+        if (typeof text !== 'string') {
+          continue
+        }
+
+        const prose = text.replace(/https?:\/\/\S+|`[^`]+`/g, '')
+        if (!/\p{Script=Han}/u.test(prose) && /\b[A-Za-z]+(?:\s+[A-Za-z]+){2,}\b/.test(prose)) {
+          untranslated.push(`${path} — ${text}`)
+        }
+      }
+    }
+    expect(untranslated).toEqual([])
   })
 })

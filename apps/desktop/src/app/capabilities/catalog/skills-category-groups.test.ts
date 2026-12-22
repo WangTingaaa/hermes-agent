@@ -28,6 +28,15 @@ describe('categoryKey', () => {
 })
 
 describe('skillCategoryGrouping', () => {
+  it('localizes the group and category but keeps the raw selection value', () => {
+    const { groups } = skillCategoryGrouping([row('productivity', 'Productivity', 5)], 'zh')
+    expect(groups[0]).toMatchObject({
+      label: '求职与学习',
+      categories: [{ label: '效率工具', values: ['productivity'] }],
+      values: ['productivity']
+    })
+  })
+
   it('places every raw table category under its parent, with all eleven parents', () => {
     const grouping = skillCategoryGrouping(tableRows())
 

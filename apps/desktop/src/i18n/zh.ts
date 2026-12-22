@@ -1,4 +1,3 @@
-import { zhBackupTransfer } from './zh_backup_transfer'
 // health: allow FILE_LINES -- locale data: translated copy for the usage-window plan UI (allowance gauges, multiplier/Free chips, the limit card), one key per string
 import { mergeTranslations } from '@hermes/shared/i18n'
 
@@ -12,12 +11,14 @@ import { miraWorkspaceCopy } from './mira-workspace'
 import { portalComposerCopy } from './portal-composer-copy'
 import { simplifiedAgentsCopy } from './simplified-agents'
 import { zhApproval } from './zh_approval'
+import { zhBackupTransfer } from './zh_backup_transfer'
 import { zhCatalog, zhSkillDeepLink } from './zh_catalog'
 import { zhClarify } from './zh_clarify'
 import { zhConnectorCard } from './zh_connector_card'
 import { zhConnectorsPage } from './zh_connectors_page'
 import { zhCronControl } from './zh_cron_control'
 import { zhDesktopHalf } from './zh_desktop_half'
+import { zhDesktopUi } from './zh_desktop_ui'
 import { zhErrorCard } from './zh_error_card'
 import { zhErrorCodes } from './zh_error_codes'
 import { zhFirstRun } from './zh_first_run'
@@ -41,8 +42,8 @@ import { zhSharedMetrics } from './zh_shared_metrics'
 import { zhSourceUpdates } from './zh_source_updates'
 import { zhThemePicker } from './zh_theme_picker'
 import { zhUpdateChannel } from './zh_update_channel'
-import { zhUpstreamUpdates } from './zh_upstream_updates'
 import { zhUpdateWait } from './zh_update_wait'
+import { zhUpstreamUpdates } from './zh_upstream_updates'
 
 const zhBaseOverrides = {
   desktopControl: desktopControlCopy['zh'],
@@ -77,6 +78,7 @@ const zhBaseOverrides = {
     missing: '此群聊已不存在。'
   },
   catalog: zhCatalog,
+  desktopUi: zhDesktopUi,
   externalOpenFailed: {
     title: '无法打开此链接',
     message: '没有注册用于打开此地址的浏览器。请复制链接并手动打开。',
@@ -190,8 +192,8 @@ const zhBaseOverrides = {
   },
   boot: {
     ready: 'Mira 桌面版已就绪',
-    loadingDesktopHeadline: '正在加载桌面应用…',
-    loadingSubtitle: '代理就绪后即可在此打开。这可能需要一点时间。',
+    loadingDesktopHeadline: '正在打开 Mira…',
+    loadingSubtitle: '正在连接智能体，请稍候。',
     desktopBootFailedWithMessage: message => `桌面启动失败：${message}`,
     steps: {
       connectingGateway: '正在连接桌面网关',
@@ -216,7 +218,7 @@ const zhBaseOverrides = {
       backendStopped: '后端已停止',
       desktopBootFailed: '桌面启动失败',
       gatewayConnectionLost: '与网关的连接已断开',
-      gatewayConnectionLostDetail: 'Still retrying in the background. You can keep reading and drafting — open Gateway settings if this persists.',
+      gatewayConnectionLostDetail: '正在后台重试。你可以继续阅读和起草消息。如果仍无法连接，请打开网关设置。',
       gatewaySignInRequired: '需要登录网关',
       ipcBridgeUnavailable: '桌面 IPC 桥不可用。'
     },
@@ -232,8 +234,8 @@ const zhBaseOverrides = {
       back: '返回',
       openLogs: '打开日志',
       repairHint: '修复会重新运行安装器，在新机器上可能需要几分钟。',
-      bundledReinstallHint: '捆绑安装无法从应用内部自修复——重新安装 Mira Desktop 以恢复其后端。',
-      reinstallApp: '重新安装 Mira Desktop',
+      bundledReinstallHint: '捆绑安装无法从应用内部自修复——重新安装 Mira 桌面端 以恢复其后端。',
+      reinstallApp: '重新安装 Mira 桌面端',
       remoteSignInHint: signInLabel =>
         `先退出已保存的远程浏览器会话，然后打开${signInLabel}。也可以使用本地网关切换到随应用提供的后端。`,
       signOutAndSignIn: '退出并重新登录',
@@ -299,7 +301,7 @@ const zhBaseOverrides = {
       elevenLabsRejectedKey: 'ElevenLabs 拒绝了该 API key (401)。',
       diskFull: '磁盘已满 — 请腾出一些空间后再试。',
       gatewayAuthFailed: '网关认证失败 — 请检查你的 API_SERVER_KEY。',
-      methodNotAllowed: '桌面后端拒绝了该请求 (405 Method Not Allowed)。请尝试重启 Mira Desktop。',
+      methodNotAllowed: '桌面端拒绝了该请求（405，不允许此请求方法）。请尝试重启 Mira 桌面端。',
       microphonePermission: '麦克风权限已被拒绝。',
       errorPage: (status: null | number) =>
         status === null ? '服务器返回了错误。请重试。' : `服务器返回了错误 (${status})。请重试。`,
@@ -839,7 +841,7 @@ const zhBaseOverrides = {
       advanced: '高级'
     },
     searchPlaceholder: {
-      about: '关于 Mira Desktop',
+      about: '关于 Mira 桌面端',
       config: '搜索设置…',
       gateway: '网关连接…',
       keys: '搜索 API 密钥…',
@@ -1013,7 +1015,7 @@ const zhBaseOverrides = {
         turnOffFailed: '无法关闭宠物。'
       },
       themeNoMatch: query => `没有已安装的主题匹配“${query}”。`,
-      marketplaceThemes: '来自 VS Code Marketplace',
+      marketplaceThemes: '来自 VS Code 扩展市场',
       themes: {
         nous: { label: 'Nous', description: '带 Nous 蓝色强调色的玻璃质感中性色' },
         midnight: { label: '午夜', description: '深蓝紫色与冷色强调' },
@@ -1084,11 +1086,12 @@ const zhBaseOverrides = {
           model: 'Gemini Live 模型',
           voice: 'Gemini Live 音色',
           instructions: 'Gemini Live 人设',
-          googleSearch: 'Gemini Live Google 搜索',
+          googleSearch: 'Gemini 实时语音的 Google 搜索',
           turnDetection: 'Gemini Live 轮次检测'
         }
       },
       stt: {
+        gemini: { model: 'Gemini 语音识别模型', mode: 'Gemini 转写模式' },
         language: '口述语言',
         enabled: '语音转文字',
         provider: '语音转文字提供方',
@@ -1400,7 +1403,7 @@ const zhBaseOverrides = {
       prestageFailed: '无法保存后台更新设置',
       channel: zhUpdateChannel,
       updates: '更新',
-      heading: 'Mira Desktop',
+      heading: 'Mira 桌面端',
       version: value => `版本 ${value}`,
       versionUnavailable: '版本不可用',
       checkNow: '立即检查',
@@ -1694,7 +1697,7 @@ const zhBaseOverrides = {
       title: '网关连接',
       envOverride: '环境变量覆盖',
       intro:
-        'Mira Desktop 默认会启动自己的本地网关。当你希望此应用控制另一台机器上或可信代理后的现有 Mira 后端时，可以使用远程网关。网关连接属于本机级设置；profile 是从所连接的网关中发现的。',
+        'Mira 桌面端 默认会启动自己的本地网关。当你希望此应用控制另一台机器上或可信代理后的现有 Mira 后端时，可以使用远程网关。网关连接属于本机级设置；配置文件来自所连接的网关。',
       envOverrideTitle: '环境变量正在控制此桌面会话。',
       envOverrideDesc: '取消设置 HERMES_DESKTOP_REMOTE_URL 和 HERMES_DESKTOP_REMOTE_TOKEN 后才会使用下面保存的设置。',
       modeTitle: '连接模式',
@@ -1750,7 +1753,7 @@ const zhBaseOverrides = {
       enterUrlFirst: '请先输入远程 URL。',
       restartingTitle: '网关连接正在重启',
       savedTitle: '网关设置已保存',
-      restartingMessage: 'Mira Desktop 将使用已保存设置重新连接（界面保持打开）。',
+      restartingMessage: 'Mira 桌面端 将使用已保存设置重新连接（界面保持打开）。',
       savedMessage: '已保存，下一次重启生效。',
       connectedTo: (baseUrl, version) => `已连接到 ${baseUrl}${version ? ` · Mira ${version}` : ''}`,
       reachableTitle: '远程网关可访问',
@@ -1794,7 +1797,7 @@ const zhBaseOverrides = {
       sshErrHostKey: '自上次连接以来主机密钥已更改。请确认这是预期的，然后运行 ssh-keygen -R <host> 并重新连接。',
       sshErrNotInstalled:
         '远程主机上未安装 Mira。请在远程安装（curl -fsSL https://hermes-agent.nousresearch.com/install.sh | sh）或设置 Mira 路径。',
-      sshErrPlatform: '不支持的远程平台。Mira Desktop 的 SSH 模式支持 Linux、macOS 和 Windows 远程主机。',
+      sshErrPlatform: '不支持的远程平台。Mira 桌面端 的 SSH 模式支持 Linux、macOS 和 Windows 远程主机。',
       sshRetryPaused: (seconds: number) => `重试已暂停，请在 ${seconds} 秒后重试。`,
       sshErrTimeout: 'SSH 连接超时。主机可能无法访问或处于休眠状态。',
       sshErrUpdateRequired: '使用 Desktop SSH 连接前，请更新远程主机上的 Mira。',
@@ -2654,7 +2657,7 @@ const zhBaseOverrides = {
     installTheme: {
       title: '安装主题…',
       pageTitle: '安装主题',
-      placeholder: '搜索 VS Code Marketplace...',
+      placeholder: '搜索 VS Code 扩展市场...',
       loading: '正在搜索 Marketplace...',
       error: '无法连接到 Marketplace。',
       empty: '没有匹配的主题。',
@@ -2923,7 +2926,7 @@ const zhBaseOverrides = {
     restarting: '正在重启…',
     restartFailedManual: '网关重启失败 — 请手动重启并检查网关日志。',
     relayLink: {
-      title: 'Team Gateway',
+      title: '团队网关',
       badge: '无需机器人令牌',
       intro: (platform: string) =>
         `${platform} 通过共享的 Mira 机器人连接到此智能体。关联你的 ${platform} 账号，然后给机器人发消息即可与智能体对话。`,
@@ -2945,8 +2948,8 @@ const zhBaseOverrides = {
       expired: '代码在使用前已过期。请获取新代码后重试。',
       refused: (platform: string) => `${platform} 拒绝了关联。请获取新代码后重试。`,
       qrAlt: (platform: string) => `共享 ${platform} 机器人的二维码`,
-      managed: '由 Team Gateway 管理',
-      managedNote: (platform: string) => `此实例的消息由 Team Gateway 承载，因此网关每次启动都会关闭 ${platform} 的直连。若要与中继同时使用，请在网关环境中设置 GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true（直连会使实例无法缩容到零，并可能重复投递消息）。`,
+      managed: '由 团队网关 管理',
+      managedNote: (platform: string) => `此实例的消息由 团队网关 承载，因此网关每次启动都会关闭 ${platform} 的直连。若要与中继同时使用，请在网关环境中设置 GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true（直连会使实例无法缩容到零，并可能重复投递消息）。`,
       managedIntro: '此代理的账号在 Nous Portal 中关联。',
       openPortal: '在 Nous Portal 中关联账号',
       noNewAccount: (platform: string) =>
@@ -3129,16 +3132,16 @@ const zhBaseOverrides = {
     }
   },
   webhooks: {
-    search: '搜索 Webhook…',
-    loading: '正在加载 Webhook…',
-    loadFailed: 'Webhook 加载失败',
+    search: '搜索网络钩子…',
+    loading: '正在加载网络钩子…',
+    loadFailed: '网络钩子加载失败',
     subscriptions: (count: number) => `订阅（${count}）`,
     hint: '接收器运行后，订阅更改会热重载。已禁用的订阅会拒绝传入事件。',
-    empty: '暂无 Webhook 订阅。',
-    disabledTitle: 'Webhook 接收器已禁用',
+    empty: '暂无网络钩子订阅。',
+    disabledTitle: '网络钩子接收器已禁用',
     disabledBody:
-      'Webhook 是独立的网关平台。在此启用以接受传入的 HTTP 事件；仅当订阅投递到 Telegram、Discord、Slack 或其他渠道时才需要聊天渠道。',
-    enable: '启用 Webhook',
+      '网络钩子（Webhook）可独立接收 HTTP 事件。只有将订阅推送到 Telegram、Discord、Slack 等渠道时，才需要配置聊天渠道。',
+    enable: '启用网络钩子',
     enabling: '正在启用…',
     enabled: (name: string) => `已启用：“${name}”`,
     disabled: (name: string) => `已禁用：“${name}”`,
@@ -3146,30 +3149,30 @@ const zhBaseOverrides = {
     disableRow: '禁用',
     delete: '删除',
     deleting: '删除中…',
-    deleted: 'Webhook 已删除',
-    deleteTitle: '删除 Webhook',
+    deleted: '网络钩子已删除',
+    deleteTitle: '删除网络钩子',
     deleteDescPrefix: '这将永久移除 ',
     deleteDescSuffix: '。此操作无法撤销。',
     deleteFailed: (name: string) => `删除“${name}”失败`,
     toggleFailed: (name, enabled) => `${enabled ? '开启' : '关闭'}“${name}”失败`,
     newSubscription: '新建订阅',
     restarting: '网关正在重启…',
-    restartNeeded: 'Webhook 已启用，但网关仍需重启后接收器才能上线。',
+    restartNeeded: '网络钩子已启用，但网关仍需重启后接收器才能上线。',
     restartGateway: '重启网关',
     restartingGateway: '正在重启…',
     restartFailed: (detail: string) => `网关重启失败${detail}`,
-    enabledRestarting: 'Webhook 已启用；网关正在重启…',
+    enabledRestarting: '网络钩子已启用，网关正在重启…',
     all: '（全部）',
     deliverOnly: '仅投递',
     createdTitle: '订阅已创建',
     createdSecretHint: '请立即复制密钥 —— 它只显示一次。',
-    webhookUrl: 'Webhook URL',
+    webhookUrl: '回调地址',
     secretOnce: '密钥（仅显示一次）',
     done: '完成',
     fieldName: '名称',
     fieldNamePlaceholder: '例如 github-push',
     fieldDescription: '描述',
-    fieldDescriptionPlaceholder: '此 Webhook 的用途（可选）',
+    fieldDescriptionPlaceholder: '此网络钩子的用途（可选）',
     fieldEvents: '事件',
     fieldEventsPlaceholder: '以逗号分隔，留空表示全部',
     fieldSkills: '技能',
@@ -3185,7 +3188,7 @@ const zhBaseOverrides = {
       linear: 'Linear'
     },
     fieldPrompt: '提示词',
-    fieldPromptPlaceholder: '此 Webhook 触发时给智能体的说明（可选）',
+    fieldPromptPlaceholder: '此网络钩子触发时给智能体的说明（可选）',
     nameRequired: '需要名称',
     create: '创建',
     creating: '正在创建…',
@@ -3286,7 +3289,7 @@ const zhBaseOverrides = {
     refreshing: '正在刷新配置档案',
     default: '默认',
     skills: count => `${count} 个技能`,
-    env: 'env',
+    env: '环境变量',
     defaultBadge: '默认',
     rename: '重命名',
     renameMenu: '重命名…',
@@ -3869,7 +3872,7 @@ const zhBaseOverrides = {
       '/review': '生成独立子代理，审查刚才讨论的工作（PR、代码、文档）',
       '/loop': '在此会话中以固定间隔重新运行提示词',
       '/plan': '将 Markdown 实施计划写入 .hermes/plans/，不执行任何操作',
-      '/moa': '使用默认的 Mixture of Agents 组合运行提示词，完成后还原模型',
+      '/moa': '使用默认的 混合智能体组合运行提示词，完成后还原模型',
       '/status': '显示当前会话状态',
       '/context': '显示详细的上下文窗口，包括用量、分类明细、压缩统计与吞吐量',
       '/whoami': '显示你的斜线命令访问权限（admin / user）',
@@ -4333,7 +4336,7 @@ const zhBaseOverrides = {
     viewDocs: '查看安装文档',
     installTo: '将安装到',
     retryAfterRun: '我已运行 -- 重试',
-    setupChoiceTitle: '设置 Mira Desktop',
+    setupChoiceTitle: '设置 Mira 桌面端',
     setupChoiceDesc: '将此应用连接到你已运行的 Mira 网关，或在这台电脑上本地安装 Mira。',
     connectExistingTitle: '连接到现有 Mira',
     connectExistingShort: '连接现有环境',
@@ -4344,9 +4347,9 @@ const zhBaseOverrides = {
     useLocalTitle: '使用这台电脑上的 Mira',
     useLocalDesc: '此电脑已安装 Mira 运行时——一键启动，无需下载。',
     bundledLocalDesc: '此应用自带 Mira 运行时——捆绑后端即本地安装。',
-    localStartUnavailable: '无法启动本地安装。请重启 Mira Desktop 后重试。',
+    localStartUnavailable: '无法启动本地安装。请重启 Mira 桌面端 后重试。',
     remoteSetupTitle: '连接到现有 Mira',
-    remoteSetupDesc: '输入网关 URL。Mira Desktop 会检测需要令牌还是浏览器登录。',
+    remoteSetupDesc: '输入网关 URL。Mira 桌面端 会检测需要令牌还是浏览器登录。',
     remoteUrlTitle: '网关 URL',
     remoteUrlDesc: '使用 Mira 网关的基础 URL；远程地址请包含 https://。',
     remoteUrlPlaceholder: 'https://gateway.example.com/hermes',
@@ -4591,7 +4594,7 @@ const zhBaseOverrides = {
       update: '更新',
       updateInProgress: '正在更新',
       commitsBehind: (count, branch) => `落后 ${branch} ${count} 个提交`,
-      desktopVersion: version => `Mira Desktop v${version}`,
+      desktopVersion: version => `Mira 桌面端 v${version}`,
       releaseAvailable: tag => `版本 ${tag} 可用。`,
       backendVersion: version => `后端 v${version}`,
       clientLabel: version => `客户端 v${version}`,
@@ -4652,8 +4655,8 @@ const zhBaseOverrides = {
       running: count => `${count} 个运行中`,
       cron: '排程',
       openCron: '打开排程任务',
-      webhooks: 'Webhook',
-      openWebhooks: '打开 Webhook',
+      webhooks: '网络钩子',
+      openWebhooks: '打开网络钩子',
       starmap: '记忆图谱',
       openStarmap: '打开记忆图谱',
       turnRunning: '运行中',
@@ -5312,7 +5315,7 @@ const zhBaseOverrides = {
     yoloArmed: '此对话已启用 YOLO',
     yoloOff: 'YOLO 已关闭',
     yoloSystem: active => `此会话 YOLO ${active ? '已开启' : '已关闭'}`,
-    yoloTitle: 'YOLO',
+    yoloTitle: '自动批准模式',
     yoloToggleFailed: '无法切换 YOLO',
     profileStatus: current => `配置档案：${current}。使用 /profile <name> 或“新建会话”选择器在其他配置档案中开始对话。`,
     unknownProfile: '未知配置档案',
@@ -5339,7 +5342,7 @@ const zhBaseOverrides = {
     resumeStrandedTitle: '无法加载此会话',
     resumeStrandedBody: '与此会话的连接失败，自动重试已停止。请确认网关正在运行，然后重试。',
     poolSlotTimeoutBody:
-      '所有本地配置后端槽位都在使用中。请在“设置”→“高级”中增加 Warm Bot Backends，或等待空闲后端被驱逐后重试。',
+      '本地后端已全部占用。请在“设置 → 高级”中增加预热的智能体后端数量，或等空闲后端释放后重试。',
     poolSlotTimeoutOpenSettings: '打开高级设置',
     resumeRetry: '重试',
     nothingToBranch: '没有可分支的内容',

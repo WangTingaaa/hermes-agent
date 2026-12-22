@@ -100,6 +100,7 @@ const approvalLabel = (request: { command?: string; description?: string; risk?:
 }
 
 function useNeedsItems(runtimeId: null | string, focusedId: null | string): NeedsItem[] {
+  const { t: desktopText } = useI18n()
   const approvals = useStore($approvalRequests)
   const clarify = useStore($clarifyRequests)
   const sudo = useStore($sudoRequests)
@@ -129,7 +130,7 @@ function useNeedsItems(runtimeId: null | string, focusedId: null | string): Need
       const question = clarify[key]
 
       if (question) {
-        add(`clarify:${question.requestId}`, question.questions[0]?.question || 'A question needs your answer')
+        add(`clarify:${question.requestId}`, question.questions[0]?.question || desktopText.desktopUi.needsAnswer)
       }
 
       const password = sudo[key]
@@ -149,7 +150,7 @@ function useNeedsItems(runtimeId: null | string, focusedId: null | string): Need
     }
 
     return items
-  }, [approvals, clarify, focusedId, runtimeId, secret, sudo])
+  }, [approvals, clarify, desktopText, focusedId, runtimeId, secret, sudo])
 }
 
 function reachesAgent(roster: DesktopAgentRoster | null, connectionId: null | string | undefined): boolean {
@@ -388,7 +389,7 @@ function OverviewRoutinesSection({
     <section className="portal-overview-section" data-section="routines">
       <h3 className="portal-overview-section-label portal-overview-routines-label">
         <button className="portal-overview-heading-link" onClick={onOpenPage} type="button">
-          Routines
+          {t.desktopUi.routines}
           <span aria-hidden className="portal-overview-chevron">
             ›
           </span>
@@ -455,6 +456,7 @@ function OverviewRoutinesSection({
 }
 
 function OverviewPaneContent() {
+  const { t: desktopText } = useI18n()
   const advancedChrome = useStore($showsAdvancedChrome)
   const copy = useChatItemsCopy()
   const navigate = useNavigate()
@@ -533,7 +535,7 @@ function OverviewPaneContent() {
 
   return (
     <section
-      aria-label="Overview"
+      aria-label={desktopText.desktopUi.overview}
       className="portal-overview"
       // Simple mode draws no zone header above the overview-only side panel, so the pane gets a
       // thin drag band at its top edge; Advanced already has the strip's drag band above it.
@@ -560,14 +562,14 @@ function OverviewPaneContent() {
 
         {needs.length > 0 && (
           <section className="portal-overview-section" data-section="needs">
-            <h3 className="portal-overview-section-label">Needs you</h3>
+            <h3 className="portal-overview-section-label">{desktopText.desktopUi.attention}</h3>
             <div className="portal-overview-needs">
               {needs.map(item => (
                 <div className="portal-overview-need" key={item.key}>
                   <PixelIcon className="portal-overview-need-icon" name="warning-diamond" />
                   <span className="portal-overview-need-label">{item.label}</span>
                   <button className="portal-overview-review" onClick={focusReviewTarget} type="button">
-                    Review
+                    {desktopText.desktopUi.review}
                   </button>
                 </div>
               ))}
@@ -621,7 +623,7 @@ function OverviewPaneContent() {
           )}
           <div className="portal-overview-card">
             {visibleItems.length === 0 ? (
-              <p className="portal-overview-empty">Files from this chat show up here</p>
+              <p className="portal-overview-empty">{desktopText.desktopUi.chatFiles}</p>
             ) : (
               visibleItems.map(row => (
                 <button className="portal-overview-row" key={row.key} onClick={row.onOpen} type="button">

@@ -107,7 +107,7 @@ const routine = (id: string, name: string, profile: string) =>
 
 function paneTree() {
   return (
-    <I18nProvider configClient={null}>
+    <I18nProvider configClient={null} initialLocale="en">
       <MemoryRouter>
         <OverviewPane />
       </MemoryRouter>
@@ -517,7 +517,7 @@ describe('OverviewPane', () => {
 
     renderPane()
 
-    expect(await screen.findByRole('heading', { name: 'Hermes' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Mira' })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'Local Atlas' })).toBeNull()
   })
 

@@ -22,7 +22,7 @@ import { ErrorState } from '@/components/ui/error-state'
 import { PathText } from '@/components/ui/path-text'
 import { Switch } from '@/components/ui/switch'
 import { getProfileSoul, updateProfileSoul } from '@/hermes'
-import { useI18n } from '@/i18n'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import { PORTAL_AGENT_MASKS } from '@/lib/portal-profile-color'
 import { PROFILE_SWATCHES, resolveProfileColor } from '@/lib/profile-color'
 import { notifyError } from '@/store/notifications'
@@ -349,28 +349,28 @@ const ALLOWED_AVATAR_MIME = new Set(['image/png', 'image/jpeg', 'image/webp', 'i
 /** Downscale a picked photo to a 256×256 centre crop for profiles.set_asset. */
 function normalizeAvatarPhoto(file: File, edge = 256): Promise<string> {
   if (file.size > MAX_AVATAR_BYTES) {
-    return Promise.reject(new Error('Image too large (max 15 MB).'))
+    return Promise.reject(new Error(runtimeTranslations().desktopUi.photoSize))
   }
 
   if (file.type && !ALLOWED_AVATAR_MIME.has(file.type.toLowerCase())) {
-    return Promise.reject(new Error('Unsupported image type. Use PNG, JPEG, WebP, or GIF.'))
+    return Promise.reject(new Error(runtimeTranslations().desktopUi.photoType))
   }
 
   const { promise, reject, resolve } = Promise.withResolvers<string>()
   const reader = new FileReader()
 
-  reader.onerror = () => reject(reader.error ?? new Error('Could not read the photo.'))
+  reader.onerror = () => reject(reader.error ?? new Error(runtimeTranslations().desktopUi.photoRead))
   reader.onload = () => {
     const image = new Image()
 
-    image.onerror = () => reject(new Error('Could not read the photo.'))
+    image.onerror = () => reject(new Error(runtimeTranslations().desktopUi.photoRead))
     image.onload = () => {
       try {
         const width = image.naturalWidth || image.width
         const height = image.naturalHeight || image.height
 
         if (width <= 0 || height <= 0) {
-          reject(new Error('Could not read the photo dimensions.'))
+          reject(new Error(runtimeTranslations().desktopUi.photoDimensions))
 
           return
         }
@@ -446,7 +446,7 @@ export function PortalAvatarRow({ owner, label }: PortalAppearanceProps) {
       const image = await normalizeAvatarPhoto(file)
       await applyAppearance({ image })
     } catch (error) {
-      notifyError(error, 'Could not save that photo.')
+      notifyError(error, t.desktopUi.photoSave)
     } finally {
       setUploading(false)
 
@@ -497,7 +497,7 @@ export function PortalAvatarRow({ owner, label }: PortalAppearanceProps) {
                 type="button"
                 variant="ghost"
               >
-                Remove photo
+                {t.desktopUi.removePhoto}
               </Button>
             ) : null}
             <input
@@ -510,8 +510,8 @@ export function PortalAvatarRow({ owner, label }: PortalAppearanceProps) {
             />
           </div>
         }
-        description="Pick one of 256 cyanotype artworks and mask mode for this agent."
-        title="Artwork"
+        description={t.desktopUi.artworkHelp}
+        title={t.desktopUi.artwork}
       />
       {picker === 'artwork' ? (
         <div className="agent-avatar-picker-panel">

@@ -49,12 +49,12 @@ const renderRow = (author: string) =>
 it.each(['', 'community'])('a list row with author %j names its source once, on the badge', author => {
   renderRow(author)
 
-  expect(screen.getAllByText(/^community$/i)).toHaveLength(1)
+  expect(screen.getAllByText(/^(社区|community)$/i)).toHaveLength(1)
 })
 
 it('a list row whose author is a real publisher keeps the author beside the source badge', () => {
   renderRow('Jane Doe')
 
   expect(screen.getAllByText('Jane Doe')).toHaveLength(1)
-  expect(screen.getAllByText('Community')).toHaveLength(1)
+  expect(screen.getAllByText(/^(社区|community)$/i)).toHaveLength(1)
 })

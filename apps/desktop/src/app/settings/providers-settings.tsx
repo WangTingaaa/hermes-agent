@@ -1,5 +1,3 @@
-import { getCustomEndpoints } from '@/hermes'
-import { Pill } from './primitives'
 import { LOCAL_CONNECTION_ID } from '@hermes/shared'
 import { useStore } from '@nanostores/react'
 import type { ReactNode } from 'react'
@@ -21,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { RowButton } from '@/components/ui/row-button'
 import { SearchField } from '@/components/ui/search-field'
 import { Tip } from '@/components/ui/tooltip'
+import { getCustomEndpoints } from '@/hermes'
 import { disconnectOAuthProvider, listOAuthProviders, type ProfileScope } from '@/hermes'
 import { useI18n } from '@/i18n'
 import {
@@ -44,11 +43,13 @@ import { usePortalShell } from '@/store/shell-variant'
 import type { EnvVarInfo, OAuthProvider } from '@/types/hermes'
 
 import { CliLoginAccounts } from './cli-login-accounts'
+import { credentialDescription } from './credential-copy'
 import { isKeyVar, type KeyRowProps, ProviderKeyRows } from './credential-key-ui'
 import { CustomEndpointsSettings } from './custom-endpoints-settings'
 import { SettingsCategoryHeading, useEnvCredentials } from './env-credentials'
 import { providerGroup, providerMeta, providerPriority } from './helpers'
 import { LocalModelsSettings } from './local-models-settings'
+import { Pill } from './primitives'
 import { SettingsContent, SettingsSkeleton } from './primitives'
 import { SettingsProfileScope, settingsScopeProfile, useSettingsRequestScope } from './profile-scope'
 import {
@@ -694,7 +695,7 @@ function ConnectedProviderRow({
         <div className="flex items-center gap-1 pr-2">
           {terminalDisconnect ? (
             <Button
-              aria-label={`${copy.disconnect} ${title} in terminal`}
+              aria-label={t.desktopUi.disconnectTerminal(copy.disconnect, title)}
               onClick={() => onTerminalDisconnect(provider)}
               size="icon-xs"
               type="button"
@@ -1060,7 +1061,7 @@ export function ProvidersSettings({
         : await disconnectOAuthProvider(provider.id, requestScope)
 
       if (!result?.ok) {
-        notifyError(new Error('No stored credentials were removed'), copy.failedRemove(name))
+        notifyError(new Error(t.desktopUi.noCredentialsRemoved), copy.failedRemove(name))
 
         return
       }
@@ -1120,13 +1121,7 @@ export function ProvidersSettings({
   if (showApiKeys) {
     const q = normalize(keyQuery)
 
-    const visibleGroups = q
-      ? keyGroups.filter(group => {
-          const haystack = [group.name, group.description ?? '', group.primary[0], ...group.advanced.map(([k]) => k)]
-
-          return haystack.some(s => s.toLowerCase().includes(q))
-        })
-      : keyGroups
+    const visibleGroups = q ? keyGroups.filter(group => matchesKeyQuery(group, q)) : keyGroups
 
     return (
       <SettingsContent>
@@ -1207,7 +1202,13 @@ export function ProvidersSettings({
 }
 
 function matchesKeyQuery(group: ProviderKeyGroup, q: string): boolean {
-  const haystack = [group.name, group.description ?? '', group.primary[0], ...group.advanced.map(([k]) => k)]
+  const haystack = [
+    group.name,
+    group.description ?? '',
+    credentialDescription(group.description, 'zh'),
+    group.primary[0],
+    ...group.advanced.map(([key]) => key)
+  ]
 
   return haystack.some(s => s.toLowerCase().includes(q))
 }

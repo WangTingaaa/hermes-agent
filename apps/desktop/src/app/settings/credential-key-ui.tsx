@@ -11,6 +11,7 @@ import { usePortalShell } from '@/store/shell-variant'
 import type { EnvVarInfo } from '@/types/hermes'
 
 import { CONTROL_TEXT } from './constants'
+import { credentialDescription } from './credential-copy'
 import { credentialPreview, prettyName, withoutKey } from './helpers'
 import { LIST_ROW_COLUMNS, ListRow } from './primitives'
 import type { EnvRowProps } from './types'
@@ -247,9 +248,10 @@ export function CredentialKeyCard({
   stored,
   varKey
 }: CredentialKeyCardProps) {
+  const { locale } = useI18n()
   const redesign = usePortalShell()
   const docsUrl = info.url?.trim()
-  const description = info.description?.trim()
+  const description = credentialDescription(info.description, locale)
   const expandable = Boolean(description || docsUrl)
   // Nothing to expand (a custom key has no description or docs link) means no expanded state:
   // an open ring with no way to collapse it would stick to the row.
@@ -352,10 +354,10 @@ export function CredentialKeyCard({
 
 /** Provider API key group — collapsible card; description, docs link, and advanced fields expand on click. */
 export function ProviderKeyRows({ expanded, group, onExpand, onToggle, rowProps }: ProviderKeyRowsProps) {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   const redesign = usePortalShell()
   const docsUrl = group.docsUrl?.trim()
-  const description = group.description?.trim()
+  const description = credentialDescription(group.description, locale)
   const editKey = `${group.name}:${group.primary[0]}`
   const primarySet = Boolean(group.primary[1].is_set)
   const busy = rowProps.saving === group.primary[0]
@@ -478,7 +480,7 @@ export function ProviderKeyRows({ expanded, group, onExpand, onToggle, rowProps 
             {group.advanced.map(([key, info]) => {
               const fieldLabel = isKeyVar(key, info)
                 ? prettyName(key.replace(/(?:_API_KEY|_TOKEN|_KEY)$/i, ''))
-                : friendlyFieldLabel(key, info)
+                : credentialDescription(friendlyFieldLabel(key, info), locale)
 
               return (
                 <ListRow

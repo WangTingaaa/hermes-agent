@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -22,6 +22,7 @@ import { $sharedMetricsConsent, $sharedMetricsDetailsOpen, type SharedMetricsCon
 import { $shellChoice } from '@/store/shell-variant'
 import { $usageStatsOfferPlace } from '@/store/usage-stats-offer'
 import { $visitorAccess } from '@/store/visitor-access'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { discoveryCopy } from './discovery-copy'
 import { firstTimeCopy } from './first-time-copy'

@@ -19,7 +19,7 @@ import { $pluginRecords, enablePackageDesktopHalf, type PluginRecord, setPluginE
 import { useContributions } from '@/contrib/react/use-contributions'
 import { pluginSettingsRouteHref, SETTINGS_PLUGINS_AREA } from '@/contrib/settings-pages'
 import type { ProfileScope } from '@/hermes'
-import { useI18n } from '@/i18n'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import { triggerHaptic } from '@/lib/haptics'
 import { AlertTriangle, CheckCircle2, FolderOpen, Loader2, Monitor, MoreHorizontal, Package, RefreshCw, Trash2 } from '@/lib/icons'
 import { queryClient } from '@/lib/query-client'
@@ -120,7 +120,7 @@ async function revealPluginsDir() {
     const dir = await window.hermesDesktop?.desktopPluginsRoot?.()
 
     if (!dir) {
-      notifyError('Desktop plugins are unavailable', 'Could not resolve the plugins folder')
+      notifyError(runtimeTranslations().desktopUi.pluginsUnavailable, runtimeTranslations().desktopUi.pluginsFolder)
 
       return
     }
@@ -128,10 +128,10 @@ async function revealPluginsDir() {
     const result = await window.hermesDesktop?.openDir?.(dir)
 
     if (result && !result.ok) {
-      notifyError(result.error ?? 'unknown error', 'Could not open the plugins folder')
+      notifyError(result.error ?? runtimeTranslations().desktopUi.unknownFailure, runtimeTranslations().desktopUi.pluginsOpen)
     }
   } catch (err) {
-    notifyError(err, 'Could not resolve the plugins folder')
+    notifyError(err, runtimeTranslations().desktopUi.pluginsFolder)
   }
 }
 

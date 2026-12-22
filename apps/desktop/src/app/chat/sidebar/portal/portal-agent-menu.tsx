@@ -131,7 +131,7 @@ function PortalAgentMenuItems({
       </kit.Item>
       <kit.Item onSelect={() => openPortalCreateProjectDialog({ agentLabel: agent.label, owner })}>
         <Codicon aria-hidden name="folder" size="1rem" />
-        New project
+        {t.desktopUi.newProject}
       </kit.Item>
       {showRetryImport && (
         <kit.Item

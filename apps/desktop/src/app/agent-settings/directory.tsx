@@ -13,7 +13,7 @@ import { ErrorState } from '@/components/ui/error-state'
 import { SearchField } from '@/components/ui/search-field'
 import { useI18n } from '@/i18n'
 import { ChevronDown } from '@/lib/icons'
-import { qualifiedAgentLabel } from '@/lib/machine-label'
+import { displayMachineLabel, qualifiedAgentLabel } from '@/lib/machine-label'
 import { $lastRoster } from '@/plugins/hermes-bots/data'
 import { useBots } from '@/plugins/hermes-bots/i18n'
 import type { RosterRow } from '@/plugins/hermes-bots/types'
@@ -43,6 +43,7 @@ import { isDefaultAgent } from './default-agent'
 import { useAgentDirectoryCopy } from './directory-copy'
 import { agentMachine } from './landing'
 import { NewAgentButton } from './new-agent-button'
+import { useAgentOverviewCopy } from './overview-copy'
 /** A short roster is scanned, not searched; the field appears once the list outgrows a glance. */
 const SEARCH_FROM = 9
 /** A card dragged toward a section carries its agent id under a type only this page's sections take,
@@ -139,7 +140,7 @@ function AgentRows({ agents, isDefault, selected }: AgentRowsProps) {
       <PageSidebarCaption>{t.agents.agentsCount(agents.length)}</PageSidebarCaption>
       {agents.map(agent => (
         <PageSidebarRow
-          aria-label={qualifiedAgentLabel(agent.label, agent.gateway)}
+          aria-label={qualifiedAgentLabel(agent.label, displayMachineLabel(agent.gateway, t.commandCenter.thisDevice))}
           current={selected?.(agent)}
           key={agent.id}
           onClick={() => navigate(agentTabHref(agent, search))}
@@ -199,11 +200,12 @@ function AgentDirectoryGrid({ agents, isDefault, onNewSection }: AgentDirectoryG
       <div className="agent-directory-grid">
         {agents.map(agent => {
           const defaultAgent = isDefault(agent)
-          const subtitle = defaultAgent ? `${t.profiles.defaultBadge} · ${agent.gateway}` : agent.gateway
+          const gateway = displayMachineLabel(agent.gateway, t.commandCenter.thisDevice)
+          const subtitle = defaultAgent ? `${t.profiles.defaultBadge} · ${gateway}` : gateway
 
           const card = (
             <button
-              aria-label={qualifiedAgentLabel(agent.label, agent.gateway)}
+              aria-label={qualifiedAgentLabel(agent.label, displayMachineLabel(agent.gateway, t.commandCenter.thisDevice))}
               className="agent-directory-card"
               draggable={onNewSection ? true : undefined}
               key={agent.id}
@@ -374,6 +376,7 @@ function NewSectionButton() {
 export function AgentDirectory({ onClose }: { onClose: () => void }) {
   const { t } = useI18n()
   const copy = useAgentDirectoryCopy()
+  const overview = useAgentOverviewCopy()
   const frame = usePageFrameCopy()
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
@@ -415,7 +418,11 @@ export function AgentDirectory({ onClose }: { onClose: () => void }) {
   }
 
   const needle = query.trim().toLocaleLowerCase()
-  const visible = agents.filter(agent => `${agent.label} ${agent.gateway}`.toLocaleLowerCase().includes(needle))
+  const visible = agents.filter(agent =>
+    `${agent.label} ${agent.gateway} ${displayMachineLabel(agent.gateway, t.commandCenter.thisDevice)}`
+      .toLocaleLowerCase()
+      .includes(needle)
+  )
 
   return (
     <Panel contentClassName="agent-directory page-stage" hideClose onClose={onClose}>
@@ -439,7 +446,7 @@ export function AgentDirectory({ onClose }: { onClose: () => void }) {
           />
         )}
         <div className="agent-directory-sections">
-          <PageSection meta={visible.length} title="Your agents">
+          <PageSection meta={visible.length} title={t.desktopUi.yourAgents}>
             {visible.length === 0 ? (
               <PanelEmpty title={t.commandCenter.noResults} />
             ) : sectionsOf ? (
@@ -448,19 +455,19 @@ export function AgentDirectory({ onClose }: { onClose: () => void }) {
               <AgentDirectoryGrid agents={visible} isDefault={isDefault} />
             )}
           </PageSection>
-          <PageSection title="All agents">
+          <PageSection title={t.commandCenter.allAgents}>
             <PageCard>
               <div className="agent-directory-shared-row">
                 <div className="agent-directory-card-copy">
-                  <span className="agent-directory-card-name">AI accounts &amp; keys</span>
-                  <span className="agent-directory-card-meta">Shared by all your agents. Managed in Settings.</span>
+                  <span className="agent-directory-card-name">{t.desktopUi.accounts}</span>
+                  <span className="agent-directory-card-meta">{t.desktopUi.sharedAccounts}</span>
                 </div>
                 <button
                   className="agent-directory-settings-link"
                   onClick={() => navigate(`${SETTINGS_ROUTE}?tab=providers`)}
                   type="button"
                 >
-                  Open in Settings
+                  {overview.openInSettings}
                 </button>
               </div>
             </PageCard>

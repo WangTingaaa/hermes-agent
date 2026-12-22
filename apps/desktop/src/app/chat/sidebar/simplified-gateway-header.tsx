@@ -8,6 +8,7 @@ import { RowButton } from '@/components/ui/row-button'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
 import { ChevronDown, MoreHorizontal, Plus } from '@/lib/icons'
+import { displayMachineLabel } from '@/lib/machine-label'
 import { isBrowserHostedDesktop } from '@/lib/platform'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import type { MachineState } from '@/store/machine-status'
@@ -62,8 +63,9 @@ export function SimplifiedGatewayHeader({
   moveUpDisabled = false,
   onMove
 }: SimplifiedGatewayHeaderProps) {
-  const { connectionId, label, selected, state } = machine
+  const { connectionId, selected, state } = machine
   const { t } = useI18n()
+  const label = displayMachineLabel(machine.label, t.commandCenter.thisDevice)
   const copy = t.shell.gatewayMenu
   const statusId = useId()
   const registry = useStore($connectionsRegistry)

@@ -22,7 +22,10 @@
  * never itself fail on a torn install.
  */
 
+import { isChinese } from './native-copy'
+
 export interface RendererLoadErrorDetails {
+  locale?: string
   /** Chromium error code, e.g. -6 (ERR_FILE_NOT_FOUND) or its name. */
   errorCode?: number | string | undefined
   /** Human description of the failure, e.g. the renderer bundle is torn. */
@@ -73,7 +76,7 @@ function reloadButtonJs(details: RendererLoadErrorDetails): string {
     : 'location.reload()'
 
   return (
-    '<button id="reload" type="button">Reload</button>\n' +
+    `<button id="reload" type="button">${isChinese(details.locale ?? 'en') ? '重新加载' : 'Reload'}</button>\n` +
     `  <script>document.getElementById("reload").addEventListener("click", () => ${target})</script>`
   )
 }
@@ -86,7 +89,7 @@ function escapeHtml(value: unknown): string {
     .replace(/"/g, '&quot;')
 }
 
-function missingAssetsList(missingAssets?: string[]): string {
+function missingAssetsList(missingAssets: string[] | undefined, zh: boolean): string {
   const assets = (missingAssets ?? []).slice(0, 5)
 
   if (assets.length === 0) {
@@ -94,6 +97,10 @@ function missingAssetsList(missingAssets?: string[]): string {
   }
 
   const items = assets.map(asset => `<li><code>${escapeHtml(asset)}</code></li>`).join('')
+
+  if (zh) {
+    return `<p>上次更新时部分文件被占用，应用缺少 ${missingAssets!.length} 个模块文件。下方列出前 ${assets.length} 个。</p><ul>${items}</ul>`
+  }
 
   return (
     `<p>The renderer bundle is missing ${missingAssets!.length} module file(s) ` +
@@ -111,17 +118,18 @@ export function buildRendererLoadErrorPage(details: RendererLoadErrorDetails = {
   const code =
     details.errorCode === undefined || details.errorCode === null ? '' : ` (${escapeHtml(details.errorCode)})`
 
-  const title = escapeHtml(details.title || 'Hermes couldn\u2019t start the desktop UI')
-  const description = escapeHtml(details.errorDescription || 'The desktop renderer failed to load.')
+  const zh = isChinese(details.locale ?? 'en')
+  const title = escapeHtml(details.title || (zh ? '无法启动 Mira 桌面端' : 'Hermes couldn\u2019t start the desktop UI'))
+  const description = escapeHtml(details.errorDescription || (zh ? '桌面界面加载失败。' : 'The desktop renderer failed to load.'))
   const url = details.url ? `<p><code>${escapeHtml(details.url)}</code></p>` : ''
-  const repair = details.repairHint ? `<p>Repair with: <code>${escapeHtml(details.repairHint)}</code></p>` : ''
+  const repair = details.repairHint ? `<p>${zh ? '修复命令' : 'Repair with:'} <code>${escapeHtml(details.repairHint)}</code></p>` : ''
   // Only a broken install is repaired by rebuilding; a terminated UI process just needs a restart.
   const retry = details.repairHint
     ? `check <code>logs/desktop.log</code> and try\n  <code>${escapeHtml(details.repairHint)}</code>, then restart the app.`
     : 'check <code>logs/desktop.log</code> and restart the app.'
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${zh ? 'zh-CN' : 'en'}">
 <head>
 <meta charset="utf-8">
 <title>${title}</title>
@@ -174,9 +182,9 @@ export function buildRendererLoadErrorPage(details: RendererLoadErrorDetails = {
   <h1>${title}</h1>
   <p>${description}${code}</p>
   ${url}
-  ${missingAssetsList(details.missingAssets)}
+  ${missingAssetsList(details.missingAssets, zh)}
   ${repair}
-  <p>If this keeps happening, ${retry}</p>
+  <p>${zh ? `如果问题仍然存在，请查看 <code>logs/desktop.log</code>${details.repairHint ? '，尝试运行上方的修复命令' : ''}，然后重启应用。` : `If this keeps happening, ${retry}`}</p>
   ${reloadButtonJs(details)}
 </main>
 </body>

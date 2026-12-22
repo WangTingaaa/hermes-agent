@@ -3,6 +3,7 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { cancelOAuthSession, pollOAuthSession, type ProfileScope, startOAuthLogin } from '@/hermes'
+import { useI18n } from '@/i18n'
 import { Loader2 } from '@/lib/icons'
 import { notify } from '@/store/notifications'
 import type { ToolProviderStatus } from '@/types/hermes'
@@ -121,6 +122,7 @@ export function useToolsetOAuth({
   oauthPending: OAuthPendingState | null
   signInWithOAuth: (oauthProvider: string, providerLabel?: string) => Promise<void>
 } {
+  const { t: desktopText } = useI18n()
   const [oauthPending, setOauthPending] = useState<OAuthPendingState | null>(null)
   const activeOAuthRef = useRef<{ generation: number; profile?: ProfileScope; sessionId?: string } | null>(null)
   const oauthGenRef = useRef(0)
@@ -205,7 +207,7 @@ export function useToolsetOAuth({
         }
 
         if (outcome === 'timeout') {
-          notifyFailed('Sign-in timed out')
+          notifyFailed(desktopText.desktopUi.signInTimeout)
 
           return
         }
@@ -227,7 +229,7 @@ export function useToolsetOAuth({
         }
       }
     },
-    [copy, onApproved, profile]
+    [copy, desktopText, onApproved, profile]
   )
 
   return { oauthPending, signInWithOAuth }

@@ -1,7 +1,8 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { PluginSettingField } from '@/store/agent-plugins'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { collectChanges, initialDraft, PluginSettingsForm } from './plugin-settings-form'
 

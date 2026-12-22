@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { GatewayServiceStatus, HermesConnection } from '@/global'
@@ -7,6 +7,7 @@ import { resetGatewayAutostartOffer } from '@/store/gateway-autostart'
 import { $desktopOnboarding, type DesktopOnboardingState, type OnboardingContext } from '@/store/onboarding'
 import { $connection } from '@/store/session'
 import { makeOAuthProvider } from '@/test/oauth-provider'
+import { renderInEnglish as render } from '@/test/render-in-english'
 import type { OAuthProvider } from '@/types/hermes'
 
 import { ApiKeyForm, FreeTierReadyPanel, Picker } from '.'

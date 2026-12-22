@@ -507,7 +507,7 @@ function SidebarSessionRowImpl({
         >
           {(() => {
             const leadNode = reorderable ? (
-              <SidebarRowGrab ariaLabel={`Reorder ${title}`} dragging={dragging} dragHandleProps={dragHandleProps}>
+              <SidebarRowGrab ariaLabel={t.desktopUi.reorderSession(title)} dragging={dragging} dragHandleProps={dragHandleProps}>
                 {lead ?? (
                   <SessionStatusDot
                     branchStem={branchStem}

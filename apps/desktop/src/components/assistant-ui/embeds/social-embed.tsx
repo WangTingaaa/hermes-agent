@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { useI18n } from '@/i18n'
+
 import { EMBED_DEFAULT_H } from './embed-size'
 import type { EmbedDescriptor, EmbedProvider } from './providers/types'
 import { useIsDark } from './use-is-dark'
@@ -74,6 +76,7 @@ function reportedHeight(data: unknown): number | null {
 }
 
 export default function SocialEmbedRenderer({ descriptor }: { descriptor: EmbedDescriptor }) {
+  const { t: desktopText } = useI18n()
   const isDark = useIsDark()
   const ref = useRef<HTMLIFrameElement | null>(null)
   const [height, setHeight] = useState(descriptor.height ?? EMBED_DEFAULT_H)
@@ -112,7 +115,7 @@ export default function SocialEmbedRenderer({ descriptor }: { descriptor: EmbedD
       scrolling="no"
       src={src}
       style={{ colorScheme: 'light', height }}
-      title={`${descriptor.label} embed`}
+      title={desktopText.desktopUi.embedTitle(descriptor.label)}
     />
   )
 }

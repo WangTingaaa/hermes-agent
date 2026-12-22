@@ -3,6 +3,7 @@ import path from 'node:path'
 
 import { app, BrowserWindow, ipcMain, Menu, nativeImage, Tray } from 'electron'
 
+import { nativeText } from './native-copy'
 import { sendToEveryWindow } from './presence'
 
 export interface MinimizeToTrayStatus {
@@ -181,13 +182,14 @@ export function createMinimizeToTray(options: Options) {
             height: process.platform === 'darwin' ? 18 : 24
           })
         )
+        const locale = app.getLocale?.() ?? 'en'
         tray.setToolTip('Mira')
         tray.setContextMenu(
           Menu.buildFromTemplate([
-            { label: 'Show Mira', click: restore },
+            { label: nativeText(locale, 'Show Mira'), click: restore },
             { type: 'separator' },
             // Do not bypass the ordinary active-work confirmation or teardown.
-            { label: 'Quit Mira', click: () => app.quit() }
+            { label: nativeText(locale, 'Quit Mira'), click: () => app.quit() }
           ])
         )
 

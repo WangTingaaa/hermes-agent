@@ -63,8 +63,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'Your account and data',
-        description: 'Who is signed in, your plan, what you have used, and your past chats.'
+        title: 'Your data',
+        description: 'Manage your past chats.'
       },
       models: {
         title: 'Models',
@@ -118,8 +118,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'Votre compte et vos données',
-        description: 'Qui est connecté, votre forfait, ce que vous avez utilisé et vos conversations passées.'
+        title: 'Vos données',
+        description: 'Gérez vos conversations passées.'
       },
       models: {
         title: 'Modèles',
@@ -174,8 +174,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'Dein Konto und deine Daten',
-        description: 'Wer angemeldet ist, dein Tarif, deine Nutzung und deine bisherigen Chats.'
+        title: 'Deine Daten',
+        description: 'Verwalte deine bisherigen Chats.'
       },
       models: {
         title: 'Modelle',
@@ -230,8 +230,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'Tu cuenta y tus datos',
-        description: 'Quién ha iniciado sesión, tu plan, lo que has usado y tus chats anteriores.'
+        title: 'Tus datos',
+        description: 'Gestiona tus conversaciones anteriores.'
       },
       models: {
         title: 'Modelos',
@@ -286,8 +286,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'アカウントとデータ',
-        description: 'サインインしているユーザー、プラン、使用量、過去のチャット。'
+        title: 'あなたのデータ',
+        description: '過去のチャットを管理します。'
       },
       models: {
         title: 'モデル',
@@ -339,8 +339,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: '你的账户与数据',
-        description: '谁已登录、你的套餐、你的用量，以及过去的对话。'
+        title: '你的数据',
+        description: '查看和管理过去的对话。'
       },
       models: {
         title: '模型',
@@ -392,8 +392,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: '你的帳戶與資料',
-        description: '誰已登入、你的方案、你的用量，以及過去的對話。'
+        title: '你的資料',
+        description: '查看和管理過去的對話。'
       },
       models: {
         title: '模型',
@@ -447,8 +447,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'Аккаунт и данные',
-        description: 'Кто вошёл, ваш тариф, что вы использовали и прошлые чаты.'
+        title: 'Ваши данные',
+        description: 'Управляйте историей чатов.'
       },
       models: {
         title: 'Модели',
@@ -502,8 +502,8 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
     },
     sections: {
       account: {
-        title: 'حسابك وبياناتك',
-        description: 'من سجّل الدخول، وخطتك، وما استخدمته، ومحادثاتك السابقة.'
+        title: 'بياناتك',
+        description: 'إدارة محادثاتك السابقة.'
       },
       models: {
         title: 'النماذج',

@@ -516,12 +516,12 @@ function RenameAccountLink({ connectionId, name, owner }: NamedAccountProps) {
   )
 }
 
-const MISSING_CALL_RESULT = { error: 'No result for this call.' }
 
 /** Keep execution output in the standard disclosure, with one row per inner call.
  *  The gateway labels every call the tool_search bridge runs — hosted, MCP or local —
  *  so hosted-only, MCP-only and mixed batches all render the same way. */
 export function ConnectorExecution(props: ToolCallMessagePartProps) {
+  const { t: desktopText } = useI18n()
   const labels = toolLabels(props.args)
   const output = recordOf(props.result)
   const results = Array.isArray(output.results) ? output.results : []
@@ -539,7 +539,7 @@ export function ConnectorExecution(props: ToolCallMessagePartProps) {
         // A hosted batch answers one result per call; anything else answers once for the
         // whole call, and every row shows that same outcome (a rejected batch, an error).
         // A batch that answered short says so on the rows it left out.
-        const item = results[index] ?? (results.length > 0 ? MISSING_CALL_RESULT : props.result)
+        const item = results[index] ?? (results.length > 0 ? { error: desktopText.desktopUi.missingResult } : props.result)
         const result = recordOf(item)
 
         return (

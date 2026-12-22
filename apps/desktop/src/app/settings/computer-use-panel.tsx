@@ -17,13 +17,6 @@ interface ComputerUsePanelProps {
   profile?: ProfileScope
 }
 
-// Per-OS one-liner shown when there's no TCC grant flow (Windows/Linux). macOS
-// drives the permission rows instead, so it has no entry here.
-const PLATFORM_NOTE: Record<string, string> = {
-  linux: 'Drives your desktop via the X11/XWayland accessibility stack — no permission prompt.',
-  win32: 'First run may trigger a Windows SmartScreen prompt for the cua-driver UIAccess worker — allow it.'
-}
-
 function tone(granted: boolean | null) {
   return granted === true ? 'primary' : 'muted'
 }
@@ -35,6 +28,7 @@ function GrantIcon({ granted }: { granted: boolean | null }) {
 }
 
 function PermissionRow({ granted, label, hint }: { granted: boolean | null; label: string; hint: string }) {
+  const { t: desktopText } = useI18n()
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-background/55 p-2.5">
       <div className="min-w-0">
@@ -43,7 +37,7 @@ function PermissionRow({ granted, label, hint }: { granted: boolean | null; labe
       </div>
       <Pill tone={tone(granted)}>
         <GrantIcon granted={granted} />
-        {granted === true ? 'Granted' : granted === false ? 'Not granted' : 'Unknown'}
+        {granted === true ? desktopText.desktopUi.granted : granted === false ? desktopText.desktopUi.notGranted : desktopText.desktopUi.unknown}
       </Pill>
     </div>
   )
@@ -73,11 +67,11 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
     try {
       setStatus(await getComputerUseStatus(profile))
     } catch (err) {
-      notifyError(err, 'Could not read Computer Use status')
+      notifyError(err, t.desktopUi.statusFailed)
     } finally {
       setLoading(false)
     }
-  }, [profile])
+  }, [profile, t.desktopUi.statusFailed])
 
   // eslint-disable-next-line hermes-desktop/no-atom-mirrored-ref -- legitimate non-atom ref write (see eslint rule comment)
   useEffect(() => {
@@ -94,15 +88,15 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
       const started = await grantComputerUsePermissions(profile)
 
       if (!started.ok) {
-        notifyError(new Error('spawn failed'), 'Could not request permissions')
+        notifyError(new Error('spawn failed'), t.desktopUi.grantFailed)
 
         return
       }
 
       notify({
         kind: 'info',
-        title: 'Approve in System Settings',
-        message: 'macOS will show a permission dialog attributed to CuaDriver. Approve it, then return here.'
+        title: t.desktopUi.grantSettings,
+        message: t.desktopUi.grantBody
       })
 
       // The driver waits for the user to flip the switch — poll until it exits.
@@ -127,20 +121,20 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
       }
     } catch (err) {
       if (activeRef.current) {
-        notifyError(err, 'Could not request permissions')
+        notifyError(err, t.desktopUi.grantFailed)
       }
     } finally {
       if (activeRef.current) {
         setGranting(false)
       }
     }
-  }, [onConfiguredChange, profile, refresh])
+  }, [onConfiguredChange, profile, refresh, t.desktopUi])
 
   if (loading) {
     return (
       <div className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
         <Loader2 className="size-3.5 animate-spin" />
-        Checking Computer Use status…
+        {t.desktopUi.checkComputer}
       </div>
     )
   }
@@ -152,7 +146,7 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
   if (!status.platform_supported) {
     return (
       <p className="px-1 text-xs text-muted-foreground">
-        Computer Use isn&apos;t supported on this platform ({status.platform}).
+        {t.desktopUi.unsupportedComputer(status.platform)}
       </p>
     )
   }
@@ -160,8 +154,8 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
   if (!status.installed) {
     return (
       <p className="px-1 text-xs text-muted-foreground">
-        Install the cua-driver backend below to drive this machine.
-        {status.can_grant && ' Then grant Accessibility and Screen Recording here.'}
+        {t.desktopUi.installDriver}
+        {status.can_grant && t.desktopUi.grantNext}
       </p>
     )
   }
@@ -174,17 +168,16 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
         <div className="min-w-0">
           {status.can_grant ? (
             <p className="text-[0.72rem] text-muted-foreground">
-              Grants attach to CuaDriver&apos;s own identity (com.trycua.driver), not Hermes — so the dialog is
-              attributed to the process that drives your Mac.
+              {t.desktopUi.driverIdentity}
             </p>
           ) : (
-            <p className="text-[0.72rem] text-muted-foreground">{PLATFORM_NOTE[status.platform] ?? ''}</p>
+            <p className="text-[0.72rem] text-muted-foreground">{status.platform === 'linux' ? t.desktopUi.linuxDriver : status.platform === 'win32' ? t.desktopUi.windowsDriver : ''}</p>
           )}
           {status.version && <p className="text-[0.68rem] text-muted-foreground/80">{status.version}</p>}
         </div>
         <Button onClick={() => void refresh()} size="sm" variant="text">
           <RefreshCw className="size-3.5" />
-          Recheck
+          {t.desktopUi.recheck}
         </Button>
       </div>
 
@@ -192,12 +185,12 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
         <>
           <PermissionRow
             granted={status.accessibility}
-            hint="Lets cua-driver post clicks, keystrokes, and read the accessibility tree."
+            hint={t.desktopUi.accessibilityHint}
             label={t.settings.computerUse.accessibility}
           />
           <PermissionRow
             granted={status.screen_recording}
-            hint="Lets cua-driver capture screenshots of app windows."
+            hint={t.desktopUi.recordingHint}
             label={t.settings.computerUse.screenRecording}
           />
         </>
@@ -206,7 +199,7 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
           <span className="text-sm font-medium">{t.settings.computerUse.driverHealth}</span>
           <Pill tone={tone(status.ready)}>
             <GrantIcon granted={status.ready} />
-            {status.ready === true ? 'Ready' : status.ready === false ? 'Not ready' : 'Unknown'}
+            {status.ready === true ? t.desktopUi.ready : status.ready === false ? t.desktopUi.notReady : t.desktopUi.unknown}
           </Pill>
         </div>
       )}
@@ -228,13 +221,13 @@ export function ComputerUsePanel({ onConfiguredChange, profile }: ComputerUsePan
       {status.ready ? (
         <div className="flex items-center gap-1.5 px-1 text-xs text-muted-foreground">
           <Check className="size-3.5" />
-          Computer Use is ready. Ask the agent to capture an app and click around.
+          {t.desktopUi.computerReady}
         </div>
       ) : (
         status.can_grant && (
           <Button disabled={granting} onClick={() => void grant()} size="sm">
             {granting ? <Loader2 className="size-3.5 animate-spin" /> : <ExternalLink className="size-3.5" />}
-            {granting ? 'Waiting for approval…' : 'Grant permissions'}
+            {granting ? t.desktopUi.granting : t.desktopUi.grant}
           </Button>
         )
       )}

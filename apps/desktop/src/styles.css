@@ -548,7 +548,8 @@ html[data-host-surface='wenjing'] [data-composer-fallback]:not(.mira-workspace__
        root element at runtime (an ungated leva slider default), so this 0.6
        only ever applied to the windows that don't mount the backdrop. Pinned
        to the value the app actually renders at. */
-    --radius-scalar: 0.2;
+    --classic-radius-scalar: 0.2;
+    --radius-scalar: var(--classic-radius-scalar);
 
     /* Space under last message vs overlay composer — driven by the measured composer DOCK height (see
        composer/index.tsx), which covers the micro-action strip, the status stack, the composer, and the
@@ -1675,6 +1676,23 @@ code {
 
 .btn-arc:hover:not(:disabled) {
   filter: brightness(1.08) saturate(1.06);
+}
+
+/* Use the classic CapabilitySearch box on both kinds of page toolbar. Keep the
+   toolbar's width and flex rules, including the narrow layout. */
+:root[data-shell='portal'][data-portal-accent='wenjing'] .page-redesigned
+  :is(.portal-page-sticky-controls, .catalog-toolbar)
+  :is([data-slot='search-field'][data-variant='box'], .conn-search) {
+  --radius-scalar: var(--classic-radius-scalar);
+  @apply h-10 rounded-2xl border-(--ui-stroke-tertiary) bg-(--dt-card) px-3.5 py-0;
+
+  &:hover {
+    border-color: var(--ui-stroke-secondary);
+  }
+
+  &:has(> input:focus) {
+    border-color: var(--dt-ring);
+  }
 }
 
 /* Shared input chrome — mirrors composer hover/focus FX. Unlayered to beat Tailwind utilities. */

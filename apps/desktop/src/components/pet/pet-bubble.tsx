@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react'
 import { useEffect, useState } from 'react'
 
+import { useI18n } from '@/i18n'
 import { AlertCircle, Clock, type IconComponent } from '@/lib/icons'
 import { $petActivity, $petState, type PetState } from '@/store/pet'
 import { $petPluginMessage, type PetMessageTone } from '@/store/pet-plugin-messages'
@@ -25,52 +26,19 @@ import { $petPluginMessage, type PetMessageTone } from '@/store/pet-plugin-messa
 type Tone = PetMessageTone
 
 interface Spec {
-  lines: string[]
   glyph?: IconComponent
   tone?: Tone
 }
 
-// Phrasings per mood, picked at random (no immediate repeat) for a bit of life.
-// Keep them short — the bubble is tiny and never wraps.
-const SPECS: Partial<Record<PetState, Spec>> = {
-  run: {
-    lines: [
-      'working…',
-      'on it…',
-      'crunching…',
-      'tinkering…',
-      'cooking…',
-      'in the weeds…',
-      'wiring it up…',
-      'making moves…',
-      'heads down…',
-      'hammering away…'
-    ]
-  },
-  review: {
-    lines: [
-      'thinking…',
-      'reading…',
-      'reviewing…',
-      'pondering…',
-      'connecting dots…',
-      'sizing it up…',
-      'tracing it…',
-      'mulling…',
-      'scheming…',
-      'hmm…'
-    ]
-  },
-  failed: {
-    glyph: AlertCircle,
-    lines: ['hit a snag', 'welp', 'that broke', 'oof', 'snagged'],
-    tone: 'error'
-  },
-  waiting: {
-    glyph: Clock,
-    lines: ['your turn', 'all yours', 'over to you', 'ball’s in your court', 'awaiting orders'],
-    tone: 'wait'
-  }
+const SPECS = {
+  run: {},
+  review: {},
+  failed: { glyph: AlertCircle, tone: 'error' },
+  waiting: { glyph: Clock, tone: 'wait' }
+} satisfies Partial<Record<PetState, Spec>>
+
+function hasBubble(state: PetState): state is keyof typeof SPECS {
+  return Object.hasOwn(SPECS, state)
 }
 
 const TONE_COLOR: Record<Tone, string> = {
@@ -119,6 +87,7 @@ export interface PetBubbleProps {
 }
 
 export function PetBubble({ showStatus = true }: PetBubbleProps = {}) {
+  const { t } = useI18n()
   const state = useStore($petState)
   const activity = useStore($petActivity)
   const pluginLine = useStore($petPluginMessage)
@@ -126,34 +95,32 @@ export function PetBubble({ showStatus = true }: PetBubbleProps = {}) {
 
   // Finish beats are carried by the sprite/mail icon; idle only speaks up when
   // it's actually the user's turn. Everything else maps to a mood spec.
-  const specKey: null | PetState =
-    state in SPECS ? state : state === 'idle' && activity.awaitingInput ? 'waiting' : null
+  const specKey = hasBubble(state) ? state : state === 'idle' && activity.awaitingInput ? 'waiting' : null
 
+  const lines = specKey ? t.desktopUi.petLines[specKey] : null
   const rotating = specKey === 'run' || specKey === 'review'
 
   // Pick a fresh line on every mood change, then keep rotating (random, no
   // repeat) only while the agent is actively working/thinking.
   useEffect(() => {
-    const spec = specKey ? SPECS[specKey] : null
-
-    if (!spec) {
+    if (!lines) {
       setLine('')
 
       return
     }
 
-    setLine(prev => pick(spec.lines, prev))
+    setLine(prev => pick(lines, prev))
 
-    if (!rotating || spec.lines.length <= 1) {
+    if (!rotating || lines.length <= 1) {
       return
     }
 
-    const id = window.setInterval(() => setLine(prev => pick(spec.lines, prev)), 2600)
+    const id = window.setInterval(() => setLine(prev => pick(lines, prev)), 2600)
 
     return () => window.clearInterval(id)
-  }, [specKey, rotating])
+  }, [lines, rotating])
 
-  const spec = specKey ? SPECS[specKey] : null
+  const spec: Spec | null = specKey ? SPECS[specKey] : null
 
   if (pluginLine && !PRIORITY_TONES.has(spec?.tone)) {
     const Glyph = TONE_GLYPH[pluginLine.tone]
@@ -205,7 +172,7 @@ export function PetBubble({ showStatus = true }: PetBubbleProps = {}) {
   }
 
   const Glyph = spec.glyph
-  const text = line || spec.lines[0]
+  const text = line || lines?.[0]
   const hasText = Boolean(text)
 
   return (

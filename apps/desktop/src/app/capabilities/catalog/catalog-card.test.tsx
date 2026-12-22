@@ -51,7 +51,7 @@ it.each([
     />
   )
 
-  expect(screen.getAllByText(/^community$/i)).toHaveLength(1)
+  expect(screen.getAllByText(/^(社区|community)$/i)).toHaveLength(1)
 })
 
 it('a card whose author is a real publisher keeps the author line beside the source badge', () => {
@@ -68,5 +68,5 @@ it('a card whose author is a real publisher keeps the author line beside the sou
   )
 
   expect(screen.getAllByText('Jane Doe')).toHaveLength(1)
-  expect(screen.getAllByText('Community')).toHaveLength(1)
+  expect(screen.getAllByText(/^(社区|community)$/i)).toHaveLength(1)
 })

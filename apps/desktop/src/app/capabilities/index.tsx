@@ -9,12 +9,12 @@ import { PageLoader } from '@/components/page-loader'
 import { Button } from '@/components/ui/button'
 import type { ProfileScope } from '@/hermes'
 import { type Translations, useI18n } from '@/i18n'
+import { marketTitle } from '@/lib/market-copy'
 import { queryClient } from '@/lib/query-client'
 import { invalidateSlashCompletions } from '@/lib/slash-completion-cache'
 import { useStoreSelector } from '@/lib/use-session-slice'
 import { $gateway, activeGatewayConnectionId } from '@/store/gateway'
 import { OFFICIAL_SKILLS_KEY } from '@/store/hub-actions'
-import { useTheme } from '@/themes/context'
 import { $activeGatewayProfile, normalizeProfileKey } from '@/store/profile'
 import { $capabilitiesManagedPerAgent } from '@/store/shell-policy'
 import { usePortalShell } from '@/store/shell-variant'
@@ -105,7 +105,7 @@ export function CapabilitiesView({
   surface: requestedSurface,
   ...props
 }: CapabilitiesViewProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const redesign = usePortalShell()
   const presentation = capabilitiesPresentation(redesign, embedded, Boolean(fixedProfile), installedPluginsOnly)
   const agentControls = !useStore($capabilitiesManagedPerAgent) || Boolean(fixedProfile)
@@ -290,6 +290,7 @@ export function CapabilitiesView({
     connectorsSubview
   )
   const meta = capabilitiesShellMeta({
+    marketLabel: marketTitle(locale),
     catalogDrilldown,
     connCopy,
     connectorsDrilldown,
@@ -575,6 +576,7 @@ interface CapabilitiesShellMeta {
 }
 
 interface CapabilitiesShellMetaInput {
+  marketLabel: string
   catalogDrilldown: boolean
   connCopy: ConnectionsCopy
   connectorsDrilldown: boolean
@@ -592,6 +594,7 @@ interface CapabilitiesShellMetaInput {
 /** The shell's own title, description and tabs: a drill-down hides the header (its surface draws the
  *  back link), the inventory names Connections, and a pinned agent editor drops the tabs. */
 function capabilitiesShellMeta({
+  marketLabel,
   catalogDrilldown,
   connCopy,
   connectorsDrilldown,
@@ -624,7 +627,7 @@ function capabilitiesShellMeta({
     // category page; the shell hides its header and tabs while it is open.
     hideHeader: catalogDrilldown,
     pageDescription: presentation.pageTitle && !catalogDrilldown ? description : undefined,
-    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'Mira Market' : undefined,
+    pageTitle: presentation.pageTitle && !catalogDrilldown ? marketLabel : undefined,
     tabs
   }
 }

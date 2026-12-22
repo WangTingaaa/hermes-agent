@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/command'
 import { controlVariants } from '@/components/ui/control'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 /**
@@ -50,8 +51,8 @@ export function SearchableSelect({
   value,
   onChange,
   options,
-  placeholder = 'Search…',
-  emptyMessage = 'No results found.',
+  placeholder: customPlaceholder,
+  emptyMessage,
   clearLabel
 }: {
   value: string
@@ -63,6 +64,8 @@ export function SearchableSelect({
    *  Matches the existing <Select> pattern of EMPTY_SELECT_VALUE + "(none)". */
   clearLabel?: string
 }) {
+  const { t } = useI18n()
+  const placeholder = customPlaceholder ?? t.desktopUi.searchPlaceholder
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
 
@@ -110,7 +113,7 @@ export function SearchableSelect({
         <Command filter={rankSearchOption} variant="menu">
           <CommandInput autoFocus placeholder={placeholder} />
           <CommandList>
-            <CommandEmpty>{emptyMessage}</CommandEmpty>
+            <CommandEmpty>{emptyMessage ?? t.desktopUi.noResults}</CommandEmpty>
             <CommandGroup>
               {clearLabel && (
                 <CommandItem onSelect={() => handleSelect('')} value={clearLabel}>

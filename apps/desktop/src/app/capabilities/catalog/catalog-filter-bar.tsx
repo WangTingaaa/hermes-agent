@@ -13,6 +13,7 @@ import {
   RosetteDiscountCheck as IconRosetteDiscountCheck,
   X as IconX
 } from '@/lib/icons'
+import { marketLabels } from '@/lib/market-copy'
 import { usePortalShell } from '@/store/shell-variant'
 
 import { type CatalogKind, catalogLabel } from './catalog-data'
@@ -89,7 +90,7 @@ function CatalogFacetFields({
   sources,
   tags
 }: CatalogFacetFieldsProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const c = t.catalog
   // Plugins file the source facet by trust tier; skills by registry.
   const tiers = kind === 'plugins'
@@ -102,7 +103,7 @@ function CatalogFacetFields({
     if (!grouping) {
       return categories.map(([value, meta]) => ({
         value,
-        label: catalogLabel(meta.label),
+        label: (locale === 'zh' && marketLabels.get(value)) || catalogLabel(meta.label),
         values: [value] as readonly string[]
       }))
     }
@@ -110,10 +111,10 @@ function CatalogFacetFields({
     return grouping.categories
       .map(category => ({ value: category.key, label: category.label, values: category.values }))
       .sort((a, b) => a.label.localeCompare(b.label))
-  }, [grouping, categories])
+  }, [grouping, categories, locale])
   const sourceRows = sources.map(value => ({
     value,
-    label: tierLabel(value) ?? catalogLabel(value),
+    label: (locale === 'zh' && marketLabels.get(value)) || (tierLabel(value) ?? catalogLabel(value)),
     values: [value] as readonly string[]
   }))
 
@@ -181,7 +182,7 @@ function CatalogFacetFields({
 }
 
 export function CatalogFilterBar(props: CatalogFilterBarProps) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const c = t.catalog
   const panelId = useId()
   const redesign = usePortalShell()
@@ -196,14 +197,14 @@ export function CatalogFilterBar(props: CatalogFilterBarProps) {
   // Skills folds raw case/slug variants into one chip; Plugins keeps its exact
   // nine-category list and single-value chips untouched.
   const grouping = useMemo(
-    () => (redesign && props.kind === 'skills' ? skillCategoryGrouping(props.categories) : null),
-    [props.kind, props.categories, redesign]
+    () => (redesign && props.kind === 'skills' ? skillCategoryGrouping(props.categories, locale) : null),
+    [props.kind, props.categories, redesign, locale]
   )
   const categoryRows = useMemo(() => {
     if (!grouping) {
       return props.categories.map(([value, meta]) => ({
         value,
-        label: catalogLabel(meta.label),
+        label: (locale === 'zh' && marketLabels.get(value)) || catalogLabel(meta.label),
         values: [value] as readonly string[]
       }))
     }
@@ -211,10 +212,10 @@ export function CatalogFilterBar(props: CatalogFilterBarProps) {
     return grouping.categories
       .map(category => ({ value: category.key, label: category.label, values: category.values }))
       .sort((a, b) => a.label.localeCompare(b.label))
-  }, [grouping, props.categories])
+  }, [grouping, props.categories, locale])
   const sourceRows = props.sources.map(value => ({
     value,
-    label: tierLabel(value) ?? catalogLabel(value),
+    label: (locale === 'zh' && marketLabels.get(value)) || (tierLabel(value) ?? catalogLabel(value)),
     values: [value] as readonly string[]
   }))
   const rows = mode === 'categories' ? categoryRows : sourceRows

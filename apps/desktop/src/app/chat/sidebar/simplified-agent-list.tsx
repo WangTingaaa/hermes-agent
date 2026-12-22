@@ -10,6 +10,7 @@ import { Tip } from '@/components/ui/tooltip'
 import type { SessionInfo } from '@/hermes'
 import { useI18n } from '@/i18n'
 import { Plus } from '@/lib/icons'
+import { displayMachineLabel } from '@/lib/machine-label'
 import { $hiddenSidebarAgents, $sidebarAgentScroll } from '@/store/agent-sidebar-preferences'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $activeConnectionId, selectConnection } from '@/store/connections'
@@ -254,7 +255,7 @@ function NewAgentFallback({ offers, onPick }: NewAgentFallbackProps) {
             key={machine.connectionId ?? ''}
             onSelect={() => machine.owner && onPick(machine.owner)}
           >
-            {machine.label}
+            {displayMachineLabel(machine.label, t.commandCenter.thisDevice)}
             {machine.waiting && <span className="ml-auto pl-4 text-muted-foreground">{machine.waiting}</span>}
           </DropdownMenuItem>
         ))}

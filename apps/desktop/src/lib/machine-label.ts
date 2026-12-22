@@ -1,6 +1,11 @@
 /** The generic title a saved connection carries until a real machine name is known. */
 export const LOCAL_MACHINE_LABEL = 'This device'
 
+/** Keep the persisted fallback stable for machine and agent identity. */
+export function displayMachineLabel(label: string, thisDevice: string): string {
+  return label === LOCAL_MACHINE_LABEL ? thisDevice : label
+}
+
 /** What a machine's untitled `default` agent reads as when the machine has no real name. */
 export const DEFAULT_AGENT_NAME = 'Mira'
 

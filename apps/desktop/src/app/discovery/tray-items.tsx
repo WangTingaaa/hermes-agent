@@ -10,6 +10,7 @@ import { HOVERABLE_TIP_DELAY_MS, Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
 import { openExternalLink } from '@/lib/external-link'
 import { X } from '@/lib/icons'
+import { isWenjingEmbeddedDesktop } from '@/lib/platform'
 import { relativeTime } from '@/lib/time'
 import { $backendUpdateWait } from '@/store/backend-update-wait'
 import { $checkInReopenable, reopenCheckIn } from '@/store/check-in'
@@ -699,7 +700,7 @@ export function EditorialTrayCard({
  *  version, listed while a backend whose agents the phone could reach is connected. Its × clears it
  *  for good: the token never changes, and the tray keeps it while the item is away. */
 const $mobileAppItem = computed($gatewayState, (state): null | TrayItemState =>
-  state === 'open' ? { news: 'v1' } : null
+  state === 'open' && !isWenjingEmbeddedDesktop() ? { news: 'v1' } : null
 )
 
 /** The mobile app's download page, and for a person on a paid Nous Portal plan a way to move their

@@ -86,13 +86,14 @@ export function FallbackModelsSection({
   title: string
   value: unknown
 }) {
+  const { t } = useI18n()
   const configured = countConfiguredFallbacks(value)
 
   return (
     <SettingsGroup
       description={description}
       id="setting-field-fallback_providers"
-      meta={configured > 0 ? `${configured} configured` : 'None'}
+      meta={configured > 0 ? t.desktopUi.configured(configured) : t.desktopUi.none}
       title={title}
     >
       <FallbackModelsField onChange={onChange} value={value} variant="card" />
@@ -100,9 +101,9 @@ export function FallbackModelsSection({
   )
 }
 
-function auxiliarySummary(auxiliary: AuxiliaryModelsResponse | null): string {
+function auxiliarySummary(auxiliary: AuxiliaryModelsResponse | null, t: ReturnType<typeof useI18n>['t']): string {
   if (!auxiliary) {
-    return 'Auto'
+    return t.desktopUi.auto
   }
 
   const custom = auxiliary.tasks.filter(task => {
@@ -111,12 +112,12 @@ function auxiliarySummary(auxiliary: AuxiliaryModelsResponse | null): string {
     return Boolean(provider && provider !== 'auto' && provider !== 'main')
   }).length
 
-  return custom > 0 ? `${custom} custom` : 'Auto'
+  return custom > 0 ? t.desktopUi.customModels(custom) : t.desktopUi.auto
 }
 
-function delegationSummary(config: HermesConfigRecord | undefined): string {
+function delegationSummary(config: HermesConfigRecord | undefined, t: ReturnType<typeof useI18n>['t']): string {
   if (!config) {
-    return 'Inherits main'
+    return t.desktopUi.mainModel
   }
 
   const backend = asText(getNested(config, 'delegation.backend'))
@@ -127,19 +128,19 @@ function delegationSummary(config: HermesConfigRecord | undefined): string {
 
   const model = asText(getNested(config, 'delegation.model'))
 
-  return model || 'Inherits main'
+  return model || t.desktopUi.mainModel
 }
 
-function moaSummary(moa: MoaConfigResponse | null): string {
+function moaSummary(moa: MoaConfigResponse | null, t: ReturnType<typeof useI18n>['t']): string {
   if (!moa) {
-    return 'Off'
+    return t.common.off
   }
 
   const activeName = moa.active_preset || moa.default_preset
   const preset = activeName ? moa.presets[activeName] : undefined
 
   if (!preset || preset.enabled === false) {
-    return 'Off'
+    return t.common.off
   }
 
   return activeName
@@ -160,25 +161,25 @@ export function MoreModelSettingsSection({
 
   return (
     <SettingsGroup
-      description="Specialized models for background tasks, delegation, and synthesis."
-      title="More model settings"
+      description={t.desktopUi.modelHelp}
+      title={t.desktopUi.modelSettings}
     >
       <SettingsCard data-slot="more-model-settings-card">
         <SettingsLinkRow
-          description="Vision, compression, web extraction, and background tasks"
-          meta={auxiliarySummary(auxiliary)}
+          description={t.desktopUi.auxiliary}
+          meta={auxiliarySummary(auxiliary, t)}
           onClick={() => onOpenSubpage('auxiliary')}
           title={t.settings.subpages.modelAuxiliary}
         />
         <SettingsLinkRow
-          description="Model, provider, and routing rules for delegated subagents"
-          meta={delegationSummary(config)}
+          description={t.desktopUi.delegation}
+          meta={delegationSummary(config, t)}
           onClick={() => onOpenSubpage('delegation')}
           title={t.settings.subpages.advancedDelegation}
         />
         <SettingsLinkRow
-          description="Combine multiple reference models and an aggregator preset"
-          meta={moaSummary(moa)}
+          description={t.desktopUi.synthesis}
+          meta={moaSummary(moa, t)}
           onClick={() => onOpenSubpage('moa')}
           title={t.settings.subpages.modelMoa}
         />
@@ -193,20 +194,20 @@ export function AdvancedGlobalLinks() {
   const navigate = useNavigate()
 
   return (
-    <SettingsGroup description="Additional workspace-wide tools and plugin configuration." title="More settings">
+    <SettingsGroup description={t.desktopUi.workspaceHelp} title={t.desktopUi.moreSettings}>
       <SettingsCard data-slot="advanced-global-links">
         <SettingsLinkRow
-          description="Back up or transfer your Hermes setup and agents"
+          description={t.desktopUi.backup}
           onClick={() => void navigate(`${SETTINGS_ROUTE}?tab=backup`)}
           title={t.settings.nav.backup}
         />
         <SettingsLinkRow
-          description="Tool credentials, provider keys, and custom environment variables"
+          description={t.desktopUi.keys}
           onClick={() => void navigate(`${SETTINGS_ROUTE}?tab=keys`)}
           title={t.settings.nav.apiKeys}
         />
         <SettingsLinkRow
-          description="Configure installed desktop and agent plugins"
+          description={t.desktopUi.plugins}
           onClick={() => void navigate(`${SETTINGS_ROUTE}?tab=plugins`)}
           title={t.settings.nav.plugins}
         />
@@ -318,13 +319,13 @@ function MainModelActionControl({
             onActivateApiKey()
           }
         }}
-        placeholder={`Paste ${selectedProviderRow?.key_env ?? 'API key'}`}
+        placeholder={t.desktopUi.pasteKey(selectedProviderRow?.key_env ?? t.desktopUi.apiKey)}
         type="password"
         value={apiKeyDraft}
       />
       <Button disabled={!apiKeyDraft.trim() || activating} onClick={onActivateApiKey} size="sm">
         {activating && <Loader2 className="size-3.5 animate-spin" />}
-        {activating ? 'Activating...' : 'Activate'}
+        {activating ? t.desktopUi.activating : t.desktopUi.activate}
       </Button>
     </div>
   )
@@ -339,6 +340,7 @@ function MainModelSetupNote({
   selectedProviderRow?: ModelOptionProvider
   setupIsApiKey: boolean
 }) {
+  const { t: desktopText } = useI18n()
   if (!needsSetup || setupIsApiKey || !selectedProviderRow) {
     return null
   }
@@ -346,8 +348,8 @@ function MainModelSetupNote({
   return (
     <p className="mt-2 text-xs text-muted-foreground">
       {selectedProviderRow.auth_type === 'api_key'
-        ? `${selectedProviderRow.name} needs an API key — set it up to choose a model.`
-        : `${selectedProviderRow.name} signs in through your browser — Hermes runs the flow for you.`}
+        ? desktopText.desktopUi.providerKey(selectedProviderRow.name)
+        : desktopText.desktopUi.providerBrowser(selectedProviderRow.name)}
     </p>
   )
 }

@@ -17,6 +17,7 @@ import path from 'node:path'
 import { Readable } from 'node:stream'
 
 import { parseDataUrl } from './data-url'
+import { nativeText } from './native-copy'
 
 // Minimal shape of the response objects we consume. Both Node's
 // http.IncomingMessage and Electron net's IncomingMessage satisfy it.
@@ -357,8 +358,6 @@ export interface SaveDialogFilter {
   extensions: string[]
 }
 
-const ALL_FILES: SaveDialogFilter = { name: 'All Files', extensions: ['*'] }
-
 // Build the Electron save-dialog `filters` for a resolved download name.
 //
 // Not cosmetic. Electron hands `filters` to the platform save dialog as its set
@@ -375,15 +374,16 @@ const ALL_FILES: SaveDialogFilter = { name: 'All Files', extensions: ['*'] }
 // unbounded string from the network has no business reaching a native dialog,
 // and anything failing the test still saves — under "All Files", exactly as
 // it does today.
-export function saveDialogFilters(filename: unknown): SaveDialogFilter[] {
+export function saveDialogFilters(filename: unknown, locale = 'en'): SaveDialogFilter[] {
+  const allFiles: SaveDialogFilter = { name: nativeText(locale, 'All Files'), extensions: ['*'] }
   const name = path.basename(String(filename || '').trim())
   const ext = path.extname(name).replace(/^\./, '').toLowerCase()
 
   if (!/^[a-z0-9]{1,16}$/.test(ext)) {
-    return [ALL_FILES]
+    return [allFiles]
   }
 
-  return [{ name: `${ext.toUpperCase()} File`, extensions: [ext] }, ALL_FILES]
+  return [{ name: `${ext.toUpperCase()} ${nativeText(locale, 'File')}`, extensions: [ext] }, allFiles]
 }
 
 // Preserve file URIs: only the gateway knows its native drive/UNC semantics.
@@ -416,6 +416,7 @@ export interface GatewaySaveDialogOptions {
 }
 
 export interface GatewayFileSaveDeps {
+  locale?: string
   showSaveDialog: (options: GatewaySaveDialogOptions) => Promise<GatewaySaveDialogResult>
   pump?: PumpDeps
 }
@@ -493,8 +494,8 @@ export async function finalizeGatewayDownload(
   try {
     const result: GatewaySaveDialogResult = await deps.showSaveDialog({
       defaultPath: filename,
-      filters: saveDialogFilters(filename),
-      title: 'Save File'
+      filters: saveDialogFilters(filename, deps.locale),
+      title: nativeText(deps.locale ?? 'en', 'Save File')
     })
 
     if (result.canceled || !result.filePath) {
@@ -564,8 +565,8 @@ export async function saveGatewayDownload(
 
   const result: GatewaySaveDialogResult = await deps.showSaveDialog({
     defaultPath: context.suggested || context.fallbackName,
-    filters: saveDialogFilters(context.suggested || context.fallbackName),
-    title: 'Save File'
+    filters: saveDialogFilters(context.suggested || context.fallbackName, deps.locale),
+    title: nativeText(deps.locale ?? 'en', 'Save File')
   })
 
   if (result.canceled || !result.filePath) {

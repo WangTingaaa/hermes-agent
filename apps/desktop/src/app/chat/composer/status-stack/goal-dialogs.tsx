@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
-import { useI18n } from '@/i18n'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import { useStoreSelector } from '@/lib/use-session-slice'
 import {
   $goalDialogDrafts,
@@ -370,14 +370,14 @@ async function commitGoalDialog(runtimeId: string, stillBound: () => boolean, c:
 
   for (;;) {
     if (!stillBound()) {
-      throw new Error('This dialog changed while saving. Review it and save again.')
+      throw new Error(runtimeTranslations().desktopUi.dialogChanged)
     }
 
     const snapshot = await readFreshSessionControl(runtimeId)
     const draft = goalDialogDraftById(c.slot, c.draftId)
 
     if (!stillBound() || draft?.text.trim() !== c.text) {
-      throw new Error('This dialog changed while saving. Review it and save again.')
+      throw new Error(runtimeTranslations().desktopUi.dialogChanged)
     }
 
     if (!isSameGoalRound(snapshot.goal, c.round)) {
@@ -386,7 +386,7 @@ async function commitGoalDialog(runtimeId: string, stillBound: () => boolean, c:
         return
       }
 
-      throw new Error('Goal changed. Reopen the editor to see the current goal.')
+      throw new Error(runtimeTranslations().desktopUi.goalChanged)
     }
 
     try {

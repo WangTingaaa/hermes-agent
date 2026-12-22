@@ -162,7 +162,7 @@ export function FallbackModelsField({
       <div className={cn('fallback-models-row flex items-center gap-2', !isCard && 'flex-wrap')} key={id}>
         <div className="fallback-models-stepper" data-slot="fallback-reorder">
           <button
-            aria-label={`Move fallback ${index + 1} up`}
+            aria-label={t.desktopUi.moveFallbackUp(index + 1)}
             className="fallback-models-step"
             disabled={index === 0}
             onClick={() => moveRow(index, -1)}
@@ -174,7 +174,7 @@ export function FallbackModelsField({
             <ChevronUp aria-hidden className="size-3" />
           </button>
           <button
-            aria-label={`Move fallback ${index + 1} down`}
+            aria-label={t.desktopUi.moveFallbackDown(index + 1)}
             className="fallback-models-step"
             disabled={index === rows.length - 1}
             onClick={() => moveRow(index, 1)}
@@ -191,7 +191,7 @@ export function FallbackModelsField({
         </span>
         <Select onValueChange={provider => updateRow(index, { provider, model: '' })} value={entry.provider}>
           <SelectTrigger
-            aria-label={`Fallback ${index + 1} ${m.provider}`}
+            aria-label={t.desktopUi.fallbackModel(index + 1, m.provider)}
             className={cn(isCard ? 'fallback-models-select min-w-32' : 'min-w-36', CONTROL_TEXT)}
           >
             <SelectValue placeholder={m.provider} />
@@ -210,7 +210,7 @@ export function FallbackModelsField({
           </span>
         ) : null}
         <ModelSelect
-          aria-label={`Fallback ${index + 1} ${m.model}`}
+          aria-label={t.desktopUi.fallbackModel(index + 1, m.model)}
           className={cn(isCard ? 'fallback-models-select min-w-44 flex-1' : 'min-w-52 flex-1')}
           models={providerRow?.models ?? []}
           onValueChange={model => updateRow(index, { model })}

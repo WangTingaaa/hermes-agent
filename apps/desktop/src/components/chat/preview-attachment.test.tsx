@@ -1,10 +1,11 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { PreviewAttachment } from '@/components/chat/preview-attachment'
-import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
+import { resolveTranslations } from '@/i18n'
 import type * as PreviewStore from '@/store/preview'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 // #101683 regression coverage: the delivered-file card must branch on the
 // target's LOCAL filesystem state — an existing directory opens natively with
@@ -34,7 +35,7 @@ vi.mock('@/store/preview', async importOriginal => ({
   openPreview
 }))
 
-const t = TRANSLATIONS[DEFAULT_LOCALE]
+const t = resolveTranslations('en', 'redesign')
 const previousDesktop = window.hermesDesktop
 
 function fileTarget(path: string, previewKind = 'text') {

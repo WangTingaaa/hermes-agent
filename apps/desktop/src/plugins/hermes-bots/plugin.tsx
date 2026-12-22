@@ -870,10 +870,8 @@ export default {
             if (activeBot && isCanonicalChatOnScreen(row, host.state.focusedStoredSessionId.get())) {
               host.notify({
                 kind: 'info',
-                title: 'This chat never resets',
-                message:
-                  'Bot chats are one continuous conversation — compacting instead. ' +
-                  'For a throwaway session with this bot, use Sessions mode.'
+                title: translateNow('desktopUi.persistentChat'),
+                message: translateNow('desktopUi.persistentChatBody')
               })
 
               return {

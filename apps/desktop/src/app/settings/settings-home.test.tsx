@@ -48,11 +48,13 @@ function LocationProbe() {
   return <output data-testid="location">{`${pathname}${search}${hash}`}</output>
 }
 
-function renderSettings(initialEntry: string) {
+function renderSettings(initialEntry: string, locale = 'en') {
   return render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-        <SettingsView onClose={vi.fn()} />
+        <I18nProvider configClient={null} initialLocale={locale}>
+          <SettingsView onClose={vi.fn()} />
+        </I18nProvider>
         <LocationProbe />
       </QueryClientProvider>
     </MemoryRouter>
@@ -108,7 +110,7 @@ afterEach(() => {
 })
 
 describe('the full-page Settings home (HADESK-440)', () => {
-  it('renders at /settings with no tab and lists every destination the popover held, in order', () => {
+  it('renders at /settings with no tab and lists the visible destinations, in order', () => {
     renderSettings('/settings')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy()
@@ -116,10 +118,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
 
     const rows = [...home().querySelectorAll('.global-settings-link-row')].map(row => row.textContent)
     expect(rows).toEqual([
-      `${labels.billing}${copy.rows.billing}`,
-      `${labels.usage}${copy.rows.usage}`,
       `${labels.sessions}${copy.rows.sessions}`,
-      `${en.settings.nav.backup}${copy.rows.backup}`,
       `${copy.modelsRowLabel}${copy.rows.models}`,
       `Providers & Keys${copy.rows.providers}`,
       `${labels['config:appearance']}${copy.rows.appearance}`,
@@ -153,6 +152,14 @@ describe('the full-page Settings home (HADESK-440)', () => {
     expect(collect()).toEqual(advanced)
   })
 
+  it('shows only chat history under 你的数据 in Chinese', () => {
+    renderSettings('/settings', 'zh')
+    const section = screen.getByRole('heading', { name: '你的数据' }).closest('section')!
+    expect(within(section).getAllByRole('button')).toHaveLength(1)
+    fireEvent.click(within(section).getByRole('button', { name: /^对话与历史/ }))
+    expect(location().params.get('tab')).toBe('sessions')
+  })
+
   it('groups rows under the five contextual, non-navigable headings', () => {
     renderSettings('/settings')
 
@@ -164,10 +171,7 @@ describe('the full-page Settings home (HADESK-440)', () => {
   })
 
   it.each([
-    ['Account & Plan', 'billing'],
-    ['Usage', 'usage'],
     ['Chats & History', 'sessions'],
-    ['Backup & Transfer', 'backup'],
     ['Models & fallbacks', 'config:model'],
     ['Appearance', 'config:appearance'],
     ['Notifications', 'notifications'],
@@ -199,16 +203,12 @@ describe('the full-page Settings home (HADESK-440)', () => {
     expect(params.get('panel')).toBe('settings')
   })
 
-  it('names Backup & Transfer as Backup on a Hermes Cloud-served Webapp, and opens its tab', () => {
+  it('keeps only chat history in the data section on cloud hosts too', () => {
     servedByCloud.mockReturnValue(true)
     renderSettings('/settings')
 
-    expect(within(home()).queryByRole('button', { name: /^Backup & Transfer/ })).toBeNull()
-    fireEvent.click(within(home()).getByRole('button', { name: /^Backup/ }))
-
-    const { pathname, params } = location()
-    expect(pathname).toBe('/settings')
-    expect(params.get('tab')).toBe('backup')
+    expect(within(home()).getByRole('button', { name: /^Chats & History/ })).toBeTruthy()
+    expect(within(home()).queryByRole('button', { name: /^(Account & Plan|Usage|Backup)/ })).toBeNull()
   })
 
   it('shows Plugin settings only when plugin settings pages exist, and opens the Plugins tab', () => {

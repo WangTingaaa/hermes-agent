@@ -124,3 +124,44 @@
   [data-catalog-detail-close][data-size][data-variant]:not([data-variant='grip']) {
   border-radius: var(--portal-radius-round);
 }
+
+/* Theme-aware cover shared by the shelf, search results, inspector and related entries. */
+.catalog-cover {
+  --cover-tint: var(--portal-surface-brand);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--cover-tint) 5%, var(--portal-surface-elevated)),
+    color-mix(in srgb, var(--cover-tint) 15%, var(--portal-surface-elevated))
+  );
+  color: color-mix(in srgb, var(--portal-text-brand) 52%, var(--cover-tint));
+  pointer-events: none;
+}
+
+.catalog-cover[data-tone='sky'] {
+  --cover-tint: color-mix(in srgb, var(--portal-surface-brand) 48%, var(--ui-blue));
+}
+
+.catalog-cover[data-tone='mint'] {
+  --cover-tint: color-mix(in srgb, var(--portal-surface-brand) 40%, var(--ui-green));
+}
+
+.catalog-cover[data-tone='sky'] .catalog-cover-landscape {
+  transform: scaleX(-1);
+}
+
+.catalog-cover-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.catalog-cover-icon {
+  position: absolute;
+  inset: 0 0 8%;
+  margin: auto;
+  height: 38%;
+  width: 40%;
+}

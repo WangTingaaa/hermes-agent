@@ -24,3 +24,11 @@ test('non-macOS keeps the explicit cross-platform Window menu', () => {
   )
   assert.equal(menu.submenu[1].label, 'Close')
 })
+
+test('localizes native menu commands without changing the macOS window role', () => {
+  const menu = windowMenuTemplate(true, 'zh-CN')
+
+  assert.equal(menu.label, '窗口')
+  assert.equal(menu.role, 'windowMenu')
+  assert.equal(windowMenuTemplate(false, 'zh').submenu[1].label, '关闭')
+})

@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { useI18n } from '@/i18n'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import { Loader2, Save, SlidersHorizontal } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { PluginSettingField, PluginSettingFieldType } from '@/store/agent-plugins'
@@ -125,7 +125,7 @@ const COERCE: Record<Exclude<PluginSettingFieldType, 'secret'>, (raw: string, fi
   boolean: raw => raw === 'true',
   enum: (raw, field) => {
     if (!field.choices?.includes(raw)) {
-      throw new Error(`${fieldLabel(field)}: not one of ${field.choices?.join(', ') ?? ''}`)
+      throw new Error(runtimeTranslations().desktopUi.invalidChoice(fieldLabel(field), field.choices?.join(', ') ?? ''))
     }
 
     return raw
@@ -134,7 +134,7 @@ const COERCE: Record<Exclude<PluginSettingFieldType, 'secret'>, (raw: string, fi
     const parsed: unknown = JSON.parse(raw || 'null')
 
     if (parsed === null || typeof parsed !== 'object') {
-      throw new Error(`${fieldLabel(field)}: expected a JSON list or object`)
+      throw new Error(runtimeTranslations().desktopUi.expectedJson(fieldLabel(field)))
     }
 
     return parsed

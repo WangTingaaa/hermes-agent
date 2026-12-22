@@ -2,10 +2,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type * as Hermes from '@/hermes'
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
 import type * as Profile from '@/store/profile'
 import type { MemoryProviderConfig } from '@/types/hermes'
 
 const getMemoryProviderConfig = vi.fn()
+const t = TRANSLATIONS[DEFAULT_LOCALE]
 const saveMemoryProviderConfig = vi.fn()
 
 vi.mock('@/hermes', async importOriginal => ({
@@ -135,9 +137,9 @@ describe('ProviderConfigPanel', () => {
     await renderPanel()
 
     expect(await screen.findByDisplayValue('myws')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: /Honcho settings/ }))
+    fireEvent.click(screen.getByRole('button', { name: name => name.startsWith(t.desktopUi.memorySettings('Honcho')) }))
     expect(screen.queryByDisplayValue('myws')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /Honcho settings/ }))
+    fireEvent.click(screen.getByRole('button', { name: name => name.startsWith(t.desktopUi.memorySettings('Honcho')) }))
     expect(await screen.findByDisplayValue('myws')).toBeTruthy()
   })
 
@@ -185,7 +187,7 @@ describe('ProviderConfigPanel', () => {
 
     expect(await screen.findByText(/Timed out connecting/)).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    fireEvent.click(screen.getByRole('button', { name: t.common.retry }))
 
     expect(await screen.findByDisplayValue('myws')).toBeTruthy()
   })

@@ -22,7 +22,7 @@ import { chunkTextLines, useFixedRowWindow } from '@/components/chat/fixed-row-w
 import { LazyShiki as ShikiHighlighter } from '@/components/chat/shiki-highlighter'
 import { PageLoader } from '@/components/page-loader'
 import { Tip } from '@/components/ui/tooltip'
-import { translateNow, useI18n } from '@/i18n'
+import { runtimeTranslations, translateNow, useI18n } from '@/i18n'
 import {
   desktopFileDiff,
   DesktopFileMissingError,
@@ -60,8 +60,6 @@ import {
 import { setPreviewDirty } from '@/store/preview-edit'
 import { $connection, $currentCwd } from '@/store/session'
 import { notifyWorkspaceChanged } from '@/store/workspace-events'
-
-import type { LocalFilePreviewProps } from './type'
 
 import { resolveBinaryPreviewDataUrl, useLocalFileAutoRefresh } from './preview-file-watch'
 import { ReportExportMenu } from './report-export-menu'
@@ -259,7 +257,7 @@ function dataUrlToBlob(dataUrl: string) {
   const comma = dataUrl.indexOf(',')
 
   if (comma < 0 || !dataUrl.startsWith('data:')) {
-    throw new Error('Invalid PDF data URL')
+    throw new Error(runtimeTranslations().desktopUi.invalidPdfUrl)
   }
 
   const metadata = dataUrl
@@ -270,7 +268,7 @@ function dataUrlToBlob(dataUrl: string) {
   const payload = dataUrl.slice(comma + 1)
 
   if (metadata[0] !== 'application/pdf' || !metadata.slice(1).includes('base64')) {
-    throw new Error('Invalid PDF data URL type')
+    throw new Error(runtimeTranslations().desktopUi.invalidPdfType)
   }
 
   let binary: string
@@ -278,11 +276,11 @@ function dataUrlToBlob(dataUrl: string) {
   try {
     binary = atob(decodeURIComponent(payload))
   } catch {
-    throw new Error('Invalid PDF data URL payload')
+    throw new Error(runtimeTranslations().desktopUi.invalidPdfPayload)
   }
 
   if (!binary.startsWith('%PDF-')) {
-    throw new Error('Invalid PDF file header')
+    throw new Error(runtimeTranslations().desktopUi.invalidPdfHeader)
   }
 
   const bytes = new Uint8Array(binary.length)
@@ -310,7 +308,7 @@ async function readTextPreview(filePath: string, sessionId?: string, full?: bool
   const dataUrl = await window.hermesDesktop.readFileDataUrl(filePath)
 
   if (isReadFileErrorResult(dataUrl)) {
-    throw new Error(dataUrl.message || `File read failed: ${dataUrl.error}`)
+    throw new Error(dataUrl.message || runtimeTranslations().desktopUi.fileReadFailed(dataUrl.error))
   }
 
   const [, metadata = '', data = ''] = dataUrl.match(/^data:([^,]*),(.*)$/) || []
@@ -755,7 +753,7 @@ export type PreviewViewMode = 'diff' | 'rendered' | 'source'
 
 class FileRenamedDuringSaveError extends Error {
   constructor() {
-    super('This file was renamed while saving. Save again to write to the new path.')
+    super(runtimeTranslations().desktopUi.renamedOnSave)
     this.name = 'FileRenamedDuringSaveError'
   }
 }
@@ -1170,7 +1168,7 @@ export function LocalFilePreview({ autoReloadKey = 0, initialSource = false, onC
     // Chromium's PDF viewer is blank for large data: URLs in an iframe. Use a
     // blob URL instead, and revoke it when the target or loaded bytes change.
     if (typeof URL.createObjectURL !== 'function') {
-      setPdfError('PDF preview requires object URL support')
+      setPdfError(t.desktopUi.pdfUnsupported)
 
       return
     }
@@ -1187,7 +1185,7 @@ export function LocalFilePreview({ autoReloadKey = 0, initialSource = false, onC
     }
 
     return () => URL.revokeObjectURL(objectUrl)
-  }, [isPdf, state.dataUrl])
+  }, [isPdf, state.dataUrl, t.desktopUi.pdfUnsupported])
 
   const canEdit = canEditTextPreview(isText, isImage, blockedByTarget, state)
 

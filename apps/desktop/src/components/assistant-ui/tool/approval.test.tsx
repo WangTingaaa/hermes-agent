@@ -1,5 +1,5 @@
 import { AssistantRuntimeProvider, type ThreadMessage, useExternalStoreRuntime } from '@assistant-ui/react'
-import { act, cleanup, fireEvent, render as renderUi, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
@@ -21,6 +21,7 @@ import { $routeRequest } from '@/store/recovery-requests'
 import { hasOpenServerRequest, rememberServerRequest, resetServerRequestsForTests } from '@/store/server-requests'
 import { $activeSessionId, forgetSessionOwnerHintsForConnection, setSessionOwnerHint } from '@/store/session'
 import { stubMenuDomApis, stubResizeObserver } from '@/test/jsdom'
+import { renderInEnglish as renderUi } from '@/test/render-in-english'
 
 import { PendingApprovalStack } from './approval'
 
@@ -390,7 +391,7 @@ describe('PendingApprovalStack', () => {
     fireEvent.keyDown(screen.getByRole('button', { name: /More approval options/ }), { key: 'Enter' })
 
     expect(await screen.findByRole('menuitem', { name: /Always allow/ })).toBeTruthy()
-    expect(screen.getByRole('menuitem', { name: /Allow this session/ })).toBeTruthy()
+    expect(screen.getByRole('menuitem', { name: /Allow for this chat/ })).toBeTruthy()
   })
 
   it('hides "Always allow" when the backend disallows a permanent allow', async () => {
@@ -400,7 +401,7 @@ describe('PendingApprovalStack', () => {
     fireEvent.keyDown(screen.getByRole('button', { name: /More approval options/ }), { key: 'Enter' })
 
     // Session approval remains available, but never the permanent allow.
-    expect(await screen.findByRole('menuitem', { name: /Allow this session/ })).toBeTruthy()
+    expect(await screen.findByRole('menuitem', { name: /Allow for this chat/ })).toBeTruthy()
     expect(screen.queryByRole('menuitem', { name: /Always allow/ })).toBeNull()
   })
 
@@ -411,7 +412,7 @@ describe('PendingApprovalStack', () => {
     expect(screen.getByRole('button', { name: /Run/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Reject/ })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /More approval options/ })).toBeNull()
-    expect(screen.queryByText(/Allow this session/)).toBeNull()
+    expect(screen.queryByText(/Allow for this chat/)).toBeNull()
     expect(screen.queryByText(/Always allow/)).toBeNull()
   })
 
@@ -706,7 +707,7 @@ describe('folder and site approval cards', () => {
     expect(respond).not.toHaveBeenCalled()
     const field = reasonField()
     expect(document.activeElement).toBe(field)
-    expect(field.placeholder).toBe('Tell Hermes why (optional)')
+    expect(field.placeholder).toBe('Tell Mira why (optional)')
     expect(field.maxLength).toBe(500)
     // While the field is open the card offers Cancel and Deny only.
     expect(screen.getAllByRole('button').map(button => button.textContent?.replace('↵', '').trim())).toEqual([
@@ -930,7 +931,7 @@ describe('folder and site approval cards', () => {
 
     const dialog = await screen.findByRole('dialog')
     expect(dialog.textContent).toContain('Always allow this folder?')
-    expect(dialog.textContent).toContain('profile’s sandbox')
+    expect(dialog.textContent).toContain('agent’s sandbox')
     expect(dialog.textContent).not.toMatch(/config\.yaml|command/i)
     expect(dialog.querySelector('pre')).toBeNull()
     expect(respond).not.toHaveBeenCalled()
@@ -985,7 +986,7 @@ describe('connector effect on a command card', () => {
     expect(effect.textContent).toContain('Sends to')
     expect(effect.textContent).toContain('ana@client.example, ben@client.example')
     expect(effect.textContent).toContain('work (sam@studio.example)')
-    expect(effect.textContent).toContain('Not read by Hermes')
+    expect(effect.textContent).toContain('Not read by Mira')
     expect(effect.textContent).toContain('q3-report.pdf')
     expect(effect.textContent).toContain('Can’t be undone.')
   })

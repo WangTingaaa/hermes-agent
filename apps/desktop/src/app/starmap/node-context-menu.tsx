@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { deleteLearningNode, editLearningNode, getLearningNode } from '@/hermes'
+import { useI18n } from '@/i18n'
 import { notifyError } from '@/store/notifications'
 import { evictStarmapNode, loadStarmapGraph } from '@/store/starmap'
 
@@ -40,6 +41,7 @@ interface EditState {
 
 /** Right-click actions for a star-map node: edit (modal) or delete (confirm). */
 export function NodeContextMenu({ onClose, onNodeRemoved, target }: NodeContextMenuProps) {
+  const { t: desktopText } = useI18n()
   const [editing, setEditing] = useState<EditState | null>(null)
   const [deleting, setDeleting] = useState<Omit<NodeMenuTarget, 'x' | 'y'> | null>(null)
   const [loading, setLoading] = useState(false)
@@ -143,7 +145,7 @@ export function NodeContextMenu({ onClose, onNodeRemoved, target }: NodeContextM
                 void openEdit()
               }}
             >
-              Edit {noun}…
+              {desktopText.desktopUi.edit} {noun}…
             </DropdownMenuItem>
             <DropdownMenuItem
               onSelect={() => setDeleting({ id: target.id, kind: target.kind, label: target.label })}
@@ -158,7 +160,7 @@ export function NodeContextMenu({ onClose, onNodeRemoved, target }: NodeContextM
       <Dialog onOpenChange={value => !value && !saving && setEditing(null)} open={Boolean(editing)}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit {editing?.label}</DialogTitle>
+            <DialogTitle>{desktopText.desktopUi.edit} {editing?.label}</DialogTitle>
           </DialogHeader>
           <div className="h-80">
             {editing && (
@@ -176,7 +178,7 @@ export function NodeContextMenu({ onClose, onNodeRemoved, target }: NodeContextM
           {error ? <p className="text-xs text-destructive">{error}</p> : null}
           <DialogFooter>
             <Button disabled={saving} onClick={() => setEditing(null)} type="button" variant="ghost">
-              Cancel
+              {desktopText.common.cancel}
             </Button>
             <Button disabled={saving} onClick={() => void save()}>
               {saving ? 'Saving…' : 'Save'}
@@ -201,7 +203,7 @@ export function NodeContextMenu({ onClose, onNodeRemoved, target }: NodeContextM
       ) : (
         <ConfirmDialog
           confirmLabel="Delete"
-          description="This memory is removed permanently."
+          description={desktopText.desktopUi.memoryRemoval}
           destructive
           dismissOnConfirm
           onClose={() => setDeleting(null)}

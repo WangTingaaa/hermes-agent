@@ -322,6 +322,7 @@ function PortalMoveToProjectItems({
   sessionId: string
   title: string
 }) {
+  const { t: desktopText } = useI18n()
   const allProjects = useStore($portalAgentProjects)
   const backendSupport = useStore($portalProjectBackendSupport)
   const optimisticMap = useStore($portalOptimisticSessionProject)
@@ -356,7 +357,7 @@ function PortalMoveToProjectItems({
 
   return (
     <>
-      <div className="portal-project-submenu-heading">{agentLabel} projects</div>
+      <div className="portal-project-submenu-heading">{agentLabel} {desktopText.desktopUi.tabProjects}</div>
       {activeProjects.map(project => {
         const active = project.id === currentProjectId
 
@@ -387,12 +388,12 @@ function PortalMoveToProjectItems({
 
                 notify({
                   action: {
-                    label: 'Undo',
+                    label: desktopText.desktopUi.undoMove,
                     onClick: () => void restorePortalSessionMembershipSynced(owner, sessionId, prior)
                   },
                   durationMs: 4_000,
                   kind: 'success',
-                  message: `Moved to ${project.name}.`
+                  message: desktopText.desktopUi.movedProject(project.name)
                 })
               })
             }}
@@ -428,18 +429,18 @@ function PortalMoveToProjectItems({
 
               notify({
                 action: {
-                  label: 'Undo',
+                  label: desktopText.desktopUi.undoMove,
                   onClick: () => void restorePortalSessionMembershipSynced(owner, sessionId, prior)
                 },
                 durationMs: 4_000,
                 kind: 'info',
-                message: 'Removed from project.'
+                message: desktopText.desktopUi.removedProject
               })
             })
           }}
         >
           <Codicon aria-hidden name="close" size="0.875rem" />
-          <span>Remove from project</span>
+          <span>{desktopText.desktopUi.removeFromProject}</span>
         </kit.Item>
       ) : null}
       {activeProjects.length > 0 && <kit.Separator />}
@@ -455,7 +456,7 @@ function PortalMoveToProjectItems({
         }}
       >
         <Codicon aria-hidden name="add" size="0.875rem" />
-        <span>New project…</span>
+        <span>{desktopText.desktopUi.createProject}</span>
       </kit.Item>
     </>
   )

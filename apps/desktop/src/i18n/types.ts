@@ -1,18 +1,15 @@
 import type { ErrorCodeKey } from '@/lib/error-surface'
 import type { TipId } from '@/lib/tips/catalog'
 
-// health: allow FILE_LINES -- the copy contract for the usage-window plan keys every locale adds (allowance gauges, multiplier/Free chips, the limit card)
-// Desktop i18n type contract.
-//
-// `Translations` is the single source of truth for every translatable string
-// surface. Fully translated locale files may satisfy this interface directly;
-// partial locales should use `defineLocale()` so missing desktop-only strings
-// fall back to English while new keys remain type-checked.
-import type { PortalComposerCopy } from './portal-composer-types'
-import type { SimplifiedAgentsCopy } from './simplified-agents'
 import type { ArtifactFileActionCopy } from './artifact-files/type'
 import type { DesktopControlCopy } from './desktop-control/type'
+import type { enDesktopUi } from './en_desktop_ui'
 import type { MiraWorkspaceCopy } from './mira-workspace/type'
+// health: allow FILE_LINES -- the copy contract for the usage-window plan keys every locale adds (allowance gauges, multiplier/Free chips, the limit card)
+// Translations defines the desktop copy contract. Partial locales use defineLocale()
+// to type-check their overrides and fall back to English for missing keys.
+import type { PortalComposerCopy } from './portal-composer-types'
+import type { SimplifiedAgentsCopy } from './simplified-agents'
 import type { AppTourTranslations } from './types_app_tour'
 import type { ApprovalCopy } from './types_approval'
 import type { BackupTransferTranslations } from './types_backup_transfer'
@@ -130,6 +127,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     custom: (label: string) => string[]
   }
   connectors: ConnectorCardTranslations
+  desktopUi: typeof enDesktopUi
   catalog: CatalogTranslations
   connectorsPage: {
     title: string

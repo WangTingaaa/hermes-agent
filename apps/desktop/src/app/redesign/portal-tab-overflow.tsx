@@ -55,6 +55,7 @@ export function PortalTabOverflowChip({
   searchable = false,
   tabs
 }: PortalTabOverflowChipProps) {
+  const { t: desktopText } = useI18n()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [highlight, setHighlight] = useState(0)
@@ -191,7 +192,7 @@ export function PortalTabOverflowChip({
               }}
               type="button"
             >
-              Close all
+              {desktopText.desktopUi.closeAll}
             </button>
           </>
         )}
@@ -301,7 +302,7 @@ export function PortalPanelAddToolMenu({ groupId, shownPanes }: { groupId: strin
     {
       icon: 'globe',
       id: 'browser',
-      label: 'Browser',
+      label: t.desktopUi.browserTab,
       open: browserOpen,
       // With a Browser already a tab in this panel, in front or behind
       // Overview, this is the panel's way to a SECOND page (fronting the one
@@ -331,10 +332,10 @@ export function PortalPanelAddToolMenu({ groupId, shownPanes }: { groupId: strin
 
   return (
     <DropdownMenu>
-      <Tip label="Open in this panel" placement="toolbar">
+      <Tip label={t.desktopUi.openHere} placement="toolbar">
         <DropdownMenuTrigger asChild>
           <Button
-            aria-label="Open in this panel"
+            aria-label={t.desktopUi.openHere}
             className={cn('portal-panel-add-tool [-webkit-app-region:no-drag]', PANEL_TOOL_HIT_TARGET)}
             data-slot="portal-panel-add-tool"
             onPointerDown={event => event.stopPropagation()}
@@ -347,7 +348,7 @@ export function PortalPanelAddToolMenu({ groupId, shownPanes }: { groupId: strin
         </DropdownMenuTrigger>
       </Tip>
       <DropdownMenuContent align="end" className="portal-panel-add-menu" sideOffset={6}>
-        <DropdownMenuLabel className="normal-case tracking-normal">Open in this panel</DropdownMenuLabel>
+        <DropdownMenuLabel className="normal-case tracking-normal">{t.desktopUi.openHere}</DropdownMenuLabel>
         {tools.map(tool => (
           <DropdownMenuItem key={tool.id} onSelect={tool.onSelect}>
             <Codicon name={tool.icon} size="0.875rem" />
@@ -384,7 +385,7 @@ export function usePortalPanelMoreItems(shownPanes: readonly string[]): (kit: Me
       {closeable.length > 0 &&
         renderActionItem(kit, {
           icon: 'close-all',
-          label: 'Close tool tabs',
+          label: t.desktopUi.closeTools,
           onSelect: () => closeable.forEach(id => closeTabPane(id))
         })}
       {!compact && (
@@ -409,12 +410,13 @@ const PANEL_TOOL_HIT_TARGET = "relative after:absolute after:-inset-1 after:cont
 
 /** Engineer-mode `⋮` More menu right next to `+` in the side panel tab row (Figma 2366:20758). */
 export function PortalPanelMoreMenu({ shownPanes }: { shownPanes: readonly string[] }) {
+  const { t: desktopText } = useI18n()
   const items = usePortalPanelMoreItems(shownPanes)
 
   return (
-    <ActionsMenu ariaLabel="More panel actions" contentClassName="portal-panel-add-menu" items={items}>
+    <ActionsMenu ariaLabel={desktopText.desktopUi.panelActions} contentClassName="portal-panel-add-menu" items={items}>
       <Button
-        aria-label="More panel actions"
+        aria-label={desktopText.desktopUi.panelActions}
         className={cn('portal-panel-more-tool [-webkit-app-region:no-drag]', PANEL_TOOL_HIT_TARGET)}
         data-slot="portal-panel-more-tool"
         onPointerDown={event => event.stopPropagation()}
@@ -440,10 +442,11 @@ export function PortalPanelMoreContextMenu({
   children: ReactNode
   shownPanes: readonly string[]
 }) {
+  const { t: desktopText } = useI18n()
   const items = usePortalPanelMoreItems(shownPanes)
 
   return (
-    <ActionsContextMenu ariaLabel="More panel actions" contentClassName="w-max min-w-40" items={items}>
+    <ActionsContextMenu ariaLabel={desktopText.desktopUi.panelActions} contentClassName="w-max min-w-40" items={items}>
       {children}
     </ActionsContextMenu>
   )

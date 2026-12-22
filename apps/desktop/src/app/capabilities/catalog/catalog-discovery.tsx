@@ -6,6 +6,7 @@ import { memo, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { useI18n } from '@/i18n'
+import { marketLabels, pluginBlurbsZh } from '@/lib/market-copy'
 import { memoArgs } from '@/lib/memo-args'
 
 import { BENTO_COLUMNS, packBento } from './catalog-bento'
@@ -115,7 +116,7 @@ export const CatalogDiscovery = memo(function CatalogDiscovery({ entries, kind, 
   /** Several categories picked: one shelf per category, tiers and small-shelf folding off. */
   byCategory?: boolean
 }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [categoryLimit, setCategoryLimit] = useState(CATEGORY_PAGE)
   const [looseRows, setLooseRows] = useState(LOOSE_ROWS_PAGE)
   const [tierRows, setTierRows] = useState<Record<string, number>>({})
@@ -214,10 +215,10 @@ export const CatalogDiscovery = memo(function CatalogDiscovery({ entries, kind, 
                     size="inline"
                     variant="text"
                   >
-                    {catalogLabel(label)}
+                    {(locale === 'zh' && marketLabels.get(category)) || catalogLabel(label)}
                   </Button>
                 </h2>
-                <p>{kind === 'plugins' ? PLUGIN_CATEGORIES[category]?.blurb : t.catalog.skillsFor(catalogLabel(label))}</p>
+                <p>{kind === 'plugins' ? ((locale === 'zh' && pluginBlurbsZh.get(category)) || PLUGIN_CATEGORIES[category]?.blurb) : t.catalog.skillsFor((locale === 'zh' && marketLabels.get(category)) || catalogLabel(label))}</p>
               </div>
               {items.length > packed.length && (
                 <Button onClick={() => onCategory(category)} size="inline" variant="text">

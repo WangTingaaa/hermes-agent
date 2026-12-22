@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
+
 import type { CatalogEntry } from './catalog-data'
 import { CatalogDiscovery } from './catalog-discovery'
 
@@ -57,7 +59,7 @@ describe('Show more', () => {
 
     renderDiscovery(official, false)
 
-    const more = screen.getByRole('button', { name: 'Show more' })
+    const more = screen.getByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].catalog.more })
 
     expect(more.getAttribute('data-variant')).toBe('secondary')
   })

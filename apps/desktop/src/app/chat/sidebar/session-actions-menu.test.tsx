@@ -7,6 +7,7 @@ import { openSession } from '@/app/open-session'
 import { ConfirmHost } from '@/components/confirm-host'
 import { $narrowViewport } from '@/components/pane-shell/tree/store'
 import type { SessionInfo } from '@/hermes'
+import { enDesktopUi } from '@/i18n/en_desktop_ui'
 import { $confirmRequest } from '@/store/confirm'
 import { notify } from '@/store/notifications'
 import {
@@ -82,6 +83,7 @@ vi.mock('@/hermes', () => ({
 vi.mock('@/i18n', () => ({
   useI18n: () => ({
     t: {
+      desktopUi: enDesktopUi,
       common: {
         cancel: 'Cancel',
         close: 'Close',

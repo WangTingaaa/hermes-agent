@@ -1,6 +1,7 @@
 import type { PointerEvent } from 'react'
 
 import { Codicon } from '@/components/ui/codicon'
+import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 interface WindowControlsProps {
@@ -29,6 +30,7 @@ const stopTitlebarDrag = (event: PointerEvent<HTMLButtonElement>) => {
 }
 
 export function WindowControls({ isFullscreen, isMaximized }: WindowControlsProps) {
+  const { t: desktopText } = useI18n()
   const controls = window.hermesDesktop?.windowControls
 
   if (!controls || isFullscreen) {
@@ -42,13 +44,13 @@ export function WindowControls({ isFullscreen, isMaximized }: WindowControlsProp
   // and the button silently does nothing.
   return (
     <div
-      aria-label="Window controls"
+      aria-label={desktopText.desktopUi.windowControls}
       className="pointer-events-auto fixed right-0 top-0 z-(--z-window-controls) flex h-[2.125rem] w-[8.625rem] items-stretch overflow-hidden bg-transparent text-[10px] select-none [-webkit-app-region:no-drag]"
       data-window-controls=""
       role="group"
     >
       <button
-        aria-label="Minimize window"
+        aria-label={desktopText.desktopUi.minimize}
         className={BUTTON_CLASS}
         onClick={() => controls.minimize()}
         onPointerDown={stopTitlebarDrag}
@@ -67,7 +69,7 @@ export function WindowControls({ isFullscreen, isMaximized }: WindowControlsProp
         <Codicon name={isMaximized ? 'chrome-restore' : 'chrome-maximize'} size="0.625rem" />
       </button>
       <button
-        aria-label="Close window"
+        aria-label={desktopText.desktopUi.closeWindow}
         className={cn(
           BUTTON_CLASS,
           'hover:bg-[#c42b1c] hover:text-white active:bg-[#b3271a] active:text-white dark:hover:bg-[#c42b1c]'

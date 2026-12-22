@@ -8,6 +8,9 @@
  * one of the eleven parent groups. Anything the table does not know lands in
  * "Other", last.
  */
+import type { Locale } from '@/i18n'
+import { marketLabels } from '@/lib/market-copy'
+
 export type CategoryCheckState = 'checked' | 'mixed' | 'unchecked'
 
 export interface SkillCategory {
@@ -423,7 +426,8 @@ for (const [parent, names] of SKILLS_CATEGORY_PARENTS) {
  * feed reads once with its true total.
  */
 export function skillCategoryGrouping(
-  rows: ReadonlyArray<readonly [string, { readonly label: string; readonly count: number }]>
+  rows: ReadonlyArray<readonly [string, { readonly label: string; readonly count: number }]>,
+  locale?: Locale
 ): SkillCategoryGrouping {
   const categories = new Map<string, SkillCategory>()
 
@@ -483,6 +487,16 @@ export function skillCategoryGrouping(
           (PARENT_ORDER.get(b.label) ?? Number.MAX_SAFE_INTEGER)
       )
     })
+
+  // Keep grouping, selection and lookup keys identical across languages.
+  if (locale === 'zh') {
+    for (const group of groups) {
+      group.label = marketLabels.get(group.label) ?? group.label
+      for (const category of group.categories) {
+        category.label = marketLabels.get(category.values[0]) ?? category.label
+      }
+    }
+  }
 
   return {
     groups,

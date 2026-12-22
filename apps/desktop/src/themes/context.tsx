@@ -153,7 +153,7 @@ const BOOT_PROFILE_KEY = typeof window === 'undefined' ? 'default' : (localDispl
 // pick is provider state; the fallback is read live, so a profile without a
 // pick follows its backend skin when that changes after a switch.
 const fallbackSkin = (profile: string, backendSkins = $backendProfileSkins.get()): null | string =>
-  backendSkins[profile] ?? null
+  typeof window !== 'undefined' && window.hermesDesktop?.hostAppearance ? 'mesoInsights' : backendSkins[profile] ?? null
 
 const storedSkin = (profile: string): null | string => skinPref.stored(profile) ?? fallbackSkin(profile)
 
@@ -702,8 +702,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setModeState(modePref.resolve(profileKey))
   }, [profileKey])
 
-  /** 仅文镜外观 */
-  const linkedHostAppearance = themeName === 'mesoInsights' ? hostAppearance : null
+  // First launch has no stored skin. Use the same effective choice for paint and host sync.
+  const effectiveThemeName = themeName ?? fallbackSkin(profileKey, backendProfileSkins)
+  const linkedHostAppearance = effectiveThemeName === 'mesoInsights' ? hostAppearance : null
 
   // Let renderer chrome opt into host-specific composition without coupling
   // individual components to Electron's bridge. Absence means standalone.
@@ -764,8 +765,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // backend skin that failed to resolve at boot paints once the gateway seeds it.
   // When no Desktop appearance is saved, follow a non-default backend skin
   // reported for this profile (e.g. from `gateway.ready.profile_skins`).
-  const effectiveThemeName = themeName ?? fallbackSkin(profileKey, backendProfileSkins)
-
   const committedName = useMemo(
     () => normalizeSkin(effectiveThemeName, portalShell),
     // normalizeSkin resolves through the merged registry and the shell's default;
@@ -848,7 +847,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       modePref.assign(liveProfile(), next)
 
       /** 仅文镜外观 */
-      if (themeName === 'mesoInsights') {
+      if (effectiveThemeName === 'mesoInsights') {
         window.hermesDesktop?.hostAppearance?.requestChange({
           version: 1,
           skin: 'mesoInsights',
@@ -856,7 +855,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         })
       }
     },
-    [themeName]
+    [effectiveThemeName]
   )
 
   const previewTheme = useCallback((name: string, previewMode: 'light' | 'dark') => {

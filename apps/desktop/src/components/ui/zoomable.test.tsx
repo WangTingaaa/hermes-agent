@@ -1,5 +1,7 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { Zoomable } from './zoomable'
 

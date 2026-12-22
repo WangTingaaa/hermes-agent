@@ -16,6 +16,8 @@
 import { fireEvent, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { enDesktopUi } from '@/i18n/en_desktop_ui'
+
 const { hostMock, UnboundedCache, useQueryMock } = vi.hoisted(() => ({
   hostMock: { notify: vi.fn(), request: vi.fn() },
   // Stand-in for the SDK's LruCache. Its ceiling has its own unit test and no
@@ -36,6 +38,7 @@ vi.mock('@hermes/plugin-sdk', () => ({
   Input: (props: React.ComponentProps<'input'>) => <input {...props} />,
   LruCache: UnboundedCache,
   RowButton: (props: React.ComponentProps<'button'>) => <button {...props} />,
+  useI18n: () => ({ t: { desktopUi: enDesktopUi } }),
   useQuery: useQueryMock
 }))
 

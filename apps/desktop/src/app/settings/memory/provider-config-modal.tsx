@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog'
 import type { ProfileScope } from '@/hermes'
 import { saveMemoryProviderConfig } from '@/hermes'
+import { useI18n } from '@/i18n'
 import { ExternalLink, Loader2, Save, SlidersHorizontal } from '@/lib/icons'
 import { shellCopy } from '@/lib/shell-copy'
 import { notify, notifyError } from '@/store/notifications'
@@ -61,6 +62,8 @@ export function ProviderConfigModal({
   onOpenChange: (open: boolean) => void
   onSaved: () => Promise<void> | void
 }) {
+  const { t: desktopText } = useI18n()
+  const ui = desktopText.desktopUi
   const activeProfile = useStore($activeGatewayProfile)
   const [values, setValues] = useState<Record<string, string>>({})
   const [seeded, setSeeded] = useState<Record<string, string>>({})
@@ -83,11 +86,11 @@ export function ProviderConfigModal({
 
     try {
       await saveMemoryProviderConfig(provider, edited, profile)
-      notify({ kind: 'success', title: `${config.label} saved`, message: 'Memory provider configuration updated.' })
+      notify({ kind: 'success', title: ui.memorySaved(config.label), message: ui.memoryUpdated })
       await onSaved()
       onOpenChange(false)
     } catch (err) {
-      notifyError(err, `Failed to save ${config.label} settings`)
+      notifyError(err, ui.memorySaveFailed(ui.memorySettings(config.label)))
     } finally {
       setSaving(false)
     }
@@ -97,14 +100,13 @@ export function ProviderConfigModal({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent bodyClassName="dt-portal-scrollbar" className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle icon={SlidersHorizontal}>{config.label} — full configuration</DialogTitle>
+          <DialogTitle icon={SlidersHorizontal}>{ui.memoryFull(config.label)}</DialogTitle>
           <DialogDescription>
-            Every {config.label} option for the{' '}
-            <span className="font-medium">
-              {(typeof profile === 'string' ? profile : profile?.profile) ?? activeProfile}
-            </span>{' '}
-            {shellCopy({ classic: 'profile', redesign: 'agent' })}. Blank fields fall back to the resolved host or
-            built-in default.
+            {ui.memoryOptions(
+              config.label,
+              (typeof profile === 'string' ? profile : profile?.profile) ?? activeProfile,
+              shellCopy({ classic: false, redesign: true })
+            )}
           </DialogDescription>
           {config.docs_url && (
             <a
@@ -117,7 +119,7 @@ export function ProviderConfigModal({
               rel="noreferrer"
               target="_blank"
             >
-              {config.label} configuration reference
+              {ui.memoryReference(config.label)}
               <ExternalLink className="size-3" />
             </a>
           )}
@@ -153,12 +155,12 @@ export function ProviderConfigModal({
         <DialogFooter>
           <DialogClose asChild>
             <Button size="sm" type="button" variant="ghost">
-              Cancel
+              {desktopText.common.cancel}
             </Button>
           </DialogClose>
           <Button disabled={saving} onClick={() => void save()} size="sm">
             {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save />}
-            Save changes
+            {desktopText.desktopUi.saveChanges}
           </Button>
         </DialogFooter>
       </DialogContent>

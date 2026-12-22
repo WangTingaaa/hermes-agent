@@ -464,3 +464,10 @@ test('saveDialogFilters reads the basename, not a directory component', () => {
     extensions: ['pptx']
   })
 })
+
+test('Chinese save dialog preserves the file extension and catch-all filter', () => {
+  assert.deepEqual(saveDialogFilters('report.PDF', 'zh-CN'), [
+    { name: 'PDF 文件', extensions: ['pdf'] },
+    { name: '所有文件', extensions: ['*'] }
+  ])
+})

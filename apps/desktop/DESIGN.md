@@ -738,9 +738,11 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 
 | Token | Dark | Light | Note |
 |---|---|---|---|
-| `--portal-raw-wenjing` | `#10b5c8` | ″ | Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. |
+| `--portal-raw-wenjing` | `#10b5c8` | ″ | Wenjing: cyan actions, blue-grey text and hairlines on white. |
 | `--portal-raw-wenjing-ink-light` | `#006775` | ″ |  |
-| `--portal-raw-blue` | `#0000f2` | ″ |  |
+| `--portal-raw-wenjing-text` | `#355666` | ″ |  |
+| `--portal-raw-wenjing-line` | `#d8e6eb` | ″ |  |
+| `--portal-raw-blue` | `#0000f2` | ″ | Figma primary/blue: fills of primary actions, toggles, checked states, the active tab underline. |
 | `--portal-raw-blue-ink-dark` | `#8585ff` | ″ | The blue lightened to AA for thin marks (rings, links, counts) on navy. |
 | `--portal-raw-loading-subtitle-light` | `#565883` | ″ | The loading screen's subtitle (HADESK-464): a cool slate, one step off the ink ladder so the brand headline keeps the eye. The light mode's slate is ~6:1 on #f2f2f2. |
 | `--portal-raw-loading-subtitle-dark` | `#9ea0c7` | ″ | The dark mode's slate: ~7.9:1 on the navy (#07071a). |

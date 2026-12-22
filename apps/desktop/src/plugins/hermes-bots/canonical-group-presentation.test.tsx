@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import type { ComponentProps, ReactNode } from 'react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 
@@ -38,6 +38,7 @@ import { $activeSessionId, $selectedStoredSessionId } from '@/store/session'
 import { $portalShell, $shellChoice } from '@/store/shell-variant'
 import { clearToolOutputExpansions } from '@/store/tool-output-expansion'
 import { setToolViewMode } from '@/store/tool-view'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { CanonicalGroupHistory } from './canonical-group-history'
 import type { CanonicalGroupEvent } from './canonical-group-history'

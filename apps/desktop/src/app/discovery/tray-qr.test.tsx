@@ -1,9 +1,10 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { $trayCleared, $traySeen } from '@/store/notification-tray'
 import { $gatewayState } from '@/store/session'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { discoveryCopy } from './discovery-copy'
 import { NotificationBell } from './notification-tray'

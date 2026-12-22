@@ -1,14 +1,15 @@
-import type { CatalogKind } from './catalog-data'
-import { catalogSkillCopy } from './catalog-localization'
 import './catalog.css'
 
-import { type CSSProperties, memo, type ReactNode, useState } from 'react'
+import { type CSSProperties, memo, type ReactNode } from 'react'
 
 import { RowButton } from '@/components/ui/row-button'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
+import { CatalogCover, useWenjingCovers } from './catalog-cover'
+import type { CatalogKind } from './catalog-data'
 import { catalogAuthor, type CatalogEntry, catalogLabel } from './catalog-data'
+import { catalogSkillCopy } from './catalog-localization'
 import { CatalogDates, CatalogHeaderMeta, CatalogMetadata, CatalogRating } from './catalog-metadata'
 
 export function catalogIcon(category: string) {
@@ -33,22 +34,6 @@ export function catalogIcon(category: string) {
   }
 
   return icons[category] ?? 'extensions'
-}
-
-export function CatalogImage({ src, className }: { src: string; className?: string }) {
-  const [failed, setFailed] = useState(false)
-
-  return failed ? null : (
-    <img
-      alt=""
-      className={cn('block w-full object-contain', className)}
-      decoding="async"
-      loading="lazy"
-      onError={() => setFailed(true)}
-      referrerPolicy="no-referrer"
-      src={src}
-    />
-  )
 }
 
 // Shared classes, not per-card inline custom properties: identical declarations
@@ -80,9 +65,6 @@ interface CatalogCardProps {
 
 const isEditorialArt = (entry: CatalogEntry) => Boolean(entry.imageUrl?.includes('official-art'))
 
-/** Every card shows its artwork, the hero included (its slot is the right 42%, see catalog-discovery.css). */
-const showsCardImage = (entry: CatalogEntry) => Boolean(entry.imageUrl)
-
 function CatalogCardFooter({ entry, action, hero }: { entry: CatalogEntry; action: ReactNode; hero: boolean }) {
   return (
     <div className="catalog-card-footer">
@@ -97,6 +79,7 @@ function CatalogCardFooter({ entry, action, hero }: { entry: CatalogEntry; actio
 
 export const CatalogCard = memo(function CatalogCard({ kind = 'skills', entry, action, accentIndex, onOpen, onCategory, onTag, onSearch, variant = 'default', style }: CatalogCardProps) {
   const { locale } = useI18n()
+  const wenjing = useWenjingCovers()
   const copy = catalogSkillCopy(entry, kind, locale)
   return (
     <article
@@ -105,12 +88,12 @@ export const CatalogCard = memo(function CatalogCard({ kind = 'skills', entry, a
         CARD_ACCENTS[accentIndex % CARD_ACCENTS.length]
       )}
       data-catalog-card
-      data-catalog-editorial-art={(variant !== 'hero' && isEditorialArt(entry)) || undefined}
+      data-catalog-editorial-art={(!wenjing && variant !== 'hero' && isEditorialArt(entry)) || undefined}
       data-catalog-variant={variant}
       data-entry-id={entry.id}
       style={style}
     >
-      {showsCardImage(entry) && <CatalogImage className="catalog-card-image aspect-[2/1]" key={entry.imageUrl!} src={entry.imageUrl!} />}
+      <CatalogCover className="catalog-card-image aspect-[2/1]" entry={entry} wenjing={wenjing} />
       {variant !== 'default' && <div className="catalog-card-topline">
         <span className="min-w-0 truncate" title={catalogAuthor(entry) || undefined}>{catalogAuthor(entry)}</span>
         {/* z-10: this slot precedes the title button, whose card-wide ::after

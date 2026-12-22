@@ -36,8 +36,8 @@ describe('per-shell wording', () => {
     const classic = resolveTranslations('en', 'classic').connectorsPage
     const redesign = resolveTranslations('en', 'redesign').connectorsPage
 
-    expect(classic.dialog.disconnectBody).toBe('Hermes stops acting as this account. You can connect again at any time.')
-    expect(classic.accounts.removeBody).toBe('Hermes stops acting as this account. Your other accounts stay connected.')
+    expect(classic.dialog.disconnectBody).toBe('Mira stops acting as this account. You can connect again at any time.')
+    expect(classic.accounts.removeBody).toBe('Mira stops acting as this account. Your other accounts stay connected.')
     expect(redesign.dialog.disconnectBody).toMatch(/for all agents using the same Nous account/)
     expect(redesign.accounts.removeBody).toMatch(/for all agents using the same Nous account/)
     expect(TRANSLATIONS.en.cron.blueprints.scheduleIt).toBe('Schedule it')
@@ -70,6 +70,7 @@ describe('per-shell wording', () => {
   it('re-resolves the runtime translator when the shell flips', () => {
     providePortalPresentation(portal)
 
+    setRuntimeI18nLocale('en')
     expect(translateNow('sidebar.sessions')).toBe('Sessions')
     portal.set(true)
     expect(translateNow('sidebar.sessions')).toBe('Chats')

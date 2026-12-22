@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { type ComponentProps, useState } from 'react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -26,6 +26,7 @@ import { $notifications } from '@/store/notifications'
 import { $pluginInstallRequest, closePluginInstallRequest } from '@/store/plugin-install-request'
 import { $connection, $gatewayState } from '@/store/session'
 import { $shellChoice } from '@/store/shell-variant'
+import { renderInEnglish as render } from '@/test/render-in-english'
 
 import { PageSearchShell } from '../../page-search-shell'
 import { SettingsOwnerContext } from '../../settings/profile-scope'
@@ -1587,7 +1588,7 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
     $agentPluginsOwnerKey.set(undefined)
 
     return render(
-      <I18nProvider>
+      <I18nProvider configClient={null} initialLocale="en">
         <QueryClientProvider client={queryClient}>
           <MemoryRouter>
             <PluginsHarness {...props} />
@@ -1598,8 +1599,8 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
   }
 
   it.each([
-    { label: 'Portal Agent Settings', redesigned: true, agentLayout: true, installedOnly: true, restartBtn: 'Restart Hermes' },
-    { label: 'Portal Capabilities cards', redesigned: true, agentLayout: false, installedOnly: false, restartBtn: 'Restart Hermes' },
+    { label: 'Portal Agent Settings', redesigned: true, agentLayout: true, installedOnly: true, restartBtn: 'Restart Mira' },
+    { label: 'Portal Capabilities cards', redesigned: true, agentLayout: false, installedOnly: false, restartBtn: 'Restart Mira' },
     { label: 'Classic List detail', redesigned: false, agentLayout: false, installedOnly: false, restartBtn: 'Restart gateway' }
   ])(
     'surfaces restart-required badge and banner in $label, clears on toggle-off, and stays scoped to its profile',
@@ -1663,7 +1664,7 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
       $agentPluginsProfile.set('default')
       $agentPlugins.set([{ ...pluginRow, status: 'enabled' }])
       rendered.rerender(
-        <I18nProvider>
+        <I18nProvider configClient={null} initialLocale="en">
           <QueryClientProvider client={queryClient}>
             <MemoryRouter>
               <PluginsHarness
@@ -1683,7 +1684,7 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
       $agentPluginsProfile.set('workbot')
       $agentPlugins.set([{ ...pluginRow, status: 'enabled' }])
       rendered.rerender(
-        <I18nProvider>
+        <I18nProvider configClient={null} initialLocale="en">
           <QueryClientProvider client={queryClient}>
             <MemoryRouter>
               <PluginsHarness
@@ -1933,7 +1934,7 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
     $agentPluginsOwnerKey.set(ownerKey)
 
     const rendered = render(
-      <I18nProvider>
+      <I18nProvider configClient={null} initialLocale="en">
         <QueryClientProvider client={queryClient}>
           <MemoryRouter>
             <SettingsOwnerContext.Provider value={owner}>
@@ -1944,7 +1945,7 @@ describe('PluginsTab restart-required state (HADESK-215)', () => {
       </I18nProvider>
     )
 
-    await restartFromBanner(rendered.container, 'Restart Hermes')
+    await restartFromBanner(rendered.container, 'Restart Mira')
 
     expect(runGatewayRestart).toHaveBeenCalledWith(owner)
   })

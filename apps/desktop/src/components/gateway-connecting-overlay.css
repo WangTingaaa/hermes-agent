@@ -7,21 +7,34 @@
   text-align: center;
 }
 
+.portal-connecting-copy::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  border: 3px solid color-mix(in srgb, var(--theme-primary) 18%, transparent);
+  border-top-color: var(--theme-primary);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-connecting-copy::before {
+    animation: mira-connecting-spin 0.9s linear infinite;
+  }
+}
+
+@keyframes mira-connecting-spin {
+  to { transform: rotate(1turn); }
+}
+
 .portal-connecting-headline {
   margin: 0;
-  color: var(--portal-text-brand, var(--theme-primary));
-  font-family: var(--portal-font-display, 'Oswald', var(--dt-font-sans));
-  font-size: var(--portal-type-loading-headline-size, clamp(30px, 3.2vw, 34px));
-  font-weight: var(--portal-weight-display, 400);
-  letter-spacing: var(--portal-tracking-loading-headline, -1px);
-  line-height: 1.15;
+  color: var(--foreground);
+  font: 600 1rem/1.5 var(--dt-font-sans);
 }
 
 .portal-connecting-subtitle {
   margin: 0;
-  color: var(--portal-loading-subtitle, var(--muted-foreground));
-  font-family: var(--portal-font-body, 'Mona Sans', var(--dt-font-sans));
-  font-size: var(--portal-type-body-size, 0.875rem);
-  font-weight: var(--portal-weight-regular, 500);
-  line-height: 1.5;
+  color: var(--muted-foreground);
+  font: 400 0.875rem/1.5 var(--dt-font-sans);
 }

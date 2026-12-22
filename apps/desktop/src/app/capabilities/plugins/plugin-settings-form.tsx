@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { useI18n } from '@/i18n'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import type { PluginSettingField, PluginSettingFieldType } from '@/store/agent-plugins'
 
 // A plugin manifest's `config_schema` rendered as a form. Every non-secret
@@ -46,7 +46,7 @@ const COERCE: Record<Exclude<PluginSettingFieldType, 'secret'>, (raw: string, fi
   boolean: raw => raw === 'true',
   enum: (raw, field) => {
     if (!field.choices?.includes(raw)) {
-      throw new Error(`${field.label}: not one of ${field.choices?.join(', ') ?? ''}`)
+      throw new Error(runtimeTranslations().desktopUi.invalidChoice(field.label, field.choices?.join(', ') ?? ''))
     }
 
     return raw
@@ -55,7 +55,7 @@ const COERCE: Record<Exclude<PluginSettingFieldType, 'secret'>, (raw: string, fi
     const parsed: unknown = JSON.parse(raw || 'null')
 
     if (parsed === null || typeof parsed !== 'object') {
-      throw new Error(`${field.label}: expected a JSON list or object`)
+      throw new Error(runtimeTranslations().desktopUi.expectedJson(field.label))
     }
 
     return parsed
@@ -64,7 +64,7 @@ const COERCE: Record<Exclude<PluginSettingFieldType, 'secret'>, (raw: string, fi
     const n = Number(raw)
 
     if (raw.trim() === '' || Number.isNaN(n)) {
-      throw new Error(`${field.label}: expected a number`)
+      throw new Error(runtimeTranslations().desktopUi.expectedNumber(field.label))
     }
 
     return n
