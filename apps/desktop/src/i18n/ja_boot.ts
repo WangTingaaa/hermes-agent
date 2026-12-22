@@ -4,6 +4,8 @@ import type { TranslationOverrides } from './define-locale'
 export const jaBoot = {
   boot: {
     ready: 'Mira Desktop の準備ができました',
+    loadingDesktopHeadline: 'デスクトップアプリを読み込み中…',
+    loadingSubtitle: 'エージェントの準備ができ次第、ここに表示されます。少し時間がかかることがあります。',
     desktopBootFailedWithMessage: message => `デスクトップの起動に失敗しました: ${message}`,
     steps: {
       connectingGateway: 'ライブデスクトップゲートウェイに接続中',
@@ -12,6 +14,15 @@ export const jaBoot = {
       retryingRemoteBackend: 'リモート Mira バックエンドに再接続中…',
       startingDesktopConnection: 'デスクトップ接続を開始中',
       startingHermesDesktop: 'Mira Desktop を起動中…'
+    },
+    // Webapp の起動時テキスト：ブラウザータブはデスクトップアプリを名乗らない（lib/boot-copy）。
+    webapp: {
+      ready: 'Hermes の準備ができました',
+      loadingHeadline: 'Web アプリを読み込み中…',
+      steps: {
+        startingConnection: '接続を開始中',
+        startingHermes: 'Hermes を起動中…'
+      }
     },
     errors: {
       backgroundExited: 'Mira バックグラウンドプロセスが終了しました。',

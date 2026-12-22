@@ -9,7 +9,8 @@ export const enGatewayHost: GatewayHostTranslations = {
     'The Webapp always runs on the Mira host that serves it. The saved connections below are this machine\'s list, shared with the Mira Desktop app; other gateways are reached through this host.',
   webappOauthPaste: {
     title: 'Finish signing in',
-    description: 'If the sign-in tab ended on an address that would not load (this browser is not on the gateway\'s machine), paste that address here.',
+    description:
+      'If the sign-in tab ended on an address that would not load (this browser is not on the gateway\'s machine), paste that address here.',
     placeholder: 'http://127.0.0.1:…/webapp/gateway-connections/oauth/callback?…',
     finish: 'Finish',
     failed: 'Could not finish signing in'
@@ -54,6 +55,23 @@ export const enGatewayHost: GatewayHostTranslations = {
     noLan: 'This computer has no network address other devices can reach.',
     modePublic: 'My own URL',
     modePublicDetail: port =>
-      `An HTTPS address you already run, such as Tailscale Serve or a tunnel, forwarding to http://127.0.0.1:${port}.`
+      `An HTTPS address you already run, such as Tailscale Serve or a tunnel, forwarding to http://127.0.0.1:${port}.`,
+    multiAccount: providers =>
+      `Sign-in through ${providers} can let in more than one account. Everyone who signs in acts as you, with the same chats, memory, agent and terminal. Give each person their own profile or Mira instance.`,
+    multiAccountDocs: 'One owner per Mira'
+  },
+  userDevice: {
+    section: 'This computer',
+    title: 'Remote execution',
+    description:
+      'Let remote and Cloud agents run commands, edit files, and use apps on this computer, through the same command approvals as anywhere else.',
+    overviewDescription: 'Run commands, edit files and use apps on this computer',
+    status: (os, shell) => `${os} · ${shell}`,
+    noGitBash:
+      'Git for Windows is needed to run commands here. Install it from git-scm.com, then restart Mira.',
+    computerUseOn: 'Computer use available',
+    computerUseOff: 'Computer use unavailable',
+    failed: 'Could not change this setting',
+    notAsked: 'Not asked yet: Mira asks the first time this agent reaches for this computer.'
   }
 }

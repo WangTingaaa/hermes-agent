@@ -1,6 +1,6 @@
 import type { BackupTransferTranslations } from './types_backup_transfer'
 
-export const zhBackupTransfer: BackupTransferTranslations = {
+export const zhBackupTransfer: Partial<BackupTransferTranslations> = {
   intro: '将此智能体备份到文件，或迁移到 Mira Cloud 上的智能体。',
   backupCommand: '备份此智能体',
   transferCommand: '迁移到 Mira Cloud',
@@ -27,26 +27,15 @@ export const zhBackupTransfer: BackupTransferTranslations = {
   openPortal: '打开管理门户',
   newAgentTitle: '新建云端智能体',
   newAgentHelp: '请先前往 Nous Portal 创建智能体，然后返回这里。',
-  confirmTitle: agent => `要用此智能体替换「${agent}」吗？`,
-  replacesTitle: '云端智能体上将被替换的内容',
-  replaces: ['记忆', '角色设定', '技能', '会话', '定时任务', '设置', 'API 密钥和登录信息'],
-  keepsTitle: '云端智能体将保留',
-  keeps: ['Nous Portal 登录状态', '模型和提供商', 'Mira Cloud 工具', '调度器设置'],
   botNote: agent =>
     `Telegram、Discord 等消息机器人迁移到「${agent}」后默认关闭，本机将继续回复。准备就绪后，可在消息平台页切换。`,
-  undoNote: agent => `迁移前会先备份「${agent}」，以便撤销。`,
-  acknowledge: agent => `我已了解此操作会替换「${agent}」`,
-  replace: agent => `替换「${agent}」`,
   cancel: '取消',
   stepBackup: '正在备份此智能体',
   stepUpload: '正在上传',
   stepRestore: agent => `正在「${agent}」上恢复备份`,
   doneTitle: '迁移完成',
-  doneHelp: agent => `「${agent}」已替换为此智能体。`,
   botsOff: (bots, agent) =>
     `${bots} 已迁移到「${agent}」，目前处于关闭状态。准备切换时，请在消息平台页关闭本机机器人，并在云端启用。`,
-  gatewayDown: agent =>
-    `文件已送达，但「${agent}」未重新启动，机器人和定时任务暂未运行。请在 Mira Cloud 管理门户重启，或在云端设备上运行 hermes gateway start。`,
   undo: '撤销迁移',
   undoing: '正在撤销…',
   openAgent: '打开智能体',

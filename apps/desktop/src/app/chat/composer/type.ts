@@ -12,6 +12,7 @@ export interface ContextMenuItemProps {
 }
 
 export interface ContextMenuProps {
+  sessionKey?: null | string
   onInsertText: (text: string) => void
   onGenerateFile?: () => Promise<void> | void
   onOpenUrlDialog: () => void

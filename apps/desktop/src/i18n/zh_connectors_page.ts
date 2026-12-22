@@ -28,12 +28,9 @@ export const zhConnectorsPage: Translations['connectorsPage'] = {
 
   card: {
     kindManaged: '托管',
-    kindCatalog: 'MCP · 目录',
     kindCustom: 'MCP · 自定义',
     kindPlugin: (plugin: string) => `MCP · 插件 ${plugin}`,
     inCatalog: '来自 Mira 目录',
-    hostedTwin: '有托管版本可用',
-    alsoLocal: '也可在此设备上运行',
     open: (name: string) => `打开 ${name}`,
     turnServerOn: (name: string) => `启用 ${name}`,
     turnServerOff: (name: string) => `停用 ${name}`,
@@ -62,7 +59,6 @@ export const zhConnectorsPage: Translations['connectorsPage'] = {
     verb: {
       authenticate: '认证',
       connect: '连接',
-      install: '安装',
       openLogs: '打开日志',
       reconnect: '重新连接',
       stopWaiting: '停止等待',
@@ -142,11 +138,6 @@ export const zhConnectorsPage: Translations['connectorsPage'] = {
     removeServerTitle: (name: string) => `移除 ${name}？`,
     removeServerBody: '从此计算机的 mcp.json 中移除此条目，其他内容不会被删除。',
     appSwitch: (name: string) => `Mira 可以使用 ${name}`,
-    waysTitle: (name: string) => `${name} 的运行位置`,
-    wayNotConnected: (name: string) => `尚未连接，请在浏览器中登录 ${name}。`,
-    wayHosted: '托管',
-    bothOn: (name: string) => `两者均已开启，Mira 会看到两份 ${name} 工具。`,
-    turnOffLocal: '停用本地服务器',
     providedByPlugin: (plugin: string) => `由插件 ${plugin} 提供`,
     openPlugins: '打开插件选项卡',
     // Verbatim, by decision of the design of record.
@@ -166,7 +157,6 @@ export const zhConnectorsPage: Translations['connectorsPage'] = {
 
   tools: {
     title: '工具',
-    notInstalledBody: '在此设备上安装后即可查看它提供的工具。',
     summaryTitle: (name: string) => `Mira 可以通过 ${name} 做什么`,
     summaryPreviewTitle: (name: string) => `连接后 Mira 可以通过 ${name} 做什么`,
     summaryCount: (count: number) => `${count} 个工具`,

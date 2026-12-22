@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 // #101683 pipeline invariant: a typed non-previewable normalization result
@@ -18,7 +19,7 @@ vi.mock('@/lib/desktop-fs', () => ({
 }))
 
 import { readDesktopFileDataUrl } from './desktop-fs'
-import { normalizeOrLocalPreviewTarget, remoteHtmlPreviewDocument } from './local-preview'
+import { normalizeOrLocalPreviewTarget, decodeRemoteHtml } from './local-preview'
 
 const previousDesktop = window.hermesDesktop
 
@@ -47,7 +48,7 @@ describe('normalizeOrLocalPreviewTarget non-previewable results', () => {
     vi.mocked(readDesktopFileDataUrl).mockResolvedValueOnce(dataUrl)
     const target = await normalizeOrLocalPreviewTarget(path)
     expect(target).toMatchObject({ path, previewKind: 'html', dataUrl })
-    expect(remoteHtmlPreviewDocument(target!.dataUrl!)).toContain(html)
+    expect(decodeRemoteHtml(target!.dataUrl!)).toContain(html)
   })
 
   it('returns null for a directory in local mode instead of fabricating a text tab', async () => {

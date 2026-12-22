@@ -1,13 +1,14 @@
+import type { CatalogKind } from './catalog-data'
+import { catalogSkillCopy } from './catalog-localization'
 import './catalog.css'
 
-import { type CSSProperties, type ReactNode, useState } from 'react'
+import { type CSSProperties, memo, type ReactNode, useState } from 'react'
 
 import { RowButton } from '@/components/ui/row-button'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 
-import { type CatalogEntry, type CatalogKind, catalogLabel } from './catalog-data'
-import { catalogSkillCopy } from './catalog-localization'
+import { catalogAuthor, type CatalogEntry, catalogLabel } from './catalog-data'
 import { CatalogDates, CatalogHeaderMeta, CatalogMetadata, CatalogRating } from './catalog-metadata'
 
 export function catalogIcon(category: string) {
@@ -65,7 +66,7 @@ const CARD_ACCENTS = [
 export type CatalogCardVariant = 'default' | 'hero' | 'showcase' | 'compact' | 'horizontal'
 
 interface CatalogCardProps {
-  kind: CatalogKind
+  kind?: CatalogKind
   variant?: CatalogCardVariant
   entry: CatalogEntry
   action: ReactNode
@@ -94,10 +95,9 @@ function CatalogCardFooter({ entry, action, hero }: { entry: CatalogEntry; actio
   )
 }
 
-export function CatalogCard({ kind, entry, action, accentIndex, onOpen, onCategory, onTag, onSearch, variant = 'default', style }: CatalogCardProps) {
+export const CatalogCard = memo(function CatalogCard({ kind = 'skills', entry, action, accentIndex, onOpen, onCategory, onTag, onSearch, variant = 'default', style }: CatalogCardProps) {
   const { locale } = useI18n()
   const copy = catalogSkillCopy(entry, kind, locale)
-
   return (
     <article
       className={cn(
@@ -112,7 +112,7 @@ export function CatalogCard({ kind, entry, action, accentIndex, onOpen, onCatego
     >
       {showsCardImage(entry) && <CatalogImage className="catalog-card-image aspect-[2/1]" key={entry.imageUrl!} src={entry.imageUrl!} />}
       {variant !== 'default' && <div className="catalog-card-topline">
-        <span className="min-w-0 truncate" title={entry.author || catalogLabel(entry.source)}>{entry.author || catalogLabel(entry.source)}</span>
+        <span className="min-w-0 truncate" title={catalogAuthor(entry) || undefined}>{catalogAuthor(entry)}</span>
         {/* z-10: this slot precedes the title button, whose card-wide ::after
             would otherwise paint over it and swallow the click. */}
         {variant !== 'hero' && <span className="relative z-10 shrink-0">{action}</span>}
@@ -139,7 +139,7 @@ export function CatalogCard({ kind, entry, action, accentIndex, onOpen, onCatego
         {/* In a fixed-height grid cell the description is what gives way. */}
         <div className="flex min-h-0 min-w-0 flex-col gap-2">
           {variant === 'default' && <span className="flex w-full items-center gap-2 text-[length:var(--conversation-caption-font-size)] text-(--ui-text-tertiary)">
-            <span className="min-w-0 flex-1 truncate">{entry.author || catalogLabel(entry.source)}</span>
+            <span className="min-w-0 flex-1 truncate">{catalogAuthor(entry)}</span>
             <CatalogHeaderMeta entry={entry} />
             <CatalogRating entry={entry} />
           </span>}
@@ -148,19 +148,27 @@ export function CatalogCard({ kind, entry, action, accentIndex, onOpen, onCatego
           </span>
         </div>
       </div>
-      {variant === 'default' && <div className="catalog-card-metadata px-3 pb-3 [&_button]:relative">
-        <CatalogMetadata
-          entry={entry}
-          onCategory={onCategory}
-          onOpen={() => onOpen(entry)}
-          onSearch={onSearch}
-          onTag={onTag}
-        />
-      </div>}
+      {variant === 'default' && (
+        // Chips and dates share one footer that sits on the card's floor, so every card in a row
+        // aligns its metadata even when the entry has no dates to show.
+        <div className="catalog-card-footer-block mt-auto">
+          <div className="catalog-card-metadata px-3 pb-3 [&_button]:relative">
+            <CatalogMetadata
+              entry={entry}
+              onCategory={onCategory}
+              onOpen={() => onOpen(entry)}
+              onSearch={onSearch}
+              onTag={onTag}
+            />
+          </div>
+          {entry.addedAt || (entry.updatedAt && entry.updatedAt !== entry.addedAt) ? (
+            <div className="catalog-card-dates px-3 pb-3">
+              <CatalogDates entry={entry} />
+            </div>
+          ) : null}
+        </div>
+      )}
       {variant !== 'default' && <CatalogCardFooter action={action} entry={entry} hero={variant === 'hero'} />}
-      {variant === 'default' && <div className="catalog-card-dates mt-auto px-3 pb-3">
-        <CatalogDates entry={entry} />
-      </div>}
     </article>
   )
-}
+})

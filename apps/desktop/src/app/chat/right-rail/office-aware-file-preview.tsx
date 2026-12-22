@@ -4,9 +4,9 @@ import { $connection } from '@/store/session'
 
 import { OfficePreview } from './office-preview'
 import { filePathForTarget, LocalFilePreview } from './preview-file'
-import type { LocalFilePreviewProps } from './type'
+import type { ComponentProps } from 'react'
 
-export function OfficeAwareFilePreview(props: LocalFilePreviewProps) {
+export function OfficeAwareFilePreview(props: ComponentProps<typeof LocalFilePreview>) {
   const connection = useStore($connection)
   const filePath = filePathForTarget(props.target)
   if (/\.(pptx?|docx?|xlsx?)$/i.test(filePath)) {

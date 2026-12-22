@@ -9,7 +9,8 @@ export const deGatewayHost: GatewayHostTranslations = {
     'Die Webapp läuft immer auf dem Mira-Host, der sie bereitstellt. Die gespeicherten Verbindungen unten sind die Liste dieses Rechners, geteilt mit der Mira-Desktop-App; andere Gateways werden über diesen Host erreicht.',
   webappOauthPaste: {
     title: 'Anmeldung abschließen',
-    description: 'Wenn der Anmelde-Tab auf einer Adresse endete, die nicht lädt (dieser Browser läuft nicht auf dem Rechner des Gateways), füge diese Adresse hier ein.',
+    description:
+      'Wenn der Anmelde-Tab auf einer Adresse endete, die nicht lädt (dieser Browser läuft nicht auf dem Rechner des Gateways), füge diese Adresse hier ein.',
     placeholder: 'http://127.0.0.1:…/webapp/gateway-connections/oauth/callback?…',
     finish: 'Abschließen',
     failed: 'Anmeldung konnte nicht abgeschlossen werden'
@@ -34,8 +35,10 @@ export const deGatewayHost: GatewayHostTranslations = {
     pendingOn: 'Gespeichert. Das Gateway stellt die Web-App nach seinem Neustart bereit.',
     pendingOff: 'Ausgeschaltet, aber das Gateway stellt die Web-App bis zu seinem Neustart weiter bereit.',
     unavailableDetail: reason => `Das Gateway konnte die Web-App nicht bereitstellen: ${reason}`,
-    restartBusy: 'Gespeichert. Ein Chat läuft, deshalb wurde das Gateway nicht neu gestartet. Wähle „Gateway neu starten“, sobald er beendet ist.',
-    restartFailed: 'Gespeichert, aber das Gateway konnte nicht neu starten. Wähle „Gateway neu starten“, um es erneut zu versuchen.',
+    restartBusy:
+      'Gespeichert. Ein Chat läuft, deshalb wurde das Gateway nicht neu gestartet. Wähle „Gateway neu starten“, sobald er beendet ist.',
+    restartFailed:
+      'Gespeichert, aber das Gateway konnte nicht neu starten. Wähle „Gateway neu starten“, um es erneut zu versuchen.',
     restartFailedBecause: reason => `Das Gateway konnte nicht neu starten: ${reason}`,
     startTimedOut: 'Das Gateway hat die Web-App nicht innerhalb von 90 Sekunden bereitgestellt.',
     stopTimedOut: 'Das Gateway hat die Bereitstellung der Web-App nicht innerhalb von 90 Sekunden beendet.',
@@ -56,6 +59,23 @@ export const deGatewayHost: GatewayHostTranslations = {
     noLan: 'Dieser Computer hat keine Netzwerkadresse, die andere Geräte erreichen können.',
     modePublic: 'Eigene URL',
     modePublicDetail: port =>
-      `Eine HTTPS-Adresse, die du bereits betreibst, etwa Tailscale Serve oder ein Tunnel, die an http://127.0.0.1:${port} weiterleitet.`
+      `Eine HTTPS-Adresse, die du bereits betreibst, etwa Tailscale Serve oder ein Tunnel, die an http://127.0.0.1:${port} weiterleitet.`,
+    multiAccount: providers =>
+      `Die Anmeldung über ${providers} kann mehr als ein Konto zulassen. Wer sich anmeldet, handelt als du, mit denselben Chats, demselben Gedächtnis, demselben Agenten und demselben Terminal. Gib jeder Person ein eigenes Profil oder eine eigene Mira-Instanz.`,
+    multiAccountDocs: 'Ein Besitzer pro Mira'
+  },
+  userDevice: {
+    section: 'Dein Computer',
+    title: 'Ausführung auf diesem Computer',
+    description:
+      'Dieser Agent läuft auf einem anderen Rechner und darf Befehle ausführen, Dateien lesen und bearbeiten und Apps auf diesem Computer nutzen. Jeder Agent hat seine eigene Einstellung. Die Befehlsfreigaben von Mira gelten weiterhin.',
+    overviewDescription: 'Befehle ausführen, Dateien bearbeiten und Apps auf diesem Computer nutzen',
+    status: (os, shell) => `${os} · ${shell}`,
+    noGitBash:
+      'Zum Ausführen von Befehlen wird Git for Windows benötigt. Installiere es von git-scm.com und starte Mira neu.',
+    computerUseOn: 'Computersteuerung ist verfügbar.',
+    computerUseOff: 'Computersteuerung ist auf diesem Computer nicht installiert.',
+    failed: 'Einstellung konnte nicht geändert werden',
+    notAsked: 'Noch nicht gefragt: Mira fragt, wenn dieser Agent zum ersten Mal auf diesen Computer zugreift.'
   }
 }

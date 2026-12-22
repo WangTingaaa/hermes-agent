@@ -49,8 +49,6 @@ export const zhSourceUpdates = {
     },
     card: {
       inCatalog: '来自 Mira 目录',
-      hostedTwin: '有托管版本可用',
-      alsoLocal: '也可在此设备上运行',
       state: {
         couldNotConnect: '无法连接',
         offByYourOrganisation: '已被组织停用',
@@ -99,7 +97,6 @@ export const zhSourceUpdates = {
     dialog: {
       disconnectBody: 'Mira 将停止使用此账户，你可以随时重新连接。',
       removeServerBody: '从此计算机的 mcp.json 中移除此条目，其他内容不会被删除。',
-      turnOffLocal: '停用本地服务器',
       openPlugins: '打开插件选项卡',
       nousLine: 'Nous 应用跟随账户，不随配置档切换。',
       rulesReadOnly: '暂时无法更改规则。',
@@ -111,7 +108,6 @@ export const zhSourceUpdates = {
       advancedHint: 'mcp.json 条目和日志'
     },
     tools: {
-      notInstalledBody: '在此设备上安装后即可查看它提供的工具。',
       allToolsSwitch: '启用或停用全部工具',
       staleSignIn: '登录以读取最新工具列表。',
       quickNoDestructive: '停用破坏性工具',

@@ -39,8 +39,10 @@ def is_malformed_db_error(exc: BaseException) -> bool:
 
 # Lock contention by result code. SQLite keeps SQLITE_BUSY when FTS5's xConnect loses the race
 # on its %_config read but replaces the text with "vtable constructor failed: messages_fts",
-# so a phrase match read a busy store as a hard failure.
-_SQLITE_LOCK_CODES = (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+# so a phrase match read a busy store as a hard failure. SQLITE_SCHEMA arrives under the same text when a
+# sibling's DDL commits during that nested read (first open/migration of a shared store) and sqlite3_prepare's
+# single schema retry is spent; the store is healthy and a rerun succeeds, so it waits like a lock.
+_SQLITE_LOCK_CODES = (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_SCHEMA)
 
 
 def _sqlite_primary_code(exc_or_str) -> int | None:
@@ -50,7 +52,7 @@ def _sqlite_primary_code(exc_or_str) -> int | None:
 
 
 def is_sqlite_lock_error(exc_or_str) -> bool:
-    """SQLITE_BUSY / SQLITE_LOCKED: wait and retry, never treat as damage. A known result code
+    """SQLITE_BUSY / SQLITE_LOCKED / SQLITE_SCHEMA: wait and retry, never treat as damage. A known result code
     decides; only without one (our own re-raised messages, RPC-wrapped strings) does the text."""
     code = _sqlite_primary_code(exc_or_str)
     if code is not None:
@@ -79,17 +81,19 @@ def is_lock_contention(exc_or_str) -> bool:
 # "Filesystem cannot accept another write" substrings (OSError, sqlite3, wrapped RPC strings).
 _DISK_FULL_MARKERS = (
     "no space left on device", "not enough space", "database or disk is full",  # SQLITE_FULL
-    "disk full", "full disk", "enospc",
+    "disk full", "full disk", "enospc", "disk quota exceeded",  # EDQUOT: the user's share is full
 )
+# EDQUOT: a quota is a full disk for this user (absent on Windows).
+_DISK_FULL_ERRNOS = frozenset({errno.ENOSPC, getattr(errno, "EDQUOT", errno.ENOSPC)})
 
 
 def is_disk_full_error(exc: BaseException | str | None) -> bool:
-    """Disk-full / ENOSPC: the contract's DiskFull, OSError(ENOSPC), SQLITE_FULL, or matching strings."""
+    """Disk-full / ENOSPC / EDQUOT: the contract's DiskFull, OSError(ENOSPC/EDQUOT), SQLITE_FULL, or matching strings."""
     if exc is None:
         return False
     if isinstance(exc, DiskFull):
         return True
-    if isinstance(exc, OSError) and getattr(exc, "errno", None) == errno.ENOSPC:
+    if isinstance(exc, OSError) and getattr(exc, "errno", None) in _DISK_FULL_ERRNOS:
         return True
     lowered = (exc if isinstance(exc, str) else str(exc)).lower()
     return any(marker in lowered for marker in _DISK_FULL_MARKERS)

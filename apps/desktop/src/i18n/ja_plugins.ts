@@ -17,6 +17,7 @@ export const jaPluginSettings = {
   plugins: {
     openFolder: 'デスクトッププラグインフォルダーを開く',
     installModal: {
+      runInBackground: 'バックグラウンドで実行',
       installUncertain:
         'Mira はインストール結果の待機を終了しましたが、プラグインのインストールはまだ進行中の可能性があります。この画面を閉じ、再インストールする前にプラグイン一覧を再スキャンしてください。',
       installFromGit: 'Git からインストール',
@@ -55,7 +56,18 @@ export const jaPluginSettings = {
 
 /** Japanese copy for the Capabilities ▸ Plugins tab: the page blurb and a plugin's folder access. */
 export const jaPluginsTab = {
-  pageBlurb: 'プラグインはこのアプリ、エージェント、または両方を拡張できます。それぞれに独立したスイッチがあります。',
+  capabilitiesTitle: 'ホストの権限',
+  pinInspectionFailed: (pin, reason) => `コミット ${pin} を検査できませんでした: ${reason}`,
+  pinInspectionMismatch: pin => `コミット ${pin} は未検査です。インストール前に再確認してください。`,
+  pageBlurb:
+    'プラグインはこのアプリ、エージェント、または両方を拡張できます。それぞれに独立したスイッチがあります。',
+  restartRequired: '再起動が必要',
+  restartRequiredTip: 'このプラグインを有効にするには Mira を再起動してください。',
+  restartRequiredToast: (name: string) => `${name} をオンにしました。反映するには Mira を再起動してください。`,
+  restartRequiredBanner: (count: number, names: string) =>
+    count === 1
+      ? `${names} を反映するには Mira の再起動が必要です。`
+      : `${count} 個のプラグインを反映するには Mira の再起動が必要です：${names}。`,
   folderAccess: {
     title: 'フォルダーへのアクセス',
     hint: (name: string) =>
