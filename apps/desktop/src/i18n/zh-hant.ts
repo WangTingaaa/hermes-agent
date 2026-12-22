@@ -223,6 +223,12 @@ export const zhHantOverrides = {
         `Mira Agent 有可用更新：${current || '目前版本'} → ${target || '最新版本'}`,
       runtimeUpdating: (target, progress) => `正在更新至 Mira Agent ${target || '最新版本'}（${progress || 0}%）`,
       runtimeReleaseNotes: {
+        '1.0.6': [
+          '在聊天中查看每項工作的狀態，展開即可查看工具呼叫。',
+          '聊天卡片支援直接連接服務和安裝擴充功能。',
+          '修正壓縮對話或重新連線時目標編輯器關閉、草稿遺失的問題。',
+          '修正工作區路徑以 ~ 開頭時無法在聊天中預覽檔案的問題。'
+        ],
         '0.21.5': [
           '可將所有設定檔備份到單一檔案，也可將智慧體移轉到 Mira Cloud。移轉前可查看將被取代的內容，移轉後可復原。',
           '外掛頁面支援一鍵更新和自動更新，並會標出需要個別審核的外掛。',
@@ -363,7 +369,7 @@ export const zhHantOverrides = {
     toolsKeys: '讓你的智能體使用外部工具（例如網頁搜尋或語音）的金鑰。',
     mainModel: '新對話開始使用的模型，以及它的思考強度。',
     behavior: '你的智能體如何與你交流，以及在對話中顯示什麼。',
-    projectsDiscovery: '你的智能體在這台電腦上的工作位置，以及 Hermes 檢查哪些資料夾來尋找專案。'
+    projectsDiscovery: '你的智能體在這台電腦上的工作位置，以及 Mira 檢查哪些資料夾來尋找專案。'
   },
   freeTier: {
     offer: {

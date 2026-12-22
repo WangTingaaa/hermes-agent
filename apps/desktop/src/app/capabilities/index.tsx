@@ -620,11 +620,11 @@ function capabilitiesShellMeta({
   }
 
   return {
-    // Hermes Market's category page draws the HADESK-387 breadcrumb/H1 itself, like Connections'
+    // Mira Market's category page draws the HADESK-387 breadcrumb/H1 itself, like Connections'
     // category page; the shell hides its header and tabs while it is open.
     hideHeader: catalogDrilldown,
     pageDescription: presentation.pageTitle && !catalogDrilldown ? description : undefined,
-    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'Hermes Market' : undefined,
+    pageTitle: presentation.pageTitle && !catalogDrilldown ? 'Mira Market' : undefined,
     tabs
   }
 }

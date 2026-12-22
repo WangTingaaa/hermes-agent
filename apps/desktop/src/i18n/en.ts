@@ -443,7 +443,7 @@ export const en: Translations = {
     },
     configIssues: {
       title: 'Problems in config.yaml',
-      message: count => `Hermes found ${count} problem${count === 1 ? '' : 's'} in config.yaml. Those settings may be ignored until they are fixed.`
+      message: count => `Mira found ${count} problem${count === 1 ? '' : 's'} in config.yaml. Those settings may be ignored until they are fixed.`
     },
     errors: {
       elevenLabsNeedsKey: 'Voice input needs an ElevenLabs key. Add one in Settings → Keys.',
@@ -505,7 +505,7 @@ export const en: Translations = {
       ackDefault: 'One moment.',
       ackSteer: 'Got it, adding that.',
       ackWeb: 'Checking that now.',
-      promptApproval: what => `Hermes wants to ${what}. Should it go ahead? Say yes or no.`,
+      promptApproval: what => `Mira wants to ${what}. Should it go ahead? Say yes or no.`,
       promptChoices: list => `Your options: ${list}.`,
       fullAnswerInChat: 'The full answer is in the chat.',
       progressCode: 'Still on it, working through the details now.',
@@ -985,7 +985,7 @@ export const en: Translations = {
       keepSecretPlaceholder: 'Leave blank to keep',
       editOutdated: 'This item changed. Close and reopen it to edit the latest version.',
       editUnsupported:
-        'This Hermes version can’t edit saved items yet. Update Hermes, or delete this item and add it again.',
+        'This Mira version can’t edit saved items yet. Update Mira, or delete this item and add it again.',
       otpField: 'Authenticator key',
       otpPlaceholder: 'Base32 secret or otpauth:// link',
       otpHint:
@@ -1303,6 +1303,12 @@ export const en: Translations = {
         `A Mira Agent update is available: ${current || 'current'} → ${target || 'latest'}`,
       runtimeUpdating: (target, progress) => `Updating to Mira Agent ${target || 'latest'} (${progress || 0}%)`,
       runtimeReleaseNotes: {
+        '1.0.6': [
+          'See the status of each chat task and expand it to review tool calls.',
+          'Connect services and install extensions directly from chat cards.',
+          'Goal editors stay open and keep drafts when chats are compressed or reconnected.',
+          'Inline file previews now work for workspace paths starting with ~.'
+        ],
         '0.21.5': [
           'Back up all profiles to a file or transfer an agent to Mira Cloud. Review what will be replaced before transfer and undo it if needed.',
           'Update installed plugins together or enable automatic updates. Updates that need review are flagged separately.',
@@ -1450,8 +1456,8 @@ export const en: Translations = {
       active: 'Shortcut is active.',
       takenBy: 'Another app already uses this shortcut — pick a different one.',
       invalidShortcut: 'Not a valid shortcut. Include at least one modifier key.',
-      ask: 'Ask Hermes…',
-      disconnected: 'Not connected — open Hermes to reconnect',
+      ask: 'Ask Mira…',
+      disconnected: 'Not connected — open Mira to reconnect',
       sendTo: 'Send to',
       targetSession: 'Target chat',
       currentChat: 'Current chat',
@@ -1466,8 +1472,8 @@ export const en: Translations = {
       windowRemove: 'Remove window',
       windowCaptureFailed: 'That window is closed or could not be captured. Nothing was attached.',
       windowExpired: 'That window list is out of date. Search again.',
-      windowPermission: 'Allow Screen Recording for Hermes to capture another app’s window.',
-      windowOwnerUnavailable: 'Hermes can’t verify which app owns these windows. Try a window from another app.',
+      windowPermission: 'Allow Screen Recording for Mira to capture another app’s window.',
+      windowOwnerUnavailable: 'Mira can’t verify which app owns these windows. Try a window from another app.',
       windowX11FrameUnavailable: 'Cannot verify X11 window frames. Use a window manager that gives each window its own frame, or send text only.',
       windowX11Unavailable: 'Cannot list windows. Check that X11 or XWayland is running and xprop and xwininfo are installed.',
       windowListFailed: 'Could not list open windows.',
@@ -1708,7 +1714,7 @@ export const en: Translations = {
       empty: 'Nothing configured in this category yet.',
       customTitle: 'Custom Keys',
       customHint:
-        'Environment variables in .env that Hermes doesn\'t define itself. Use them for skills, scripts, MCP servers or your own tools.',
+        'Environment variables in .env that Mira doesn\'t define itself. Use them for skills, scripts, MCP servers or your own tools.',
       addCustomKey: 'Add a custom key',
       customKeyName: 'Variable name',
       customKeyNamePlaceholder: 'e.g. MY_SERVICE_API_KEY',
@@ -2101,7 +2107,7 @@ export const en: Translations = {
       signOutLocal: 'Sign out on this device',
       disconnectAccount: 'Disconnect account',
       signOutConfirm: 'Other devices signed in to this account stay connected.',
-      disconnectConfirm: 'This revokes Hermes\' access with the provider and removes credentials on this device.',
+      disconnectConfirm: 'This revokes Mira\' access with the provider and removes credentials on this device.',
       failedRemove: provider => `Could not remove ${provider}`,
       noProviderKeys: 'No provider API keys available.',
       searchKeys: 'Search providers…',
@@ -2247,9 +2253,9 @@ export const en: Translations = {
       },
       browserRealProfile: {
         unavailable:
-          'Not available: the machine running Hermes has no Chrome, Edge, Brave or Chromium set as its default browser, so there is no profile to copy. Cloud agents never have one.',
+          'Not available: the machine running Mira has no Chrome, Edge, Brave or Chromium set as its default browser, so there is no profile to copy. Cloud agents never have one.',
         unavailableNoProfile:
-          'Not available yet: the default browser on the machine running Hermes has never been opened, so it has no profile to copy. Open it once to create one, then come back.',
+          'Not available yet: the default browser on the machine running Mira has never been opened, so it has no profile to copy. Open it once to create one, then come back.',
         label: 'Use My Real Browser Profile',
         description:
           "Copies your default browser's logins and cookies into a managed snapshot the agent browses with, and signs the in-app Browser tab in with them too. Your live profile is never opened directly. Applies to new sessions.",
@@ -2387,12 +2393,12 @@ export const en: Translations = {
       loadFailed: 'Could not load agent plugins',
       toggleFailed: (name: string) => `Could not toggle ${name}`,
       restartRequired: 'Restart required',
-      restartRequiredTip: 'Restart Hermes for this plugin to take effect.',
-      restartRequiredToast: (name: string) => `${name} is on. Restart Hermes for it to take effect.`,
+      restartRequiredTip: 'Restart Mira for this plugin to take effect.',
+      restartRequiredToast: (name: string) => `${name} is on. Restart Mira for it to take effect.`,
       restartRequiredBanner: (count: number, names: string) =>
         count === 1
-          ? `${names} needs a Hermes restart to take effect.`
-          : `${count} plugins need a Hermes restart to take effect: ${names}.`,
+          ? `${names} needs a Mira restart to take effect.`
+          : `${count} plugins need a Mira restart to take effect: ${names}.`,
       toolsetOn: (name: string, profile: string) => `${name} agent tools enabled for ${profile}`,
       toolsetOff: (name: string, profile: string) => `${name} agent tools disabled for ${profile}`,
       toolsetToggleFailed: (name: string) =>
@@ -2780,7 +2786,7 @@ export const en: Translations = {
       debugShareReference: 'Reference ID',
       debugShareFailed: 'Debug share failed',
       debugShareBackendTooOld:
-        'Not sent: the Hermes this app is connected to is too old for private debug sharing. Update Hermes where it runs, then try again.',
+        'Not sent: the Mira this app is connected to is too old for private debug sharing. Update Mira where it runs, then try again.',
       copyLink: 'Copy link',
       linkCopied: 'Link copied',
       copyId: 'Copy ID',
@@ -2829,14 +2835,14 @@ export const en: Translations = {
       sectionTitle: 'Available to install',
       badges: { official: 'Official', verified: 'Verified' },
       notInstalled: 'Not installed',
-      intro: (name: string) => `${name} is a plugin from the Hermes catalog. Install turns it on, then you can enter its credentials here.`,
+      intro: (name: string) => `${name} is a plugin from the Mira catalog. Install turns it on, then you can enter its credentials here.`,
       disclosure: 'Disclosure:',
       install: 'Install',
       installing: 'Installing…',
       installed: (name: string) => `${name} installed`,
       installedDetail: 'Enter its credentials to connect it.',
       installFailed: (name: string) => `Could not install ${name}`,
-      lazyOff: 'Automatic plugin installs are off (security.allow_lazy_installs), so Hermes does not install it from here.',
+      lazyOff: 'Automatic plugin installs are off (security.allow_lazy_installs), so Mira does not install it from here.',
       runCommand: 'Install it from a terminal:',
     },
     search: 'Search messaging...',
@@ -2937,7 +2943,7 @@ export const en: Translations = {
       unlinkFailed: 'Couldn’t unlink that account',
       unlinkConfirmTitle: 'Unlink this account?',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} can no longer message Hermes on ${platform} until it links again.`,
+        `${account} can no longer message Mira on ${platform} until it links again.`,
       stepOpen: (platform: string) => `1. Scan the code with your phone, or open the bot in ${platform}.`,
       stepSend: '2. Send the bot this message from the account you want to link:',
       open: (platform: string) => `Open ${platform}`,
@@ -3821,9 +3827,9 @@ export const en: Translations = {
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngineAuto: 'Auto (best live voice with a key)',
     voiceEngineAutoPicked: name => `Auto — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice (full-duplex, delegates to Hermes)',
+    voiceEngineGrokLive: 'Grok Voice (full-duplex, delegates to Mira)',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: sign in or add an xAI API key',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (full-duplex, delegates to Hermes)',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime (full-duplex, delegates to Mira)',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: add an ElevenLabs API key',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -3998,13 +4004,13 @@ export const en: Translations = {
     snippetsDesc: 'Pick a starter prompt to drop into the composer.',
     dropFiles: 'Drop files to attach',
     dropSession: 'Drop to link this chat',
-    messageHermes: 'Message Hermes',
+    messageHermes: 'Message Mira',
     portalPlaceholders: [
       agent => `Ask ${agent} anything`,
       agent => `Give ${agent} a task`,
       agent => `Automate something with ${agent}`
     ],
-    talkToHermes: 'Talk to Hermes',
+    talkToHermes: 'Talk to Mira',
     dictate: 'Dictate',
     turnOffDictation: 'Turn off dictation',
     cancelDictation: 'Cancel dictation',
@@ -4012,7 +4018,7 @@ export const en: Translations = {
     dictationStarted: 'Dictation started',
     dictationAdded: 'Dictation added to your message',
     dictationCanceled: 'Dictation canceled',
-    hermesWorking: 'Hermes is working',
+    hermesWorking: 'Mira is working',
     stopAnnouncement: 'Stopped',
     hermesListening: agent => `${agent} is listening…`,
     hermesTalking: agent => `${agent} is talking…`,
@@ -4642,7 +4648,7 @@ export const en: Translations = {
       machineStatus: (machine, status) => `${machine} status: ${status}`,
 
       address: 'Address',
-      cloudMachine: 'Hermes Cloud Machine',
+      cloudMachine: 'Mira Cloud Machine',
       deviceActions: device => `Device details and actions: ${device}`,
       expandAgentsFor: device => `Expand agents for ${device}`,
       collapseAgentsFor: device => `Collapse agents for ${device}`,
@@ -5083,7 +5089,7 @@ export const en: Translations = {
       reply: 'Reply',
       replyingTo: author => `Replying to ${author}`,
       replyTargetUser: 'You',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: 'Cancel reply',
       dismissError: 'Dismiss error',
       responseContinuing: 'Continuing…',
@@ -5386,7 +5392,7 @@ export const en: Translations = {
     secretSendFailed: 'Could not send secret',
     sudoTitle: 'Administrator password',
     sudoDesc:
-      'Review the command before entering your sudo password. Hermes keeps it in memory and passes it to sudo, not to the model, for this command and any later sudo command in this session. The command output still goes to the model.',
+      'Review the command before entering your sudo password. Mira keeps it in memory and passes it to sudo, not to the model, for this command and any later sudo command in this session. The command output still goes to the model.',
     sudoCommandUnavailable:
       'This agent did not provide the command. Cancel if you cannot verify it in the conversation.',
     sudoInstallDesc:
@@ -5453,7 +5459,7 @@ export const en: Translations = {
     sttCheckFailed: "Couldn't check whether speech-to-text is on for this agent. Try again.",
     stopFailed: 'Stop failed',
     stopRetry: 'Retry',
-    stopHoldNotStored: "Stopped, but the queue's pause could not be saved: restarting Hermes would run the queued messages.",
+    stopHoldNotStored: "Stopped, but the queue's pause could not be saved: restarting Mira would run the queued messages.",
     regenerateFailed: 'Regenerate failed',
     editFailed: 'Edit failed',
     editTurnUnavailable: 'This turn is no longer in server history (it may have been compressed away).',

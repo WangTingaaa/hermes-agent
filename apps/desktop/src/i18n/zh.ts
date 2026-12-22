@@ -203,11 +203,11 @@ const zhBaseOverrides = {
     },
     // Webapp 的启动文字：浏览器标签页不称作桌面应用（lib/boot-copy）。
     webapp: {
-      ready: 'Hermes 已就绪',
+      ready: 'Mira 已就绪',
       loadingHeadline: '正在加载网页应用…',
       steps: {
         startingConnection: '正在启动连接',
-        startingHermes: '正在启动 Hermes…'
+        startingHermes: '正在启动 Mira…'
       }
     },
     errors: {
@@ -291,7 +291,7 @@ const zhBaseOverrides = {
     },
     configIssues: {
       title: 'config.yaml 存在问题',
-      message: (count: number) => `Hermes 在 config.yaml 中发现 ${count} 个问题。修复前这些设置可能会被忽略。`
+      message: (count: number) => `Mira 在 config.yaml 中发现 ${count} 个问题。修复前这些设置可能会被忽略。`
     },
     errors: {
       elevenLabsNeedsKey: 'ElevenLabs STT 需要 ELEVENLABS_API_KEY。',
@@ -306,12 +306,12 @@ const zhBaseOverrides = {
       openaiRejectedApiKey: 'OpenAI 拒绝了该 API key。',
       openaiTtsNeedsKey: 'OpenAI TTS 需要 VOICE_TOOLS_OPENAI_KEY 或 OPENAI_API_KEY。',
       codeSkewRestartRequired: '更新后此后端仍在运行旧代码。请重启以加载新代码。',
-      gatewayNoReply: 'Hermes 响应时间过长，可能正忙。请稍后重试。',
-      gatewayDisconnected: '与 Hermes 的连接已断开。它会自动重新连接；请稍后重试。',
-      gatewayConnectionChanged: '处理过程中 Hermes 重新连接了。请重试。',
-      gatewayNotConnected: 'Hermes 尚未连接。请稍后重试。',
-      gatewayUnreachable: '无法连接到 Hermes。请确认它正在运行，然后重试。',
-      gatewayRestarting: 'Hermes 正在重启。请稍后重试。'
+      gatewayNoReply: 'Mira 响应时间过长，可能正忙。请稍后重试。',
+      gatewayDisconnected: '与 Mira 的连接已断开。它会自动重新连接；请稍后重试。',
+      gatewayConnectionChanged: '处理过程中 Mira 重新连接了。请重试。',
+      gatewayNotConnected: 'Mira 尚未连接。请稍后重试。',
+      gatewayUnreachable: '无法连接到 Mira。请确认它正在运行，然后重试。',
+      gatewayRestarting: 'Mira 正在重启。请稍后重试。'
     },
     voice: {
       configureSpeechToText: '配置语音转文字后即可使用语音模式。',
@@ -337,7 +337,7 @@ const zhBaseOverrides = {
       ackDefault: '请稍等。',
       ackSteer: '好的，我加上。',
       ackWeb: '我这就查一下。',
-      promptApproval: what => `Hermes 想要${what}。要继续吗？请说是或否。`,
+      promptApproval: what => `Mira 想要${what}。要继续吗？请说是或否。`,
       promptChoices: list => `选项：${list}。`,
       fullAnswerInChat: '完整回答在聊天里。',
       progressCode: '还在处理，正在看细节。',
@@ -717,7 +717,7 @@ const zhBaseOverrides = {
       updated: '已更新保存项',
       keepSecretPlaceholder: '留空则保持不变',
       editOutdated: '此项已更改。请关闭后重新打开以编辑最新版本。',
-      editUnsupported: '此版本的 Hermes 尚不能编辑已保存项。请更新 Hermes，或删除此项后重新添加。',
+      editUnsupported: '此版本的 Mira 尚不能编辑已保存项。请更新 Mira，或删除此项后重新添加。',
       otpField: '验证器密钥',
       otpPlaceholder: 'Base32 密钥或 otpauth:// 链接',
       otpHint: '启用两步验证时网站显示的“设置密钥”。保存后 Mira 会自动生成验证码。',
@@ -1414,6 +1414,12 @@ const zhBaseOverrides = {
         `Mira Agent 有可用更新：${current || '当前版本'} → ${target || '最新版本'}`,
       runtimeUpdating: (target, progress) => `正在更新至 Mira Agent ${target || '最新版本'}（${progress || 0}%）`,
       runtimeReleaseNotes: {
+        '1.0.6': [
+          '聊天中可查看每项任务的状态，展开任务即可查看工具调用。',
+          '聊天卡片支持直接连接服务和安装扩展。',
+          '修复了压缩对话或重新连接时目标编辑器关闭、草稿丢失的问题。',
+          '修复了工作区路径以 ~ 开头时无法在聊天中预览文件的问题。'
+        ],
         '0.21.5': [
           '可将所有配置档备份到一个文件，也可将智能体迁移到 Mira Cloud。迁移前可查看将被替换的内容，迁移后支持撤销。',
           '插件页支持一键更新和自动更新，需要单独审核的插件会标出。',
@@ -1555,8 +1561,8 @@ const zhBaseOverrides = {
       active: '快捷键已生效。',
       takenBy: '此快捷键已被其他应用占用，请换一个。',
       invalidShortcut: '不是有效的快捷键。请至少包含一个修饰键。',
-      ask: '询问 Hermes…',
-      disconnected: '未连接，请打开 Hermes 重新连接',
+      ask: '询问 Mira…',
+      disconnected: '未连接，请打开 Mira 重新连接',
       sendTo: '发送至',
       targetSession: '目标会话',
       currentChat: '当前聊天',
@@ -1571,7 +1577,7 @@ const zhBaseOverrides = {
       windowRemove: '移除窗口',
       windowCaptureFailed: '该窗口已关闭或无法截取。未附加任何内容。',
       windowExpired: '窗口列表已过期。请重新搜索。',
-      windowPermission: '请允许 Hermes 录制屏幕，以截取其他应用的窗口。',
+      windowPermission: '请允许 Mira 录制屏幕，以截取其他应用的窗口。',
       windowOwnerUnavailable: '无法确认这些窗口属于哪个应用。请尝试其他应用的窗口。',
       windowX11FrameUnavailable: '无法验证 X11 窗口边框。请使用为每个窗口提供独立边框的窗口管理器，或仅发送文本。',
       windowX11Unavailable: '无法列出窗口。请确认 X11 或 XWayland 正在运行，且已安装 xprop 和 xwininfo。',
@@ -1802,7 +1808,7 @@ const zhBaseOverrides = {
       empty: '此类别暂时没有配置项。',
       customTitle: '自定义密钥',
       customHint:
-        '.env 中、Hermes 本身未定义的环境变量。可用于技能、脚本、MCP 服务器或你自己的工具。',
+        '.env 中、Mira 本身未定义的环境变量。可用于技能、脚本、MCP 服务器或你自己的工具。',
       addCustomKey: '添加自定义密钥',
       customKeyName: '变量名',
       customKeyNamePlaceholder: '例如 MY_SERVICE_API_KEY',
@@ -2137,7 +2143,7 @@ const zhBaseOverrides = {
       signOutLocal: '在此设备上退出登录',
       disconnectAccount: '断开账户连接',
       signOutConfirm: '登录此账户的其他设备将保持连接。',
-      disconnectConfirm: '这将在服务提供方处撤销 Hermes 的访问权限，并移除此设备上的凭据。',
+      disconnectConfirm: '这将在服务提供方处撤销 Mira 的访问权限，并移除此设备上的凭据。',
       failedRemove: provider => `无法移除 ${provider}`,
       noProviderKeys: '没有可用的提供方 API 密钥。',
       searchKeys: '搜索提供方…',
@@ -2183,12 +2189,12 @@ const zhBaseOverrides = {
     backup: {
       ...zhBackupTransfer,
       sourceChanged: '源地址已更改或无法验证。请重新开始，在迁移前确认来源。',
-      allowAccessTitle: '允许访问你的 Hermes Cloud 机器',
-      allowAccessHelp: '你已登录 Nous Portal。允许此 Hermes 打开你的 Hermes Cloud 机器一次，它们就会显示在这里。',
-      allowAccess: '允许访问你的 Hermes Cloud 机器',
+      allowAccessTitle: '允许访问你的 Mira Cloud 机器',
+      allowAccessHelp: '你已登录 Nous Portal。允许此 Mira 打开你的 Mira Cloud 机器一次，它们就会显示在这里。',
+      allowAccess: '允许访问你的 Mira Cloud 机器',
       machinesNotListed: '暂时无法列出你的云端机器。',
       newAgentTitle: '新的云端机器',
-      pitchTitle: '为什么迁移到 Hermes Cloud？',
+      pitchTitle: '为什么迁移到 Mira Cloud？',
       pitchPoints: [
         '始终在线：即使这台电脑休眠或关机，你的智能体也会继续工作、回复并运行例行任务。',
         '移动应用中无缝使用：在手机上与同样的智能体聊天，历史记录一并保留。',
@@ -2293,9 +2299,9 @@ const zhBaseOverrides = {
       },
       browserRealProfile: {
         unavailable:
-          '不可用：运行 Hermes 的机器没有将 Chrome、Edge、Brave 或 Chromium 设为默认浏览器，因此没有可复制的配置文件。云端智能体始终没有。',
+          '不可用：运行 Mira 的机器没有将 Chrome、Edge、Brave 或 Chromium 设为默认浏览器，因此没有可复制的配置文件。云端智能体始终没有。',
         unavailableNoProfile:
-          '暂不可用：运行 Hermes 的机器上的默认浏览器从未打开过，因此没有可复制的配置文件。请先打开一次以创建配置文件，然后再回来。',
+          '暂不可用：运行 Mira 的机器上的默认浏览器从未打开过，因此没有可复制的配置文件。请先打开一次以创建配置文件，然后再回来。',
         label: '使用我的真实浏览器配置文件',
         description:
           '将默认浏览器的登录信息和 Cookie 复制到托管快照中，代理使用该快照进行浏览，应用内浏览器也会用它们登录。绝不会直接打开你的真实配置文件。将应用于新会话。',
@@ -2773,7 +2779,7 @@ const zhBaseOverrides = {
       debugShareReference: '参考 ID',
       debugShareFailed: '调试分享失败',
       debugShareBackendTooOld:
-        '未发送：此应用连接的 Hermes 版本过旧，不支持私密调试分享。请在该机器上更新 Hermes 后重试。',
+        '未发送：此应用连接的 Mira 版本过旧，不支持私密调试分享。请在该机器上更新 Mira 后重试。',
       copyLink: '复制链接',
       linkCopied: '链接已复制',
       copyId: '复制 ID',
@@ -2822,14 +2828,14 @@ const zhBaseOverrides = {
       sectionTitle: '可安装',
       badges: { official: '官方', verified: '已验证' },
       notInstalled: '未安装',
-      intro: (name: string) => `${name} 是 Hermes 目录中的插件。安装后即启用，然后可在此填写凭据。`,
+      intro: (name: string) => `${name} 是 Mira 目录中的插件。安装后即启用，然后可在此填写凭据。`,
       disclosure: '披露：',
       install: '安装',
       installing: '正在安装…',
       installed: (name: string) => `已安装 ${name}`,
       installedDetail: '填写凭据以完成连接。',
       installFailed: (name: string) => `无法安装 ${name}`,
-      lazyOff: '插件自动安装已关闭（security.allow_lazy_installs），因此 Hermes 不会在此安装。',
+      lazyOff: '插件自动安装已关闭（security.allow_lazy_installs），因此 Mira 不会在此安装。',
       runCommand: '在终端中安装：',
     },
     search: '搜索消息平台…',
@@ -2926,7 +2932,7 @@ const zhBaseOverrides = {
       unlink: '取消关联',
       unlinkFailed: '无法取消关联该账号',
       unlinkConfirmTitle: '要取消关联此账号吗？',
-      unlinkConfirmDesc: (account, platform) => `重新关联之前，${account} 将无法在 ${platform} 上给 Hermes 发消息。`,
+      unlinkConfirmDesc: (account, platform) => `重新关联之前，${account} 将无法在 ${platform} 上给 Mira 发消息。`,
       stepOpen: (platform: string) => `1. 用手机扫描二维码，或在 ${platform} 中打开机器人。`,
       stepSend: '2. 用要关联的账号向机器人发送这条消息：',
       open: (platform: string) => `打开 ${platform}`,
@@ -3806,9 +3812,9 @@ const zhBaseOverrides = {
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngineAuto: '自动（选择已配置密钥的最佳实时语音）',
     voiceEngineAutoPicked: name => `自动 — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice（全双工，委托给 Hermes）',
+    voiceEngineGrokLive: 'Grok Voice（全双工，委托给 Mira）',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice：登录或添加 xAI API 密钥',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime（全双工，委托给 Hermes）',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime（全双工，委托给 Mira）',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime：添加 ElevenLabs API 密钥',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -4549,7 +4555,7 @@ const zhBaseOverrides = {
       machineStatus: (machine, status) => `${machine} 状态：${status}`,
 
       address: '地址',
-      cloudMachine: 'Hermes Cloud 机器',
+      cloudMachine: 'Mira Cloud 机器',
       deviceActions: device => `${device} 的设备详情和操作`,
       expandAgentsFor: device => `展开 ${device} 的智能体`,
       collapseAgentsFor: device => `收起 ${device} 的智能体`,
@@ -4956,7 +4962,7 @@ const zhBaseOverrides = {
       reply: '回复',
       replyingTo: author => `正在回复 ${author}`,
       replyTargetUser: '你',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: '取消回复',
       dismissError: '关闭错误',
       errorGenericProvider: 'AI 服务',
@@ -5252,7 +5258,7 @@ const zhBaseOverrides = {
     sudoRequestClosed: '命令已不再等待密码。请再运行一次。',
     secretSendFailed: '无法发送密钥',
     sudoTitle: '管理员密码',
-    sudoDesc: '输入 sudo 密码前，请先检查命令。Hermes 将密码保存在内存中，并传给 sudo 而不是模型，用于此命令及本次会话中之后的任何 sudo 命令。命令的输出仍会发送给模型。',
+    sudoDesc: '输入 sudo 密码前，请先检查命令。Mira 将密码保存在内存中，并传给 sudo 而不是模型，用于此命令及本次会话中之后的任何 sudo 命令。命令的输出仍会发送给模型。',
     sudoCommandUnavailable: '此 agent 未提供命令。如果无法在对话中确认，请取消。',
     sudoInstallDesc:
       'Mira 需要你的 sudo 密码，以在网关主机上安装 Bot Screen 软件包（TigerVNC + Xfce）。它只会发送到该主机。',
@@ -5316,7 +5322,7 @@ const zhBaseOverrides = {
     sttCheckFailed: '无法确认此智能体是否已启用语音转文字。请重试。',
     stopFailed: '停止失败',
     stopRetry: '重试',
-    stopHoldNotStored: '已停止，但无法保存队列的暂停状态：重启 Hermes 将运行排队的消息。',
+    stopHoldNotStored: '已停止，但无法保存队列的暂停状态：重启 Mira 将运行排队的消息。',
     regenerateFailed: '重新生成失败',
     editFailed: '编辑失败',
     editTurnUnavailable: '此回合已不在服务器历史中（可能已被压缩移除）。',

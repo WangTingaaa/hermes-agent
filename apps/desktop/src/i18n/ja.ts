@@ -218,12 +218,12 @@ export const jaOverrides = {
       openaiTtsNeedsKey: 'OpenAI TTS には VOICE_TOOLS_OPENAI_KEY または OPENAI_API_KEY が必要です。',
       codeSkewRestartRequired:
         'アップデート後、このバックエンドは古いコードのままです。再起動して新しいコードを読み込んでください。',
-      gatewayNoReply: 'Hermes の応答に時間がかかっています。混み合っている可能性があります。少し待ってから再度お試しください。',
-      gatewayDisconnected: 'Hermes との接続が切れました。自動的に再接続します。少し待ってから再度お試しください。',
-      gatewayConnectionChanged: '処理中に Hermes が再接続しました。再度お試しください。',
-      gatewayNotConnected: 'Hermes はまだ接続されていません。少し待ってから再度お試しください。',
-      gatewayUnreachable: 'Hermes に接続できません。起動していることを確認してから再度お試しください。',
-      gatewayRestarting: 'Hermes を再起動しています。少し待ってから再度お試しください。'
+      gatewayNoReply: 'Mira の応答に時間がかかっています。混み合っている可能性があります。少し待ってから再度お試しください。',
+      gatewayDisconnected: 'Mira との接続が切れました。自動的に再接続します。少し待ってから再度お試しください。',
+      gatewayConnectionChanged: '処理中に Mira が再接続しました。再度お試しください。',
+      gatewayNotConnected: 'Mira はまだ接続されていません。少し待ってから再度お試しください。',
+      gatewayUnreachable: 'Mira に接続できません。起動していることを確認してから再度お試しください。',
+      gatewayRestarting: 'Mira を再起動しています。少し待ってから再度お試しください。'
     },
     voice: {
       configureSpeechToText: '音声モードを使用するには音声認識を設定してください。',
@@ -277,7 +277,7 @@ export const jaOverrides = {
       liveEndedSessionLimit: 'ライブ音声通話がサービスの 10 分間の上限に達しました。',
       liveCallAgain: 'もう一度かける',
       liveError: 'ライブ音声',
-      liveDelegationFailed: 'リクエストを Hermes に渡せませんでした',
+      liveDelegationFailed: 'リクエストを Mira に渡せませんでした',
       liveUnavailable: reason => `ライブ音声チャットは利用できません: ${reason}。代わりに音声認識を使います。`
     },
     native: {
@@ -359,8 +359,8 @@ export const jaOverrides = {
   },
   settings: {
     connections: {
-      updateAllConfirmTitle: 'すべての場所で Hermes を更新しますか？',
-      updateAllConfirmDesc: 'これらすべてで Hermes が更新・再起動されます。実行中のターンは復帰するまで停止します。',
+      updateAllConfirmTitle: 'すべての場所で Mira を更新しますか？',
+      updateAllConfirmDesc: 'これらすべてで Mira が更新・再起動されます。実行中のターンは復帰するまで停止します。',
       updateSkippedTargetChanged: '更新されていません: 確認したアドレスとは別のアドレスを指しています',
       updateUpToDate: '最新',
       updateAvailableShort: 'アップデートあり',
@@ -578,7 +578,7 @@ export const jaOverrides = {
       keepSecretPlaceholder: '空欄で現在の値を保持',
       editOutdated: '項目が変更されました。いったん閉じてから開き直し、最新版を編集してください。',
       editUnsupported:
-        'このバージョンの Hermes では保存済み項目をまだ編集できません。Hermes を更新するか、この項目を削除して追加し直してください。',
+        'このバージョンの Mira では保存済み項目をまだ編集できません。Mira を更新するか、この項目を削除して追加し直してください。',
       otpField: '認証キー',
       otpPlaceholder: 'Base32 シークレットまたは otpauth:// リンク',
       otpHint: '2FA を有効にするときにサイトが表示する「セットアップキー」。保存すると Mira がコードを生成します。',
@@ -1006,12 +1006,12 @@ export const jaOverrides = {
       'tts.xai.speed': '再生速度。0.7 = 遅め、1.0 = 標準、1.5 = 速め。',
       'tts.xai.voiceId': 'xAI の音声 ID（例: eve）またはカスタム音声 ID。',
       'voice.gptLive.instructions':
-        'ライブ音声ペルソナに追加する文（口調、速さ、言語）。Hermes は独自のシステムプロンプトを維持します。',
+        'ライブ音声ペルソナに追加する文（口調、速さ、言語）。Mira は独自のシステムプロンプトを維持します。',
       'voice.gptLive.model':
         'OpenAI のライブ音声モデル。空欄のままにすると、Nous クレジットでは gpt-live-1.2、OpenAI API キーでは gpt-live-1.1 を使います。ChatGPT でのサインインは常に独自のモデルを使います。gpt-live-1 は非推奨です。',
       'voice.gptLive.voice': 'GPT-Live モードの音声。カスタム音声 ID も使えます。',
       'voice.voiceChatMode':
-        '「自動」は、下のライブ音声のうち開始できる最初のもの（GPT-Live、次に Grok Voice、次に Gemini Live）を選び、どれも使えなければチェーン方式にします。チェーン方式は話した内容を文字にして Hermes に渡し、返答を下のプロバイダーで読み上げます。GPT-Live、Grok Voice、Gemini Live は 1 つのライブ音声モデルと会話し、実際の作業は Hermes に任せます。GPT-Live は ChatGPT のサインインか OpenAI API キー（音声レイヤーは 1 分あたり $0.05）、Grok Voice は SuperGrok / X Premium+ のサインインか xAI API キー、Gemini Live は Gemini API キーで動作し、どれを使うかは下のアカウント欄で選べます。ElevenLabs Realtime は自分で選んだときだけ使われ、ElevenLabs API キーとプランのクレジット（1 分あたり $0.08 とモデルのトークン）を使います。',
+        '「自動」は、下のライブ音声のうち開始できる最初のもの（GPT-Live、次に Grok Voice、次に Gemini Live）を選び、どれも使えなければチェーン方式にします。チェーン方式は話した内容を文字にして Mira に渡し、返答を下のプロバイダーで読み上げます。GPT-Live、Grok Voice、Gemini Live は 1 つのライブ音声モデルと会話し、実際の作業は Mira に任せます。GPT-Live は ChatGPT のサインインか OpenAI API キー（音声レイヤーは 1 分あたり $0.05）、Grok Voice は SuperGrok / X Premium+ のサインインか xAI API キー、Gemini Live は Gemini API キーで動作し、どれを使うかは下のアカウント欄で選べます。ElevenLabs Realtime は自分で選んだときだけ使われ、ElevenLabs API キーとプランのクレジット（1 分あたり $0.08 とモデルのトークン）を使います。',
       model: 'コンポーザーで別のモデルを選ばない限り、新しいチャットで使用されます。',
       modelContextLength: '0 のままにすると、選択したモデルから検出されたコンテキストウィンドウを使用します。',
       fallbackProviders: 'デフォルトモデルが失敗したときに試す provider:model 形式のバックアップです。',
@@ -1114,6 +1114,12 @@ export const jaOverrides = {
         `Mira Agent の更新があります：${current || '現在のバージョン'} → ${target || '最新バージョン'}`,
       runtimeUpdating: (target, progress) => `Mira Agent ${target || '最新バージョン'} に更新中（${progress || 0}%）`,
       runtimeReleaseNotes: {
+        '1.0.6': [
+          'チャットで各タスクの状態を確認し、展開してツールの呼び出しを確認できます。',
+          'チャットのカードからサービスに接続したり、拡張機能をインストールしたりできます。',
+          '会話の圧縮や再接続の際に目標エディターが閉じて下書きが失われる問題を修正しました。',
+          'ワークスペースのパスが ~ で始まる場合もチャット内でファイルをプレビューできます。'
+        ],
         '0.21.5': [
           'すべてのプロファイルを一つのファイルにバックアップしたり、エージェントを Mira Cloud に移行したりできます。置き換える内容を事前に確認でき、移行後は元に戻せます。',
           'プラグインの一括更新と自動更新に対応しました。個別の確認が必要な更新には印が付きます。',
@@ -1248,8 +1254,8 @@ export const jaOverrides = {
       active: 'ショートカットは有効です。',
       takenBy: 'このショートカットは他のアプリが使用しています。別のものを選んでください。',
       invalidShortcut: '有効なショートカットではありません。修飾キーを 1 つ以上含めてください。',
-      ask: 'Hermes に質問…',
-      disconnected: '未接続です。Hermes を開いて再接続してください。',
+      ask: 'Mira に質問…',
+      disconnected: '未接続です。Mira を開いて再接続してください。',
       sendTo: '送信先',
       targetSession: '送信先のセッション',
       currentChat: '現在のチャット',
@@ -1264,7 +1270,7 @@ export const jaOverrides = {
       windowRemove: 'ウィンドウを削除',
       windowCaptureFailed: 'そのウィンドウは閉じられたか、キャプチャできませんでした。何も添付されていません。',
       windowExpired: 'ウィンドウの一覧が古くなっています。もう一度検索してください。',
-      windowPermission: '他のアプリのウィンドウをキャプチャするには、Hermes に画面収録を許可してください。',
+      windowPermission: '他のアプリのウィンドウをキャプチャするには、Mira に画面収録を許可してください。',
       windowOwnerUnavailable: 'ウィンドウを所有するアプリを確認できません。別のアプリのウィンドウをお試しください。',
       windowX11FrameUnavailable: 'X11 のウィンドウ枠を確認できません。各ウィンドウに個別の枠を割り当てるウィンドウマネージャーを使うか、テキストのみを送信してください。',
       windowX11Unavailable: 'ウィンドウを一覧表示できません。X11 または XWayland が動作中で、xprop と xwininfo がインストールされているか確認してください。',
@@ -1417,7 +1423,7 @@ export const jaOverrides = {
       empty: 'このカテゴリーにはまだ設定がありません。',
       customTitle: 'カスタムキー',
       customHint:
-        '.env にある、Hermes 自身が定義していない環境変数です。スキル、スクリプト、MCP サーバー、独自のツールに使えます。',
+        '.env にある、Mira 自身が定義していない環境変数です。スキル、スクリプト、MCP サーバー、独自のツールに使えます。',
       addCustomKey: 'カスタムキーを追加',
       customKeyName: '変数名',
       customKeyNamePlaceholder: '例: MY_SERVICE_API_KEY',
@@ -1504,7 +1510,7 @@ export const jaOverrides = {
       signOutLocal: 'このデバイスでサインアウト',
       disconnectAccount: 'アカウントの連携を解除',
       signOutConfirm: 'このアカウントでサインインしている他のデバイスは接続されたままです。',
-      disconnectConfirm: 'プロバイダーでの Hermes のアクセスを取り消し、このデバイスの認証情報を削除します。',
+      disconnectConfirm: 'プロバイダーでの Mira のアクセスを取り消し、このデバイスの認証情報を削除します。',
       failedRemove: provider => `${provider} を削除できませんでした`,
       noProviderKeys: '利用可能なプロバイダー API キーがありません。',
       searchKeys: 'プロバイダーを検索…',
@@ -1550,12 +1556,12 @@ export const jaOverrides = {
     },
     backup: {
       sourceChanged: '転送元のアドレスが変更されたか、確認できませんでした。最初からやり直して、転送前に転送元を確認してください。',
-      allowAccessTitle: 'Hermes Cloud マシンへのアクセスを許可',
-      allowAccessHelp: 'Nous Portal にはサインイン済みです。この Hermes が Hermes Cloud マシンを開くことを一度許可すると、ここに表示されます。',
-      allowAccess: 'Hermes Cloud マシンへのアクセスを許可',
+      allowAccessTitle: 'Mira Cloud マシンへのアクセスを許可',
+      allowAccessHelp: 'Nous Portal にはサインイン済みです。この Mira が Mira Cloud マシンを開くことを一度許可すると、ここに表示されます。',
+      allowAccess: 'Mira Cloud マシンへのアクセスを許可',
       machinesNotListed: 'クラウドマシンの一覧をまだ取得できません。',
       newAgentTitle: '新しいクラウドマシン',
-      pitchTitle: 'Hermes Cloud に移す理由',
+      pitchTitle: 'Mira Cloud に移す理由',
       pitchPoints: [
         '常に稼働：このコンピューターがスリープ中や電源オフでも、エージェントは作業し、返信し、ルーチンを実行し続けます。',
         'モバイルアプリでもシームレス：スマホから、履歴も含めて同じエージェントとチャットできます。',
@@ -1655,9 +1661,9 @@ export const jaOverrides = {
       },
       browserRealProfile: {
         unavailable:
-          '使用できません。Hermes を実行しているマシンに既定ブラウザとして Chrome、Edge、Brave、Chromium のいずれも設定されていないため、コピーするプロファイルがありません。クラウドエージェントには常にありません。',
+          '使用できません。Mira を実行しているマシンに既定ブラウザとして Chrome、Edge、Brave、Chromium のいずれも設定されていないため、コピーするプロファイルがありません。クラウドエージェントには常にありません。',
         unavailableNoProfile:
-          'まだ使用できません。Hermes を実行しているマシンの既定ブラウザが一度も起動されていないため、コピーするプロファイルがありません。一度起動してプロファイルを作成してから、もう一度お試しください。',
+          'まだ使用できません。Mira を実行しているマシンの既定ブラウザが一度も起動されていないため、コピーするプロファイルがありません。一度起動してプロファイルを作成してから、もう一度お試しください。',
         label: '実際のブラウザプロファイルを使用',
         description:
           '既定ブラウザのログイン情報と Cookie を管理されたスナップショットにコピーし、エージェントはそれを使ってブラウジングします。アプリ内ブラウザにもそれでログインします。実際のプロファイルが直接開かれることはありません。新しいセッションに適用されます。',
@@ -2033,7 +2039,7 @@ export const jaOverrides = {
       sectionTitle: 'インストール可能',
       badges: { official: '公式', verified: '検証済み' },
       notInstalled: '未インストール',
-      intro: (name: string) => `${name} は Hermes カタログのプラグインです。インストールすると有効になり、ここで認証情報を入力できます。`,
+      intro: (name: string) => `${name} は Mira カタログのプラグインです。インストールすると有効になり、ここで認証情報を入力できます。`,
       disclosure: '開示:',
       install: 'インストール',
       installing: 'インストール中…',
@@ -2084,7 +2090,7 @@ export const jaOverrides = {
       unlinkFailed: 'アカウントのリンクを解除できませんでした',
       unlinkConfirmTitle: 'このアカウントのリンクを解除しますか？',
       unlinkConfirmDesc: (account, platform) =>
-        `${account} は再度リンクするまで ${platform} で Hermes にメッセージを送れなくなります。`,
+        `${account} は再度リンクするまで ${platform} で Mira にメッセージを送れなくなります。`,
       stepOpen: (platform: string) => `1. スマートフォンでコードを読み取るか、${platform} でボットを開きます。`,
       stepSend: '2. リンクしたいアカウントから、ボットに次のメッセージを送ります:',
       open: (platform: string) => `${platform} を開く`,
@@ -2858,10 +2864,10 @@ export const jaOverrides = {
     transcribingDictation: '口述を文字起こし中',
     voiceControls: '音声',
     sessionControls: 'セッション設定',
-    voiceEngineGeminiLive: 'Gemini Live（フルデュプレックス、Hermes に委任）',
+    voiceEngineGeminiLive: 'Gemini Live（フルデュプレックス、Mira に委任）',
     voiceEngineLiveNeedsKey: 'GPT-Live: Nous か ChatGPT にサインインするか、OpenAI API キーを追加してください',
     voiceEngineGeminiLiveNeedsKey: 'Gemini Live: Gemini API キーを追加してください',
-    voiceEngineNotInNous: 'GPT-Live は Nous アカウント（有料アクセス）、ChatGPT へのサインイン、または OpenAI キーで動作します。その他のライブ音声はご自身の xAI・Google・ElevenLabs アカウントで動作します。音声認識 + Hermes の音声は Nous で使えます。',
+    voiceEngineNotInNous: 'GPT-Live は Nous アカウント（有料アクセス）、ChatGPT へのサインイン、または OpenAI キーで動作します。その他のライブ音声はご自身の xAI・Google・ElevenLabs アカウントで動作します。音声認識 + Mira の音声は Nous で使えます。',
     voiceAccessDescription: 'ライブ音声はサブスクリプションのサインイン、ご自身の API キー、または（GPT-Live）Nous アカウントで動作します。自動では、まずご自身のサインイン、次に API キー、最後に Nous クレジットを使い、前のものが通話を受けられないときに次へ移ります。',
     voiceAccessUse: engine => `${engine} の接続方法`,
     voiceAccessAuto: 'サブスクリプション優先、次に API キー',
@@ -2890,16 +2896,16 @@ export const jaOverrides = {
     voiceAccessNextPinned: '次の通話: この設定では利用できません。サインインするか、上で別の項目を選んでください。',
     voiceEngineGeminiLiveShort: 'Gemini Live',
     voiceEngine: '音声チャットエンジン',
-    voiceEngineChained: '音声認識 + Hermes 音声',
+    voiceEngineChained: '音声認識 + Mira 音声',
     voiceEngineChainedShort: '音声認識',
     voiceEngineChangeFailed: '音声チャットエンジンを変更できませんでした',
-    voiceEngineLive: 'GPT-Live（フルデュプレックス、Hermes に委任）',
+    voiceEngineLive: 'GPT-Live（フルデュプレックス、Mira に委任）',
     voiceEngineLiveShort: 'GPT-Live',
     voiceEngineAuto: '自動（キーがある最適なライブ音声）',
     voiceEngineAutoPicked: name => `自動 — ${name}`,
-    voiceEngineGrokLive: 'Grok Voice（フルデュプレックス、Hermes に委任）',
+    voiceEngineGrokLive: 'Grok Voice（フルデュプレックス、Mira に委任）',
     voiceEngineGrokLiveNeedsKey: 'Grok Voice: サインインするか xAI API キーを追加してください',
-    voiceEngineElevenLabsLive: 'ElevenLabs Realtime（フルデュプレックス、Hermes に委任）',
+    voiceEngineElevenLabsLive: 'ElevenLabs Realtime（フルデュプレックス、Mira に委任）',
     voiceEngineElevenLabsLiveNeedsKey: 'ElevenLabs Realtime: ElevenLabs API キーを追加してください',
     voiceEngineElevenLabsLiveShort: 'ElevenLabs',
     voiceEngineGrokLiveShort: 'Grok Voice',
@@ -3560,7 +3566,7 @@ export const jaOverrides = {
       machineStatus: (machine, status) => `${machine} の状態: ${status}`,
 
       address: 'アドレス',
-      cloudMachine: 'Hermes Cloud マシン',
+      cloudMachine: 'Mira Cloud マシン',
       deviceActions: device => `${device} のデバイス詳細と操作`,
       expandAgentsFor: device => `${device} のエージェントを展開`,
       collapseAgentsFor: device => `${device} のエージェントを折りたたむ`,
@@ -3753,7 +3759,7 @@ export const jaOverrides = {
       'このターミナルが動作していたゲートウェイは削除されたため、再度開けません。このタブを閉じてください。',
     terminalGatewayNoShellBody:
       'このゲートウェイにはシェルアクセスがないため、このターミナルは再度開けません。このタブを閉じてください。',
-    terminalGatewayTooOldBody: 'このゲートウェイの Hermes はリモートターミナルに対応していない古いバージョンです。そちらの Hermes を更新してから、新しいターミナルを開いてください。',
+    terminalGatewayTooOldBody: 'このゲートウェイの Mira はリモートターミナルに対応していない古いバージョンです。そちらの Mira を更新してから、新しいターミナルを開いてください。',
     terminalGatewayUnresolvedBody: 'Desktop が保存済みのゲートウェイを読み込めなかったため、このターミナルはまだ開けません。読み込まれると開きます。',
     terminalDisconnectedBody:
       'ターミナルが切断されました。Enter キーで新しいシェルを開始します。スクロールバックは保持されます。',
@@ -3989,7 +3995,7 @@ export const jaOverrides = {
       reply: '返信',
       replyingTo: author => `${author}への返信`,
       replyTargetUser: 'あなた',
-      replyTargetAgent: 'Hermes',
+      replyTargetAgent: 'Mira',
       cancelReply: '返信をキャンセル',
       dismissError: 'エラーを閉じる',
       errorGenericProvider: 'AI サービス',
@@ -4334,7 +4340,7 @@ export const jaOverrides = {
     secretSendFailed: 'シークレットを送信できませんでした',
     sudoTitle: '管理者パスワード',
     sudoDesc:
-      'sudo パスワードを入力する前にコマンドを確認してください。Hermes はパスワードをメモリ上に保持し、モデルではなく sudo に渡します。このコマンドと、このセッション内で以降に実行される sudo コマンドに使われます。コマンドの出力は通常どおりモデルに送られます。',
+      'sudo パスワードを入力する前にコマンドを確認してください。Mira はパスワードをメモリ上に保持し、モデルではなく sudo に渡します。このコマンドと、このセッション内で以降に実行される sudo コマンドに使われます。コマンドの出力は通常どおりモデルに送られます。',
     sudoCommandUnavailable:
       'エージェントからコマンドが提供されていません。会話で確認できない場合はキャンセルしてください。',
     sudoInstallDesc:
@@ -4401,7 +4407,7 @@ export const jaOverrides = {
     sttCheckFailed: 'このエージェントで音声認識が有効か確認できませんでした。もう一度お試しください。',
     stopFailed: '停止に失敗しました',
     stopRetry: '再試行',
-    stopHoldNotStored: '停止しましたが、キューの一時停止を保存できませんでした。Hermes を再起動すると、キュー内のメッセージが実行されます。',
+    stopHoldNotStored: '停止しましたが、キューの一時停止を保存できませんでした。Mira を再起動すると、キュー内のメッセージが実行されます。',
     regenerateFailed: '再生成に失敗しました',
     editFailed: '編集に失敗しました',
     editTurnUnavailable: 'このターンはサーバー履歴にありません（圧縮で削除された可能性があります）。',
@@ -4566,7 +4572,7 @@ export const jaOverrides = {
     toolsKeys: 'ウェブ検索や音声など、外部ツールをエージェントが使うためのキーです。',
     mainModel: '新しいチャットが使うモデルと、その思考の深さ。',
     behavior: 'エージェントの話し方と、チャットでの表示内容。',
-    projectsDiscovery: 'このコンピューター上でエージェントが作業する場所と、Hermes がプロジェクトを探すフォルダー。'
+    projectsDiscovery: 'このコンピューター上でエージェントが作業する場所と、Mira がプロジェクトを探すフォルダー。'
   },
   freeTier: {
     offer: {
