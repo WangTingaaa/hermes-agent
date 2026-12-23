@@ -576,7 +576,7 @@ declare global {
       ) => () => void
       setPreviewShortcutActive?: (active: boolean) => void
       /** Only a foreground, plain typed send can be consumed as an embedded host command. */
-      handleLocalCommand?: (text: string) => boolean
+      handleLocalCommand?: (text: string) => boolean | { retryMessage: string }
       /** 仅文镜外观 */
       hostAppearance?: {
         get: () => Promise<WenjingHostAppearance | null>

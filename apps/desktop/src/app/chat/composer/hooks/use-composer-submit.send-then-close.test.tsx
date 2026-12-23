@@ -260,9 +260,8 @@ it('an interrupted send with attachments comes back once, under its id, even whe
   const offered = vi.fn<ChatBarProps['onSubmit']>(async () => true)
   await openPage(offered)
   await waitFor(() => expect(handles.editor()).toBe('offered words'))
-  expect(await attachmentsNotice()).toBe(
-    "Attachments from your unsent message weren't restored. Attach them again before you send it."
-  )
+  const { translateNow } = await import('@/i18n')
+  expect(await attachmentsNotice()).toBe(translateNow('promptNotices.restoredDraftAttachmentsDropped'))
   await act(async () => handles.submitDraft())
   expect(offered.mock.calls[0][1]?.submission_id).toBe(offeredId)
   closeWindow()

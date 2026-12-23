@@ -708,21 +708,43 @@ export function useComposerSubmit({
     return pathifyRefs(draftRef.current)
   }
 
-  // Widgets, retries and queue drains must never open the native file picker.
-  const submitTypedPayload = (text: string, blockingPrompt: boolean) => {
-    const local =
-      !blockingPrompt &&
-      !attachments.length &&
-      !isSlashCommandText(text) &&
-      !replyTargetFor(scope.sessionKey ?? activeQueueSessionKeyRef.current) &&
-      window.hermesDesktop?.handleLocalCommand?.(text)
+  // Only a typed Send can operate the desktop. Offer it before the busy
+  // policy can turn the same words into a steer, interrupt or queued prompt.
+  const submitLocalCommand = (text: string, blockingPrompt: boolean) =>
+    !blockingPrompt &&
+    !attachments.length &&
+    !isSlashCommandText(text) &&
+    !replyTargetFor(scope.sessionKey ?? activeQueueSessionKeyRef.current) &&
+    window.hermesDesktop?.handleLocalCommand?.(text)
 
-    if (local) {
+  const dispatchTypedDraft = (text: string, payloadPresent: boolean, yielded: boolean) => {
+    // Approval / sudo / secret prompts also park the turn inside a tool batch,
+    // but typing CANNOT answer them (no message text approves a command or
+    // supplies a password), so there is no skip-and-steer path: a steer would
+    // sit undelivered behind the blocked prompt, and stopping the turn to force
+    // it through resolves the prompt to empty and ends the turn as "Operation
+    // interrupted." — the message looks eaten. Queue the words as the next turn
+    // instead; the prompt stays answerable and the queue drains on settle. A
+    // setup card that just closed for this message ends its turn the same way.
+    const blockingPrompt = !queueEdit && (yielded || hasBlockingPromptRequest(sessionId))
+    const local = !queueEdit && payloadPresent && submitLocalCommand(text, blockingPrompt)
+
+    if (queueEdit) {
+      exitQueuedEdit('save')
+    } else if (local && local !== true) {
+      notify({ kind: 'warning', message: local.retryMessage })
+    } else if (local) {
       resetBrowseState(sessionId)
       clearDraft()
-    } else {
+    } else if (busy) {
+      return submitWhileBusy(text, payloadPresent, blockingPrompt)
+    } else if (!payloadPresent && queuedPrompts.length > 0) {
+      void drainNextQueued()
+    } else if (payloadPresent) {
       sendDraftNow(text)
     }
+
+    return true
   }
 
   const submitDraft = () => {
@@ -764,29 +786,9 @@ export function useComposerSubmit({
       return
     }
 
-    // Approval / sudo / secret prompts also park the turn inside a tool batch,
-    // but typing CANNOT answer them (no message text approves a command or
-    // supplies a password), so there is no skip-and-steer path: a steer would
-    // sit undelivered behind the blocked prompt, and stopping the turn to force
-    // it through resolves the prompt to empty and ends the turn as "Operation
-    // interrupted." — the message looks eaten. Queue the words as the next turn
-    // instead; the prompt stays answerable and the queue drains on settle. A
-    // setup card that just closed for this message ends its turn the same way.
-    const blockingPrompt = !queueEdit && (parked === 'yielded' || hasBlockingPromptRequest(sessionId))
-
-    if (queueEdit) {
-      exitQueuedEdit('save')
-    } else if (busy) {
-      if (!submitWhileBusy(text, payloadPresent, blockingPrompt)) {
-        return
-      }
-    } else if (!payloadPresent && queuedPrompts.length > 0) {
-      void drainNextQueued()
-    } else if (payloadPresent) {
-      submitTypedPayload(text, blockingPrompt)
+    if (dispatchTypedDraft(text, payloadPresent, parked === 'yielded')) {
+      refocusAfterSend(editorHadFocus)
     }
-
-    refocusAfterSend(editorHadFocus)
   }
 
   const sendDraftNow = (text: string, interruptTurn = false) => {

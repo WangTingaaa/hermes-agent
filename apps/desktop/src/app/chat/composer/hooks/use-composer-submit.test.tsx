@@ -463,6 +463,47 @@ describe('useComposerSubmit external request routing', () => {
 })
 
 describe('useComposerSubmit busy-turn routing', () => {
+  it('keeps a local command in the editor when the host needs a retry', () => {
+    const retryMessage = '请点击发送按钮重试'
+    const handleLocalCommand = vi.fn(() => ({ retryMessage }))
+    vi.stubGlobal('hermesDesktop', { ...window.hermesDesktop, handleLocalCommand })
+    try {
+      for (const busy of [false, true]) {
+        const h = renderSubmitHook({ busy, busyInputMode: 'queue', text: '帮我连接桌面上的材料包' })
+        act(() => h.hook.result.current.submitDraft())
+        expect(h.clearDraft).not.toHaveBeenCalled()
+        expect(h.queueCurrentDraft).not.toHaveBeenCalled()
+        expect(h.onSubmit).not.toHaveBeenCalled()
+        expect($notifications.get()).toContainEqual(expect.objectContaining({ message: retryMessage }))
+        h.hook.unmount()
+      }
+    } finally {
+      $notifications.set([])
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('offers a typed local command to the desktop before steering or queueing it into a running turn', () => {
+    const text = '帮我连接桌面上的材料包'
+    const handleLocalCommand = vi.fn((value: string) => value === text)
+    vi.stubGlobal('hermesDesktop', { ...window.hermesDesktop, handleLocalCommand })
+    try {
+      for (const busyInputMode of ['interrupt', 'queue', 'steer', null] as const) {
+        const h = renderSubmitHook({ busy: true, busyInputMode, text })
+        act(() => h.hook.result.current.submitDraft())
+        expect(handleLocalCommand).toHaveBeenCalledWith(text)
+        expect(h.clearDraft).toHaveBeenCalledOnce()
+        expect(h.queueCurrentDraft).not.toHaveBeenCalled()
+        expect(h.onSteer).not.toHaveBeenCalled()
+        expect(h.onSubmit).not.toHaveBeenCalled()
+        h.hook.unmount()
+      }
+      expect(handleLocalCommand).toHaveBeenCalledTimes(4)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('honors configured busy mode while explicit steering and queueing override it on every surface', async () => {
     for (const scopeTarget of ['main', 'tile:stored-session'] as const) {
       for (const mode of ['interrupt', 'queue', 'steer', null] as const) {
