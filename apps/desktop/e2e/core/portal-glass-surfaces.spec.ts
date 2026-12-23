@@ -264,3 +264,53 @@ test('Glass (sidebar scope) keeps the chosen artwork in the content column', asy
   expect(sidebar.alpha).toBeLessThan(250)
   await page.close()
 })
+
+test('Wenjing shows the local photo and its transparency over window glass', async () => {
+  const page = await glassWindow('window')
+  await page.evaluate(async () => {
+    const root = document.documentElement
+    root.classList.remove('dark')
+    root.dataset.hostSurface = 'wenjing'
+    root.dataset.customSkin = ''
+    root.dataset.artworkLight = 'none'
+    const canvas = document.createElement('canvas')
+    const context = canvas.getContext('2d')!
+    context.fillStyle = 'lime'
+    context.fillRect(0, 0, canvas.width, canvas.height)
+    const photo = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve))
+    const image = new Image()
+    image.src = URL.createObjectURL(photo!)
+    await image.decode()
+    root.style.setProperty('--local-wallpaper', 'url("' + image.src + '")')
+    root.toggleAttribute('data-local-wallpaper', true)
+  })
+
+  const checkTransparency = async () => {
+    const setTransparency = (value: string) =>
+      page.evaluate(percent => document.documentElement.style.setProperty('--wallpaper-transparency', percent), value)
+    await setTransparency('10%')
+    const visible = await page.screenshot()
+    await setTransparency('100%')
+    expect(await contentDifference(page, visible, await page.screenshot())).toBeGreaterThan(60)
+  }
+
+  await checkTransparency()
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<div data-overlay-surface data-page-surface class="fixed inset-0 bg-background">' +
+        '<div data-glass-raised class="relative h-full bg-(--ui-chat-surface-background)">Settings</div></div>'
+    )
+  })
+  for (const scope of ['window', 'sidebar', null] as const) {
+    await page.evaluate(next => (window as unknown as FixtureWindow).setGlass(next), scope)
+    await checkTransparency()
+  }
+  await page.evaluate(() => {
+    document.querySelector('[data-overlay-surface]')!.remove()
+    document.documentElement.removeAttribute('data-local-wallpaper')
+    ;(window as unknown as FixtureWindow).setGlass('window')
+  })
+  expect((await measure(page)).content.alpha).toBeLessThan(250)
+  await page.close()
+})

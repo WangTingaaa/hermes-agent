@@ -402,7 +402,8 @@
    opaque. Classic's rule holds here too (styles.css, "ONE PAINTER"): <body> paints the tint, so the
    canvas painters stand down and the rail and the chat sidebar show the material (HADESK-698).
    Unlayered, like the painters. */
-:root[data-shell='portal'][data-hermes-glass]
+/* A local photo owns the canvas until removed, even if the host enables Glass. */
+:root[data-shell='portal'][data-hermes-glass]:not([data-local-wallpaper])
   :is([data-contrib-shell], [data-overlay-surface][data-page-surface], [data-slot='page-toolbar']) {
   background: none;
 }
@@ -528,9 +529,15 @@
 :root[data-shell='portal'][data-local-wallpaper] {
   --wallpaper-mask: color-mix(in srgb, var(--portal-surface-canvas) var(--wallpaper-transparency), transparent);
   --artwork-paint: linear-gradient(var(--wallpaper-mask), var(--wallpaper-mask)),
-    var(--local-wallpaper) center / cover no-repeat fixed, linear-gradient(var(--portal-surface-canvas));
+    var(--local-wallpaper) center / cover no-repeat fixed,
+    linear-gradient(var(--portal-surface-canvas), var(--portal-surface-canvas));
   --artwork-blend: normal;
   --portal-surface-stage-veil: transparent;
   --portal-surface-stage-veil-conversation: transparent;
   --artwork-stage-noise: linear-gradient(transparent);
+}
+
+/* Only the docked sidebar can see through to the canvas without exposing chat text. */
+:root[data-shell='portal'][data-local-wallpaper] [data-tree-group][data-zone-pane='sessions'] .portal-sidebar {
+  background: transparent;
 }
