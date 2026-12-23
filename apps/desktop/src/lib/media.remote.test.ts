@@ -339,7 +339,6 @@ describe('resolveMediaPlaybackSrc', () => {
       resolveMediaPlaybackSrc('/tmp/clip.mp4', { connectionId: 'local', profile: 'laptop' }, 'sess-local')
     ).resolves.toBe(ownerResolved)
   })
-
 })
 
 describe('gatewayMediaDataUrl', () => {
@@ -504,4 +503,21 @@ describe('downloadGatewayMediaFile', () => {
       })
     })
   })
+})
+
+it('loads embedded Mira screenshots from the owning gateway instead of the native file picker', async () => {
+  const api = vi.fn().mockResolvedValue({ dataUrl: 'data:image/png;base64,AA==' })
+  const readFileDataUrl = vi.fn()
+  vi.stubGlobal('hermesDesktop', { hostAppearance: {}, api, readFileDataUrl })
+  try {
+    expect(await resolveMediaDisplaySrc('/tmp/shot.png', { connectionId: 'local', profile: 'design' })).toBe(
+      'data:image/png;base64,AA=='
+    )
+    expect(readFileDataUrl).not.toHaveBeenCalled()
+    expect(api).toHaveBeenCalledWith(
+      expect.objectContaining({ profile: 'design', path: '/api/fs/read-data-url?path=%2Ftmp%2Fshot.png' })
+    )
+  } finally {
+    vi.unstubAllGlobals()
+  }
 })

@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const { readDesktopFileDataUrl } = vi.hoisted(() => ({ readDesktopFileDataUrl: vi.fn() }))
 
 vi.mock('@/lib/desktop-fs', () => ({
+  desktopFsRequestRouteKey: () => 'remote',
   isDesktopFsRemoteMode: () => true,
   readDesktopFileDataUrl,
   readDesktopFileText: vi.fn()

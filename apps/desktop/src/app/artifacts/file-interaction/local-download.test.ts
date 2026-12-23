@@ -1,4 +1,4 @@
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import type { ArtifactRecord } from '../artifact-utils'
 
@@ -18,6 +18,9 @@ const artifact: ArtifactRecord = {
 
 const owner = { connectionId: 'office', profile: 'writer' }
 
+beforeEach(() => {
+  vi.stubGlobal('window', globalThis)
+})
 afterEach(() => vi.unstubAllGlobals())
 
 it.each(['gateway', 'external'])(

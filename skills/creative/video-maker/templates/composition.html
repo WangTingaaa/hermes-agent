@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; background:#111117; color:#fffff5; font-family:system-ui,sans-serif }
+main { position:relative; width:${width}px; height:${height}px; overflow:hidden; container-type:size; background:#182c29 }
+main::before { content:""; position:absolute; inset:-50%; background:repeating-radial-gradient(circle at 72% 44%,transparent 0 3cqw,#bafa852f 3cqw 3.12cqw); animation:drift ${duration}s linear both }
+@keyframes drift { from { transform:translateX(-7%) } to { transform:translateX(7%) } }
+section { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:8cqw; opacity:0; animation:scene ${seconds}s both }
+section:first-child { animation-name:opening }
+@keyframes opening {
+  0%,86% { opacity:1; transform:none }
+  100% { opacity:0; transform:translateY(-3cqmin) }
+}
+section:nth-child(even) { color:#d3ff82 }
+small { font:500 3cqmin monospace; letter-spacing:.12em; border-top:.45cqmin solid; padding-top:2cqmin }
+h1 { font-size:10cqmin; line-height:1.14; letter-spacing:-.04em; margin:4cqmin 0; text-wrap:balance; overflow-wrap:anywhere }
+@keyframes scene {
+  0% { opacity:0; transform:translateY(5cqmin) }
+  14%,86% { opacity:1; transform:none }
+  100% { opacity:0; transform:translateY(-3cqmin) }
+}
+</style>
+</head>
+<body>
+<main id="film" data-no-timeline data-composition-id="film" data-start="0" data-duration="$duration" data-width="$width" data-height="$height">
+$scenes
+</main>
+</body>
+</html>

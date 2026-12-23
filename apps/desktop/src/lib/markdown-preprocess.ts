@@ -1,5 +1,6 @@
 import { normalizeMathDelimiters } from '@assistant-ui/react-streamdown'
 
+import { mapDeliveryFiles } from '@/lib/delivery-files'
 import { isLikelyProseFence, sanitizeLanguageTag } from '@/lib/markdown-code'
 import { clampHtmlNestingDepth } from '@/lib/markdown-html-depth'
 import { isLocalFilesystemImageTarget, mediaImageMarkdownHref, mediaKind, mediaMarkdownHref } from '@/lib/media'
@@ -758,6 +759,14 @@ function routeFileLinksToPreview(text: string): string {
   })
 }
 
+function linkDeliveryFiles(text: string): string {
+  return mapDeliveryFiles(text, (name, target) => {
+    // Keep large supporting images behind a click instead of loading every frame.
+    const href = mediaKind(target) === 'video' ? mediaMarkdownHref(target) : previewMarkdownHref(target)
+    return '[' + name + '](' + href + ')'
+  })
+}
+
 // Mirror of the bundled grounded-citations skill's `_split_draft()`: find the
 // LAST `Sources` header, then collect entry ids only from the section that
 // header opens (fenced code excluded). A marker survives only when this
@@ -1397,7 +1406,9 @@ export function preprocessMarkdown(text: string): string {
       const { text: prose, restore } = liftDirectives(part)
 
       return restore(
-        clampHtmlNestingDepth(normalizeVisibleProse(stripPreviewTargets(normalizeProseMath(prose)), sourceListIds))
+        clampHtmlNestingDepth(
+          normalizeVisibleProse(linkDeliveryFiles(stripPreviewTargets(normalizeProseMath(prose))), sourceListIds)
+        )
       )
     })
     .join('')

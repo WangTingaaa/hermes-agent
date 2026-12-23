@@ -1,13 +1,13 @@
 ---
 name: anatomy
-description: Create interactive isometric SVG explanations.
-version: 1.1.2
+description: Create interactive isometric SVG figures and PDF sheets.
+version: 1.2.0
 author: "Ryan (@wheresryan22), Hermes Agent (Hermes adaptation)"
 license: MIT
 platforms: [macos, linux, windows]
 metadata:
   hermes:
-    tags: [svg, isometric, illustration, interactive, diagrams]
+    tags: [svg, isometric, illustration, interactive, diagrams, pdf, webgl]
     category: creative
 ---
 
@@ -15,8 +15,14 @@ metadata:
 
 Explain a technical idea as a detailed physical instrument built with SVG:
 springs, rails, gauges, moving drawers or other mechanisms whose motion explains
-the concept. The bundled geometry kit, React components and eight examples work
+the concept. The bundled geometry kit, React components and nine examples work
 offline; WebGL and true 3D are optional.
+
+## Delivery
+
+第一行直接给出可点击的成品链接，例如 `[点击预览交互图解](</absolute/path/figure.html>)`。用实际存在的文件绝对路径替换示例，链接文字跟随用户语言。输出正常 Markdown，链接外不加反引号。不要只列文件名、目录、通配符或声称侧栏已打开。即使已调用 `desktop_preview`，仍要给链接。
+
+有 PDF 时单列下载链接。交互页面应能离线运行，发布前检查外部依赖。
 
 ## When to Use
 
@@ -53,7 +59,7 @@ python <skill-dir>/scripts/start.py <output-dir> --theme light
 ```
 
 Use the theme the user requested. The starter defaults to light, copies the
-smallest existing example with its dependencies and license, and builds it.
+dial-indicator example with its dependencies and license, and builds it.
 It refuses a nonempty destination. If the user already has files there, inspect
 and continue their work instead of replacing it. This baseline is a dial
 indicator, not the requested explanation; adapt its geometry, model, controls,
@@ -78,6 +84,22 @@ python <skill-dir>/scripts/run.py <skill-dir>/scripts/lines.mjs <page.html> --ou
 The starter includes only core SVG dependencies. Copy additional kit modules
 only when the figure needs them. Built standalone HTML embeds runtime and styles
 and can be opened offline. Keep source files portable alongside their license.
+
+### Printable figures
+
+For a poster, drawing or printable handout, use `references/print.md`. Work in
+a project copy. Build the light page and write a matching `sheet.mjs` beside
+it. The switch in `examples/push-button/` shows how to label parts and capture
+different poses. Use `terminal` with the managed runner.
+
+```sh
+python "<skill-dir>/scripts/run.py" "<skill-dir>/scripts/print.mjs" "<project>/sheet.mjs" --format poster
+```
+
+The default paper is A4. Add `--letter` for US Letter. Use `drawing` for a
+technical plate or `detailed` for a two-page handout. Verify the page count,
+labels and margins. Keep the PDF alongside the HTML and rebuild if the example
+checks for a PDF before showing its link. Skip printing for interactive-only work.
 
 ## Quick Reference
 
@@ -129,7 +151,8 @@ and can be opened offline. Keep source files portable alongside their license.
    assemblies or true 3D, use the matching recorded-shape audit; never claim an
    audit ran merely because a simple build accepted an unused `--audit` flag.
 8. Deliver the requested HTML/SVG or integrated component and its actual path,
-   with checks and limitations. Open it with `browser_exec` when requested.
+   with checks and limitations. On Desktop, open the generated HTML using
+   `desktop_preview(action="open", url="/absolute/path/figure.html")` when available.
    Consult `publish.md` only for an explicit gallery request; do not fabricate
    session usage or inspect unrelated sessions for gallery metadata.
 

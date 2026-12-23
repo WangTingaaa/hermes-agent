@@ -1,6 +1,7 @@
 import { fileUrlToNativePath } from '@hermes/shared'
 
 import { mediaTagValues } from '@/lib/chat-messages/parts'
+import { mapDeliveryFiles } from '@/lib/delivery-files'
 import {
   downloadGatewayMediaFile,
   type GatewayFileOrigin,
@@ -376,6 +377,12 @@ function collectMarkdownLinks(text: string, pushValue: PushValue, produced: bool
  *  Elsewhere a bare local path or a markdown link to one counts only when `createdAt` says it was made;
  *  MEDIA tags, `#media:` links, embedded images and web links stay as they are. */
 function collectArtifactsFromText(text: string, pushValue: PushValue, produced = false): void {
+  if (!produced && text.includes('`')) {
+    mapDeliveryFiles(text, (name, path) => {
+      pushValue(path)
+      return name
+    })
+  }
   collectMediaValues(text, pushValue)
 
   for (const match of text.matchAll(MARKDOWN_IMAGE_RE)) {

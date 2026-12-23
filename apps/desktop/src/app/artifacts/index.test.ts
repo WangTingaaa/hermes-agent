@@ -807,3 +807,10 @@ describe('loadArtifactsForSessions', () => {
     expect(String(result.failures[0]?.error)).toContain('transcript page exceeds the Desktop safe-load limit')
   })
 })
+
+it('includes the movie and HTML preview from the assistant delivery list', () => {
+  const artifacts = collectArtifactsForSession(makeSession(), [
+    { role: 'assistant', content: '交付文件（位于 `/work/本次作品/`）：\n- `demo.mp4`\n- `preview.html`' }
+  ])
+  expect(artifacts.map(a => a.value).sort()).toEqual(['/work/本次作品/demo.mp4', '/work/本次作品/preview.html'])
+})

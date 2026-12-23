@@ -3,9 +3,18 @@ import { memo, useEffect, useState } from 'react'
 import { CopyButton } from '@/components/ui/copy-button'
 import { PathText } from '@/components/ui/path-text'
 import { PixelIcon } from '@/components/ui/pixel-icon'
+import { useI18n } from '@/i18n'
 import { ExternalLink, hostPathLabel, urlSlugTitleLabel, useLinkTitle } from '@/lib/external-link'
-import { type MediaReadIntent, resolveMediaDisplaySrc } from '@/lib/media'
+import { FolderOpen } from '@/lib/icons'
+import {
+  filePathFromMediaPath,
+  isLocalFilesystemImageTarget,
+  isRemoteGateway,
+  type MediaReadIntent,
+  resolveMediaDisplaySrc
+} from '@/lib/media'
 import { fmtDayTime } from '@/lib/time'
+import { notifyError } from '@/store/notifications'
 
 import { type ArtifactFilter, type ArtifactRecord, paginationItems } from '../artifacts/artifact-utils'
 import type { IndexedChat } from '../artifacts/item-index-snapshot'
@@ -150,6 +159,22 @@ interface ItemTableRowProps {
 
 const ItemTableRow = memo(function ItemTableRow({ chat, copyPathLabel, item, onOpen, onOpenChat }: ItemTableRowProps) {
   const link = item.kind === 'link'
+  const { t } = useI18n()
+  const canReveal =
+    !link &&
+    chat?.connectionId === 'local' &&
+    !isRemoteGateway() &&
+    window.hermesDesktop?.revealPath &&
+    isLocalFilesystemImageTarget(item.value)
+  async function reveal() {
+    try {
+      if (!(await window.hermesDesktop?.revealPath?.(filePathFromMediaPath(item.value)))) {
+        throw new Error(t.preview.missingTarget)
+      }
+    } catch (error) {
+      notifyError(error, t.artifacts.openFailed)
+    }
+  }
 
   return (
     <tr>
@@ -174,6 +199,17 @@ const ItemTableRow = memo(function ItemTableRow({ chat, copyPathLabel, item, onO
               <ExternalLink className="library-url hover:underline" href={item.href} title={item.value}>
                 {hostPathLabel(item.value)}
               </ExternalLink>
+            ) : canReveal ? (
+              <button
+                aria-label={t.fileMenu.revealFileManager + ' ' + item.label}
+                className="flex w-full min-w-0 items-center gap-1 hover:underline"
+                onClick={() => void reveal()}
+                title={t.fileMenu.revealFileManager}
+                type="button"
+              >
+                <FolderOpen className="size-3.5 shrink-0" />
+                <PathText className="min-w-0" path={item.value} />
+              </button>
             ) : (
               <PathText path={item.value} />
             )}

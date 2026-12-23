@@ -498,6 +498,9 @@ importers:
       remark-parse:
         specifier: 11.0.0
         version: 11.0.0(supports-color@11.0.0)
+      three-r128:
+        specifier: npm:three@0.128.0
+        version: three@0.128.0
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -6386,6 +6389,9 @@ packages:
   terminal-size@4.0.1:
     resolution: {integrity: sha512-avMLDQpUI9I5XFrklECw1ZEUPJhqzcwSWsyyI8blhRLT+8N1jLJWLWWYQpB2q2xthq8xDvjZPISVh53T/+CLYQ==}
     engines: {node: '>=18'}
+
+  three@0.128.0:
+    resolution: {integrity: sha512-i0ap/E+OaSfzw7bD1TtYnPo3VEplkl70WX5fZqZnfZsE3k3aSFudqrrC9ldFZfYFkn1zwDmBcdGfiIm/hnbyZA==}
 
   three@0.180.0:
     resolution: {integrity: sha512-o+qycAMZrh+TsE01GqWUxUIKR1AL0S8pq7zDkYOQw8GqfX8b8VoCKYUoHbhiX5j+7hr8XsuHDVU6+gkQJQKg9w==}
@@ -13254,6 +13260,8 @@ snapshots:
       rimraf: 2.6.3
 
   terminal-size@4.0.1: {}
+
+  three@0.128.0: {}
 
   three@0.180.0: {}
 

@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
 import { isMarkdownDocumentPath, mediaMarkdownHref } from '@/lib/media'
 
 import { MarkdownTextContent } from './markdown-text'
@@ -32,7 +33,7 @@ describe('markdown documents delivered via MEDIA', () => {
     // Two buttons now: Download + Open preview (maintainer-requested).
     const buttons = await screen.findAllByRole('button')
     expect(buttons.length).toBe(2)
-    expect(screen.getByText('Download')).toBeTruthy()
+    expect(screen.getByText(TRANSLATIONS[DEFAULT_LOCALE].fileMenu.download)).toBeTruthy()
     expect(screen.queryByText(/^Loading /)).toBeNull()
     expect(screen.getByText('report.md')).toBeTruthy()
   })
@@ -49,7 +50,7 @@ describe('markdown documents delivered via MEDIA', () => {
 
     const buttons = await screen.findAllByRole('button')
     expect(buttons.length).toBe(2)
-    expect(screen.getByText('Download')).toBeTruthy()
+    expect(screen.getByText(TRANSLATIONS[DEFAULT_LOCALE].fileMenu.download)).toBeTruthy()
     expect(screen.getByText('archive.zip')).toBeTruthy()
     expect(screen.queryByText(/^Open archive/)).toBeNull()
   })
@@ -63,7 +64,7 @@ describe('markdown documents delivered via MEDIA', () => {
 
     const buttons = await screen.findAllByRole('button')
     expect(buttons.length).toBe(2)
-    expect(screen.getByText('Download')).toBeTruthy()
+    expect(screen.getByText(TRANSLATIONS[DEFAULT_LOCALE].fileMenu.download)).toBeTruthy()
     expect(screen.getByText('report.pdf')).toBeTruthy()
     expect(screen.queryByText(/^Open report/)).toBeNull()
   })

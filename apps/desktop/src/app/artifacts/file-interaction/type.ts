@@ -24,7 +24,10 @@ export interface ArtifactPreviewDialogProps {
 }
 
 export type ArtifactFilePreview =
-  { kind: 'image' | 'pdf'; src: string } | { kind: 'text'; text: string; truncated?: boolean } | { kind: 'unsupported' }
+  | { kind: 'image' | 'pdf' | 'audio' | 'video'; src: string }
+  | { kind: 'html'; document: string; scripts: boolean }
+  | { kind: 'text'; text: string; truncated?: boolean }
+  | { kind: 'unsupported' }
 
 export interface ArtifactImagePreviewProps {
   label: string

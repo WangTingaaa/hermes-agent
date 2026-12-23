@@ -1,6 +1,8 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
+
 import { MarkdownTextContent } from './markdown-text'
 
 // Regression for #82140: a plain filesystem href in assistant markdown
@@ -21,7 +23,7 @@ describe('MarkdownLink filesystem hrefs', () => {
     // PreviewAttachment paints the filename + an Open preview button —
     // that's the view-time door, not a dead <a>.
     await screen.findByText('report.md')
-    expect(screen.getByRole('button', { name: 'Open preview' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].preview.openPreview })).toBeTruthy()
     expect(document.querySelector('a[href="/home/user/report.md"]')).toBeNull()
   })
 
@@ -32,7 +34,7 @@ describe('MarkdownLink filesystem hrefs', () => {
 
     await screen.findByText('notes.txt')
     await screen.findByText('todo.md')
-    expect(screen.getAllByRole('button', { name: 'Open preview' })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].preview.openPreview })).toHaveLength(2)
   })
 
   it('routes angle-bracket file links whose path contains spaces', async () => {
@@ -42,7 +44,7 @@ describe('MarkdownLink filesystem hrefs', () => {
     render(<MarkdownTextContent isRunning={false} text={'See [notes](<~/My Notes/todo with spaces.md>)'} />)
 
     await screen.findByText('todo with spaces.md')
-    expect(screen.getByRole('button', { name: 'Open preview' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].preview.openPreview })).toBeTruthy()
     expect(screen.queryByText(/blocked/)).toBeNull()
   })
 
@@ -53,7 +55,7 @@ describe('MarkdownLink filesystem hrefs', () => {
     render(<MarkdownTextContent isRunning={false} text={'See [notes](~/My%20Notes/todo%20with%20spaces.md)'} />)
 
     await screen.findByText('todo%20with%20spaces.md')
-    expect(screen.getByRole('button', { name: 'Open preview' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].preview.openPreview })).toBeTruthy()
   })
 
   it('renders a media player for a media-extension path link', async () => {
@@ -74,7 +76,17 @@ describe('MarkdownLink filesystem hrefs', () => {
     // Fragment anchors survive untouched; relative links are NOT rewritten
     // (they keep Streamdown's pre-existing handling) — neither gains a
     // preview affordance.
-    expect(screen.queryByRole('button', { name: 'Open preview' })).toBeNull()
+    expect(screen.queryByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].preview.openPreview })).toBeNull()
     expect(document.querySelector('a[href="#section-2"]')).not.toBeNull()
   })
+})
+
+it('renders a delivery list with an inline movie and a preview action for each supporting file', async () => {
+  const text =
+    '**交付文件**（位于 `/Users/tina/assets/monkey-banana/`）：\n\n- `scene-01-whiteboard.mp4` — 1.1 MB\n- `preview.html` — 可交互预览\n- `regions.png`'
+  const { container, unmount } = render(<MarkdownTextContent isRunning={false} text={text} />)
+  await waitFor(() => expect(container.querySelector('video[controls]')).not.toBeNull())
+  expect(screen.getByTitle('/Users/tina/assets/monkey-banana/preview.html')).toBeTruthy()
+  expect(screen.getAllByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].preview.openPreview })).toHaveLength(2)
+  unmount()
 })

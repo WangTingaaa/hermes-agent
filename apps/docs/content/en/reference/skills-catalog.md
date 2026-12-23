@@ -34,6 +34,7 @@ If a skill is missing from this list but present in the repo, the catalog is reg
 
 | Skill | Description | Path |
 |-------|-------------|------|
+| [`anatomy`](../user-guide/skills/bundled/creative/creative-anatomy.md) | Create interactive isometric SVG figures and PDF sheets. | `creative/anatomy` |
 | [`architecture-diagram`](../user-guide/skills/bundled/creative/creative-architecture-diagram.md) | Dark-themed SVG architecture/cloud/infra diagrams as HTML. | `creative/architecture-diagram` |
 | [`ascii-video`](../user-guide/skills/bundled/creative/creative-ascii-video.md) | ASCII video: convert video/audio to colored ASCII MP4/GIF. | `creative/ascii-video` |
 | [`baoyu-infographic`](../user-guide/skills/bundled/creative/creative-baoyu-infographic.md) | Infographics: 21 layouts x 21 styles (信息图, 可视化). | `creative/baoyu-infographic` |
@@ -43,6 +44,8 @@ If a skill is missing from this list but present in the repo, the catalog is reg
 | [`p5js`](../user-guide/skills/bundled/creative/creative-p5js.md) | p5.js sketches: gen art, shaders, interactive, 3D. | `creative/p5js` |
 | [`popular-web-designs`](../user-guide/skills/bundled/creative/creative-popular-web-designs.md) | 54 real design systems (Stripe, Linear, Vercel) as HTML/CSS. | `creative/popular-web-designs` |
 | [`songwriting-and-ai-music`](../user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md) | Songwriting craft and Suno AI music prompts. | `creative/songwriting-and-ai-music` |
+| [`srt-whiteboard-animation`](../user-guide/skills/bundled/creative/creative-srt-whiteboard-animation.md) | Turn SRT subtitles into hand-drawn explainer videos. | `creative/srt-whiteboard-animation` |
+| [`video-maker`](../user-guide/skills/bundled/creative/creative-video-maker.md) | Preview motion graphics and export MP4 with HyperFrames. | `creative/video-maker` |
 
 ## devops
 

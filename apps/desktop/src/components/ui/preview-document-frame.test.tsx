@@ -20,9 +20,14 @@ it.each(['allow-scripts', ''])('sends browser HTML only to its own isolated fram
   expect(frame.getAttribute('sandbox')).toBe('allow-scripts')
   const send = vi.spyOn(frame.contentWindow!, 'postMessage')
   fireEvent.load(frame)
-  expect(send).toHaveBeenLastCalledWith({
-    type: 'hermes-preview-document', html: '<h1>private</h1>', scripts: sandbox === 'allow-scripts'
-  }, '*')
+  expect(send).toHaveBeenLastCalledWith(
+    {
+      type: 'hermes-preview-document',
+      html: '<h1>private</h1>',
+      scripts: sandbox === 'allow-scripts'
+    },
+    '*'
+  )
   rerender(<PreviewDocumentFrame sandbox={sandbox} srcDoc="<h1>updated</h1>" />)
   expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ html: '<h1>updated</h1>' }), '*')
 })
@@ -33,4 +38,20 @@ it('keeps native Desktop srcdoc and its original script permission', () => {
   expect(frame.getAttribute('srcdoc')).toBe('<h1>native</h1>')
   expect(frame.getAttribute('sandbox')).toBe('')
   expect(frame.getAttribute('src')).toBeNull()
+})
+
+it('inlines pinned Three.js scripts in a nested sandbox without allowing new origins', async () => {
+  const { composeRemotePreview } = await import('@/lib/local-preview')
+  const { inlineThree } = await import('@/lib/preview-three')
+  const page =
+    '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>'
+  const wrapper = composeRemotePreview(page)!
+  const doc = new DOMParser().parseFromString(inlineThree(wrapper.document), 'text/html')
+  const child = doc.querySelector('iframe')!
+  expect(child.getAttribute('sandbox')).toBe('allow-scripts')
+  expect(child.srcdoc).toBe(inlineThree(page))
+  expect(child.srcdoc.includes('THREE.OrbitControls')).toBe(true)
+  expect(child.srcdoc.includes('script src=')).toBe(false)
+  const unknown = '<script src="https://example.org/three@0.128.0/build/three.min.js"></script>'
+  expect(inlineThree(unknown)).toBe(unknown)
 })

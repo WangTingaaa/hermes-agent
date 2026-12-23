@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '@/i18n'
 import { _resetItemIndexForTests } from '@/store/item-index'
 import { $removedSessionIds } from '@/store/session-removal'
 import { $shellChoice } from '@/store/shell-variant'
@@ -44,11 +45,13 @@ beforeEach(() => {
   vi.stubGlobal('hermesDesktop', {
     readFileText: vi.fn().mockResolvedValue({ path: '/out/brief.md', text: '# Brief\n\nLaunch checklist ready.' }),
     saveGatewayFile: vi.fn().mockResolvedValue({ saved: true }),
-    api: vi.fn().mockImplementation((req: { path?: string }) =>
-      req?.path?.includes('/api/fs/read-text')
-        ? Promise.resolve({ path: '/out/brief.md', text: '# Brief\n\nLaunch checklist ready.' })
-        : Promise.resolve('data:image/png;base64,AA==')
-    )
+    api: vi
+      .fn()
+      .mockImplementation((req: { path?: string }) =>
+        req?.path?.includes('/api/fs/read-text')
+          ? Promise.resolve({ path: '/out/brief.md', text: '# Brief\n\nLaunch checklist ready.' })
+          : Promise.resolve('data:image/png;base64,AA==')
+      )
   })
 })
 
@@ -65,7 +68,9 @@ afterEach(() => {
 const mount = (path = '/') =>
   render(
     <MemoryRouter initialEntries={[path]}>
-      <LibraryPage />
+      <I18nProvider configClient={null} initialLocale="en">
+        <LibraryPage />
+      </I18nProvider>
     </MemoryRouter>
   )
 
@@ -260,4 +265,67 @@ it('keeps the item details copy path control on the path row, not in the left pa
   expect(within(pathRow).getByText(/brief\.md/)).toBeTruthy()
   expect(meta.querySelectorAll('.library-preview-actions')).toHaveLength(1)
   expect(copy.closest('.library-preview-meta')).toBe(meta)
+})
+
+it.each(['local', 'studio'])('opens a sandboxed HTML preview and reveals only local files (%s)', async connection => {
+  listAllProfileSessions.mockResolvedValue({
+    sessions: [{ id: 'art', profile: 'design', connection_id: connection, last_active: 10, message_count: 1 }]
+  })
+  getSessionMessages.mockResolvedValue({
+    session_id: 'art',
+    messages: [{ role: 'assistant', timestamp: 1000, content: 'MEDIA:/out/preview.html' }]
+  })
+  const api = vi
+    .fn()
+    .mockResolvedValue({ dataUrl: 'data:text/html;base64,' + btoa('<p>Hello</p><script>void 0</script>') })
+  const revealPath = vi.fn().mockResolvedValue(true)
+  vi.stubGlobal('hermesDesktop', { api, revealPath })
+  mount('/?tab=file')
+  const button = await screen.findByRole('button', { name: 'preview.html' })
+  const location = screen.queryByRole('button', { name: /.+ preview\.html$/ })
+  if (connection === 'local') {
+    fireEvent.click(location!)
+    expect(revealPath).toHaveBeenCalledWith('/out/preview.html')
+  } else {
+    expect(location).toBeNull()
+  }
+  fireEvent.click(button)
+  const frame = await waitFor(() => {
+    const result = document.querySelector('iframe[title="preview.html"]')
+    expect(result).toBeTruthy()
+    return result!
+  })
+  expect(frame.getAttribute('sandbox')).toBe('allow-scripts')
+  expect(frame.getAttribute('srcdoc')).toContain('Hello')
+  expect(api).toHaveBeenCalledWith(
+    expect.objectContaining({
+      profile: 'design',
+      connectionId: connection,
+      path: expect.stringContaining('/api/fs/read-data-url?')
+    })
+  )
+})
+
+it('plays a clip on a refreshed Mira webview with an older host and can reveal the original', async () => {
+  listAllProfileSessions.mockResolvedValue({
+    sessions: [{ id: 'film', profile: 'design', connection_id: 'local', last_active: 10, message_count: 1 }]
+  })
+  getSessionMessages.mockResolvedValue({
+    session_id: 'film',
+    messages: [{ role: 'assistant', timestamp: 1000, content: 'MEDIA:/out/compound-interest-30s.mp4' }]
+  })
+  const getGatewayFileStreamUrl = vi
+    .fn()
+    .mockRejectedValue(new Error("No handler registered for 'hermes:media-stream'"))
+  const api = vi.fn().mockResolvedValue({ dataUrl: 'data:video/mp4;base64,AAAA' })
+  const revealPath = vi.fn().mockResolvedValue(true)
+  vi.stubGlobal('hermesDesktop', { api, hostAppearance: {}, revealPath, getGatewayFileStreamUrl })
+  mount('/?tab=file')
+  fireEvent.click(await screen.findByRole('button', { name: 'compound-interest-30s.mp4' }))
+  await waitFor(() => expect(document.querySelector('video')?.src).toBe('data:video/mp4;base64,AAAA'))
+  expect(getGatewayFileStreamUrl).toHaveBeenCalled()
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name: /Show in|Open containing|打开所在|Reveal/i })
+  )
+  expect(revealPath).toHaveBeenCalledWith('/out/compound-interest-30s.mp4')
 })

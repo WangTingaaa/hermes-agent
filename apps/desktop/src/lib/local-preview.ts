@@ -2,13 +2,13 @@ import { fileUrlToNativePath } from '@hermes/shared'
 import DOMPurify from 'dompurify'
 
 import {
+  desktopFsRequestRouteKey,
   type DesktopFsSessionScope,
   isDesktopFsRemoteMode,
   readDesktopFileDataUrl,
   readDesktopFileText
 } from '@/lib/desktop-fs'
 import { isWindowsAbsolutePath } from '@/lib/path-compare'
-import { isWenjingEmbeddedDesktop } from '@/lib/platform'
 import { classifyLocalPreviewFile, fileBasename } from '@/lib/preview-file-target'
 import type { PreviewTarget } from '@/store/preview'
 
@@ -240,7 +240,10 @@ function matchRangeAtRuleEnd(css: string, index: number): number | null {
 
     const next = css[end]
 
-    if (next !== undefined && (CSS_WS_CHAR.test(next) || next === '(' || next === '/' || next === '"' || next === "'")) {
+    if (
+      next !== undefined &&
+      (CSS_WS_CHAR.test(next) || next === '(' || next === '/' || next === '"' || next === "'")
+    ) {
       return end
     }
   }
@@ -961,18 +964,20 @@ export async function prepareRemoteHtmlTarget(
   }
 }
 
-async function enrichPreviewTarget(target: PreviewTarget | null, scope?: DesktopFsSessionScope): Promise<PreviewTarget | null> {
-  if (
-    !target ||
-    target.kind !== 'file' ||
-    target.previewKind === 'image' ||
-    target.previewKind === 'pdf'
-  ) {
+async function enrichPreviewTarget(
+  target: PreviewTarget | null,
+  scope?: DesktopFsSessionScope
+): Promise<PreviewTarget | null> {
+  if (!target || target.kind !== 'file' || target.previewKind === 'image' || target.previewKind === 'pdf') {
     return target
   }
 
   if (target.previewKind === 'html') {
-    return prepareRemoteHtmlTarget(target, scope)
+    // Native Electron renders the original file URL. Wenjing and gateway-owned
+    // files need authenticated HTML bytes for the sandbox, even in a local window.
+    return desktopFsRequestRouteKey({ sessionScope: scope }) === 'local'
+      ? target
+      : prepareRemoteHtmlTarget(target, scope)
   }
 
   try {

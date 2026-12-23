@@ -9,9 +9,15 @@ import {
 } from '@/api/client'
 import type { HermesConnection } from '@/global'
 import { translateNow } from '@/i18n'
-import { desktopFsCacheKey, type DesktopFsSessionScope, isReadFileErrorResult, readDesktopFileDataUrl } from '@/lib/desktop-fs'
+import {
+  desktopFsCacheKey,
+  type DesktopFsSessionScope,
+  isReadFileErrorResult,
+  readDesktopFileDataUrl
+} from '@/lib/desktop-fs'
 import { hostHas } from '@/lib/host-capabilities'
 import { LruCache } from '@/lib/lru-cache'
+import { isWenjingEmbeddedDesktop } from '@/lib/platform'
 import { capitalize } from '@/lib/text'
 import { notify, notifyError } from '@/store/notifications'
 import { $connection } from '@/store/session'
@@ -260,6 +266,40 @@ async function readOwnerMediaDataUrl(path: string, via: OwnerScope, sessionId?: 
   return typeof result === 'string' ? result : result.dataUrl || ''
 }
 
+async function embeddedMediaSrc(
+  path: string,
+  via: OwnerScope = {},
+  scopedSessionId: string | undefined,
+  intent: MediaReadIntent
+) {
+  if (intent === 'automatic' && deferNetworkPreview(path)) {
+    return ''
+  }
+  return readOwnerMediaDataUrl(path, via, scopedSessionId)
+}
+
+async function resolveHostStream(
+  stream: Promise<string>,
+  path: string,
+  via: OwnerScope = {},
+  sessionId: string | undefined,
+  owned: boolean
+) {
+  // A refreshed webview can have a newer preload than its running Electron main.
+  // Only fall back for a missing IPC handler, keeping gateway limits and ownership.
+  if (!isWenjingEmbeddedDesktop()) {
+    return stream
+  }
+  try {
+    return await stream
+  } catch (error) {
+    if (!/No handler registered for ['"]?hermes:media-stream/.test(String(error))) {
+      throw error
+    }
+    return readOwnerMediaDataUrl(path, via, owned ? sessionId : undefined)
+  }
+}
+
 export async function resolveMediaDisplaySrc(
   path: string,
   owner?: OwnerScope,
@@ -285,6 +325,12 @@ export async function resolveMediaDisplaySrc(
     : owner
   const scopedSessionId = session && sessionId ? sessionId : undefined
   const nativeReader = window.hermesDesktop?.readFileDataUrl
+
+  // Embedded Mira's native picker only knows user-selected files. Tool output
+  // (including browser screenshots) belongs to the session's gateway.
+  if (isWenjingEmbeddedDesktop()) {
+    return embeddedMediaSrc(path, via, scopedSessionId, intent)
+  }
 
   // An explicit local owner is this device, even with a remote foreground.
   // Keep the native reader and its configured size cap; the backend preview
@@ -411,10 +457,10 @@ export async function resolveMediaPlaybackSrc(path: string, owner?: OwnerScope, 
     const session = sessionId ? sessionFileOwnerScope(sessionId) : null
     const inheritOwnerConnection = Boolean(
       session &&
-        !session.connectionId &&
-        owner?.connectionId &&
-        !ambientOwnerConnectionId() &&
-        (!owner.profile || owner.profile === session.profile)
+      !session.connectionId &&
+      owner?.connectionId &&
+      !ambientOwnerConnectionId() &&
+      (!owner.profile || owner.profile === session.profile)
     )
     const via: OwnerScope | undefined = session
       ? { ...session, ...(inheritOwnerConnection ? { connectionId: owner?.connectionId } : {}) }
@@ -424,13 +470,15 @@ export async function resolveMediaPlaybackSrc(path: string, owner?: OwnerScope, 
       const conn = $connection.get()
 
       // A tile keeps its owner's profile for every ticket, renewals included, as its image reads do.
-      return window.hermesDesktop.getGatewayFileStreamUrl({
+      const stream = window.hermesDesktop.getGatewayFileStreamUrl({
         connectionId: via?.connectionId || conn?.connectionId,
         // The gateway OS owns file-URI conversion, including drive letters and UNC hosts.
         path,
         profile: via?.profile || conn?.profile,
         ...(session ? { sessionId } : {})
       })
+
+      return resolveHostStream(stream, path, via, sessionId, Boolean(session))
     }
 
     // A pinned owner, `local` included, may follow a profile SSH/URL override, so main resolves

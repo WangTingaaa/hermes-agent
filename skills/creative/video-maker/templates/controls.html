@@ -1,0 +1,60 @@
+<style>
+body { display:grid; min-height:100dvh; align-content:center; justify-items:center }
+#film, nav { width:min(100vw,calc((100dvh - 56px) * var(--ratio))); height:auto; aspect-ratio:var(--ratio) }
+nav { display:flex; align-items:center; gap:10px; height:56px; aspect-ratio:auto; font:13px system-ui; font-variant-numeric:tabular-nums }
+button { background:#d3ff82; color:#182c29; border:0; border-radius:50%; width:34px; height:34px; cursor:pointer }
+input { flex:1; min-width:0; accent-color:#d3ff82; cursor:pointer }
+</style>
+<nav>
+<button type="button" id="play" aria-label="Play / Pause">▶</button>
+<input type="range" min="0" step="0.01" aria-label="Seek">
+<output></output>
+</nav>
+<script>
+(() => {
+  const film = document.querySelector('#film')
+  const button = document.querySelector('#play')
+  const slider = document.querySelector('nav input')
+  const clock = document.querySelector('nav output')
+  const duration = Number(film.dataset.duration)
+  document.body.style.setProperty('--ratio', film.dataset.width / film.dataset.height)
+  slider.max = duration
+  const animations = film.getAnimations({subtree:true})
+  const playback = film.animate([], duration * 1000)
+  animations.push(playback)
+  let timer
+  function pause() {
+    clearInterval(timer)
+    timer = undefined
+    animations.forEach(animation => animation.pause())
+    button.textContent = '▶'
+  }
+  function display(time) {
+    slider.value = time
+    clock.value = time.toFixed(1) + ' / ' + duration + ' s'
+  }
+  function seek(time) {
+    animations.forEach(animation => { animation.currentTime = time * 1000 })
+    display(time)
+  }
+  button.onclick = () => {
+    if (timer) return pause()
+    if (slider.valueAsNumber >= duration) seek(0)
+    for (const animation of animations) {
+      if (animation.currentTime < animation.effect.getComputedTiming().endTime) animation.play()
+    }
+    button.textContent = 'Ⅱ'
+    timer = setInterval(() => {
+      const time = Math.min(duration, playback.currentTime / 1000)
+      display(time)
+      if (time >= duration) pause()
+    }, 100)
+  }
+  slider.oninput = () => { pause(); seek(slider.valueAsNumber) }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause() }).observe(film)
+  window.addEventListener('pagehide', pause)
+  pause()
+  seek(0)
+})()
+</script>

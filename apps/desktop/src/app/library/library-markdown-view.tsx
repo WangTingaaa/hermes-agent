@@ -14,6 +14,7 @@ import { ESCAPE_PRIORITY, isTopEscapeLayer } from '@/lib/escape-layers'
 import { fmtDateTime } from '@/lib/time'
 
 import type { ArtifactRecord } from '../artifacts/artifact-utils'
+import { RevealFile } from '../artifacts/file-interaction/reveal-file'
 import type { IndexedChat } from '../artifacts/item-index-snapshot'
 
 import { chatOfItem, itemOwner } from './library-actions'
@@ -169,6 +170,7 @@ export function MarkdownPreviewView({
           </div>
         </dl>
         <div className="library-preview-actions">
+          <RevealFile connectionId={chat?.connectionId} path={item.value} />
           <CopyButton
             appearance="icon"
             buttonSize="icon"

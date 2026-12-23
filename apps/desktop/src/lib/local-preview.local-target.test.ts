@@ -12,6 +12,8 @@ const { isDesktopFsRemoteMode } = vi.hoisted(() => ({
 }))
 
 vi.mock('@/lib/desktop-fs', () => ({
+  desktopFsRequestRouteKey: () =>
+    isDesktopFsRemoteMode() || window.hermesDesktop?.hostAppearance ? 'remote' : 'local',
   isDesktopFsRemoteMode,
   readDesktopDir: vi.fn(),
   readDesktopFileDataUrl: vi.fn(),
@@ -19,7 +21,7 @@ vi.mock('@/lib/desktop-fs', () => ({
 }))
 
 import { readDesktopFileDataUrl } from './desktop-fs'
-import { normalizeOrLocalPreviewTarget, decodeRemoteHtml } from './local-preview'
+import { decodeRemoteHtml, normalizeOrLocalPreviewTarget, openPreviewTargetInBrowser } from './local-preview'
 
 const previousDesktop = window.hermesDesktop
 
@@ -37,6 +39,21 @@ describe('normalizeOrLocalPreviewTarget non-previewable results', () => {
 
   afterEach(() => {
     window.hermesDesktop = previousDesktop
+  })
+
+  it('keeps standalone HTML renderable and opens the original file in the browser', async () => {
+    const path = '/work/todo.html'
+    const file = { kind: 'file', label: 'todo.html', path, previewKind: 'html', source: path, url: 'file://' + path }
+    stubNormalization(file)
+    const openPreviewInBrowser = vi.fn()
+    Object.assign(window.hermesDesktop, { openPreviewInBrowser })
+    vi.mocked(readDesktopFileDataUrl).mockResolvedValue('data:application/octet-stream;base64,SGVsbG8=')
+
+    const target = await normalizeOrLocalPreviewTarget(path)
+    expect(target).toEqual(file)
+    expect(readDesktopFileDataUrl).not.toHaveBeenCalled()
+    await openPreviewTargetInBrowser(target!)
+    expect(openPreviewInBrowser).toHaveBeenCalledWith(file.url)
   })
 
   it('opens local Wenjing HTML as a sandbox document even with the legacy normalizer', async () => {

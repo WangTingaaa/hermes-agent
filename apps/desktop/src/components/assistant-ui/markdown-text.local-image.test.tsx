@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
+
 import { MarkdownImage, MarkdownTextContent } from './markdown-text'
 
 const desktopWindow = window as unknown as { hermesDesktop?: Window['hermesDesktop'] }
@@ -72,7 +74,10 @@ describe('MarkdownTextContent local images', () => {
     ['encoded backslash file URL', '![pixel](file:///%5cattacker.example/share/pixel.png)'],
     ['mixed-separator UNC path', '![pixel](/\\attacker.example\\share\\pixel.png)'],
     ['hand-authored #media-image UNC href', '[pixel](#media-image:%5C%5Cattacker.example%5Cshare%5Cpixel.png)'],
-    ['hand-authored #media-image remote file URL', '[pixel](#media-image:file%3A%2F%2Fattacker.example%2Fshare%2Fpixel.png)']
+    [
+      'hand-authored #media-image remote file URL',
+      '[pixel](#media-image:file%3A%2F%2Fattacker.example%2Fshare%2Fpixel.png)'
+    ]
   ])('blocks %s from auto-reading through the file bridge', async (_label, markdown) => {
     const readFileDataUrl = vi.fn().mockResolvedValue('data:image/png;base64,AAAA')
     desktopWindow.hermesDesktop = { readFileDataUrl } as unknown as Window['hermesDesktop']
@@ -113,7 +118,7 @@ describe('MarkdownTextContent local images', () => {
     expect(openExternal).not.toHaveBeenCalled()
     expect(screen.queryByRole('img')).toBeNull()
 
-    const link = screen.getByRole('link', { name: 'Open chart.png' })
+    const link = screen.getByRole('link', { name: TRANSLATIONS[DEFAULT_LOCALE].desktopUi.open + ' chart.png' })
     fireEvent.click(link)
 
     expect(openExternal).toHaveBeenCalledWith('\\\\nas\\share\\chart.png')

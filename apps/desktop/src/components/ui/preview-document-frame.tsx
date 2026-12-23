@@ -1,4 +1,4 @@
-import { type IframeHTMLAttributes, type RefObject, useCallback, useEffect, useRef } from 'react'
+import { type IframeHTMLAttributes, type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 
 import { browserBootstrap, endpointUrl } from '@/lib/browser-transport'
 import { isBrowserHostedDesktop } from '@/lib/platform'
@@ -9,12 +9,37 @@ interface PreviewDocumentFrameProps extends IframeHTMLAttributes<HTMLIFrameEleme
 }
 
 /** A served preview gets its own CSP; srcdoc would inherit the renderer's. */
-export function PreviewDocumentFrame({ frameRef, srcDoc, sandbox, ...props }: PreviewDocumentFrameProps) {
+export function PreviewDocumentFrame({ frameRef, srcDoc: original, sandbox, ...props }: PreviewDocumentFrameProps) {
   const localFrame = useRef<HTMLIFrameElement>(null)
   const frame = frameRef ?? localFrame
   const browser = isBrowserHostedDesktop()
   const src = browser ? endpointUrl('/assets/webapp-preview.html', browserBootstrap()?.basePath || '').href : undefined
   const scripts = sandbox === 'allow-scripts'
+
+  const needsThree = scripts && (original.includes('three.js/r128/') || original.includes('three@0.128.0/'))
+  const [resolved, setResolved] = useState<{ source: string; html: string } | null>(null)
+  const srcDoc = !needsThree ? original : resolved?.source === original ? resolved.html : ''
+
+  useEffect(() => {
+    if (!needsThree) {
+      return
+    }
+    let active = true
+    void import('@/lib/preview-three')
+      .then(({ inlineThree }) => {
+        if (active) {
+          setResolved({ source: original, html: inlineThree(original) })
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setResolved({ source: original, html: original })
+        }
+      })
+    return () => {
+      active = false
+    }
+  }, [needsThree, original])
 
   const send = useCallback(() => {
     if (browser) {
@@ -28,6 +53,5 @@ export function PreviewDocumentFrame({ frameRef, srcDoc, sandbox, ...props }: Pr
     return <iframe {...props} ref={frame} sandbox={sandbox} srcDoc={srcDoc} />
   }
 
-  return <iframe {...props} onLoad={send} ref={frame}
-    referrerPolicy="no-referrer" sandbox="allow-scripts" src={src} />
+  return <iframe {...props} onLoad={send} ref={frame} referrerPolicy="no-referrer" sandbox="allow-scripts" src={src} />
 }

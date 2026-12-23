@@ -4,6 +4,7 @@ import { type ArtifactRecord, openArtifactRecord } from '@/app/artifacts/artifac
 import type { IndexedChat } from '@/app/artifacts/item-index-snapshot'
 import { translateNow } from '@/i18n'
 import { downloadGatewayFileWithFeedback, isArtifactFilePath } from '@/lib/media'
+import { isWenjingEmbeddedDesktop } from '@/lib/platform'
 import { notifyError } from '@/store/notifications'
 import { setSessionOwnerHint } from '@/store/session'
 
@@ -52,5 +53,25 @@ export async function downloadItem(item: ArtifactRecord, chat: IndexedChat | und
 }
 
 /** Open a file item as classic's Library does, through the gateway that owns its chat. */
-export const openFileItem = (item: ArtifactRecord, chat: IndexedChat | undefined): Promise<void> =>
-  openArtifactRecord(item, owner(item, chat), translateNow('artifacts.openFailed'))
+export async function openFileItem(item: ArtifactRecord, chat: IndexedChat | undefined): Promise<void> {
+  if (
+    isWenjingEmbeddedDesktop() &&
+    chat?.connectionId === 'local' &&
+    isArtifactFilePath(item.value) &&
+    /\.(md|markdown)$/i.test(item.value) &&
+    window.hermesDesktop?.previewGatewayFile
+  ) {
+    try {
+      await window.hermesDesktop.previewGatewayFile({
+        path: item.value,
+        sessionId: item.sessionId,
+        connectionId: chat.connectionId,
+        profile: chat.profile
+      })
+    } catch (error) {
+      notifyError(error, translateNow('artifacts.openFailed'))
+    }
+    return
+  }
+  await openArtifactRecord(item, owner(item, chat), translateNow('artifacts.openFailed'))
+}

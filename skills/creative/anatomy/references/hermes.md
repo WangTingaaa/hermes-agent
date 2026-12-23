@@ -7,12 +7,9 @@ changing the cached prompt of an existing conversation.
 
 ## Local resources
 
-The development machine already has the resources used by information-system's
-`vendor/hermes-runtime`: offline archives under `mac/bootstrap` and
-`win/bootstrap`, including Node, Chromium and Python. The extracted Mira
-development runtime is under `~/Library/Caches/mira-development/runtime` on this
-Mac; production Hermes uses its own PM store. These are machine-local locations,
-not paths to embed into generated figures.
+Mira provisions Node and Chromium from the macOS and Windows bootstrap
+archives. The same Anatomy sources run on both platforms. Creating a PDF
+uses managed Chromium and does not require a separate print service.
 
 `scripts/run.py` reads the active PM installation facts for `node` and `chromium`.
 An already installed Node is accepted even if its version differs from the
@@ -38,14 +35,14 @@ user's already configured document tools when requested.
 Upstream: https://github.com/wheresryan22/anatomy
 
 Imported from the user's local checkout at commit
-`e6600ffc4e8e6620eeb45bf49bcdbd5e4b84163f` (MIT, Ryan).
+`1482e8469b0a9e0d8cc18ea2740a01423d29ae80` (MIT, Ryan).
 The kit, example sources, browser scripts and detailed design references are preserved.
-Generated example HTML is excluded; rebuild it with each example's build script.
+Generated HTML and PDF files are excluded; rebuild it with each example's build script.
 Two complex upstream geometry functions carry documented health exceptions so
 the port preserves their behavior. The runner bounds version probes to 10 seconds
 and build/audit/browser commands to two hours.
 The Hermes entry point adds metadata, native-tool guidance, resource resolution
-and a Python runner. Version 1.1 uses `scripts/start.py` to reuse the smallest
+and a Python runner. Version 1.1 uses `scripts/start.py` to reuse the dial-indicator
 example as an immediately buildable, portable baseline. Read `quick-start.md`
 and that baseline first; load long manuals only for a concrete feature or issue.
 The dial-indicator baseline snaps to its correct reading under reduced motion

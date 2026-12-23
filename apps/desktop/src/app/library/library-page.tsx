@@ -14,6 +14,7 @@ import { isMarkdownDocumentPath } from '@/lib/media'
 import { normalize } from '@/lib/text'
 
 import { ARTIFACT_FILTERS, type ArtifactFilter, type ArtifactRecord } from '../artifacts/artifact-utils'
+import { ArtifactPreviewDialog } from '../artifacts/file-interaction/preview-dialog'
 import type { IndexedChat } from '../artifacts/item-index-snapshot'
 import { useRefreshHotkey } from '../hooks/use-refresh-hotkey'
 import { useRouteEnumParam } from '../hooks/use-route-enum-param'
@@ -44,6 +45,12 @@ function matches(item: ArtifactRecord, chat: IndexedChat | undefined, query: str
     item.value.toLowerCase().includes(query) ||
     (chat?.title ?? item.sessionTitle).toLowerCase().includes(query)
   )
+}
+
+function selectedFile(rows: readonly ArtifactRecord[], chats: Record<string, IndexedChat>, id: string | null) {
+  const file = id ? rows.find(item => item.kind === 'file' && item.id === id) : null
+  const chat = file && chatOfItem(chats, file)
+  return file && chat ? { file, chat } : null
 }
 
 const isMarkdownItem = (item: ArtifactRecord) => item.kind === 'file' && isMarkdownDocumentPath(item.value)
@@ -230,6 +237,7 @@ export function LibraryPage(props: ComponentProps<'section'>) {
   const [queries, setQueries] = useState<Record<ArtifactFilter, string>>({ all: '', image: '', file: '', link: '' })
   const [pages, setPages] = useState<Record<ArtifactFilter, number>>({ all: 1, image: 1, file: 1, link: 1 })
   const [preview, setPreview] = useState<null | string>(null)
+  const [fileId, setFileId] = useState<string | null>(null)
   const [lightbox, setLightbox] = useState(false)
   const [scrollNode, setScrollNode] = useState<HTMLDivElement | null>(null)
   const [sentinelNode, setSentinelNode] = useState<HTMLDivElement | null>(null)
@@ -292,6 +300,7 @@ export function LibraryPage(props: ComponentProps<'section'>) {
     setPreview(item.id)
   }, [])
 
+  const selected = selectedFile(rows, chats, fileId)
   const previewMarkdown = findPreviewMarkdown(preview, previewIndex, rows)
 
   // The previewed item left the list (a refresh dropped its chat): close it here, so neither view
@@ -326,9 +335,9 @@ export function LibraryPage(props: ComponentProps<'section'>) {
         return
       }
 
-      void openFileItem(item, chatOfItem(chats, item))
+      setFileId(item.id)
     },
-    [chats, openPreview]
+    [openPreview]
   )
 
   const loading = items.length === 0 && (index.checkedAt === null || index.refreshing) && !index.error
@@ -446,6 +455,14 @@ export function LibraryPage(props: ComponentProps<'section'>) {
         )}
       </div>
 
+      {selected && (
+        <ArtifactPreviewDialog
+          artifact={selected.file}
+          key={selected.file.id}
+          onClose={() => setFileId(null)}
+          owner={{ connectionId: selected.chat.connectionId, profile: selected.chat.profile }}
+        />
+      )}
       {viewImage && lightbox && (
         <ImageLightbox
           {...viewImage}

@@ -4,11 +4,13 @@ import { PageLoader } from '@/components/page-loader'
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { PreviewDocumentFrame } from '@/components/ui/preview-document-frame'
 import { useI18n } from '@/i18n'
 import { localPreviewTarget } from '@/lib/local-preview'
 
 import { loadArtifactFilePreview } from './file-access'
 import { ArtifactImagePreview } from './image-preview'
+import { RevealFile } from './reveal-file'
 import type { ArtifactFilePreview, ArtifactPreviewDialogProps } from './type'
 
 const PdfPreview = lazy(() =>
@@ -64,6 +66,23 @@ export function ArtifactPreviewDialog({ artifact, onClose, owner }: ArtifactPrev
     }
 
     switch (preview.kind) {
+      case 'html':
+        return (
+          <PreviewDocumentFrame
+            className="size-full border-0 bg-white"
+            referrerPolicy="no-referrer"
+            sandbox={preview.scripts ? 'allow-scripts' : ''}
+            srcDoc={preview.document}
+            title={artifact.label}
+          />
+        )
+      case 'video':
+      case 'audio': {
+        const Player = preview.kind
+        return (
+          <Player className="size-full" controls onError={() => setFailed(true)} preload="metadata" src={preview.src} />
+        )
+      }
       case 'image':
         return <ArtifactImagePreview label={artifact.label} onError={() => setFailed(true)} src={preview.src} />
       case 'pdf': {
@@ -108,6 +127,9 @@ export function ArtifactPreviewDialog({ artifact, onClose, owner }: ArtifactPrev
           <DialogDescription className="max-w-full truncate" title={artifact.value}>
             {artifact.value}
           </DialogDescription>
+          <div>
+            <RevealFile connectionId={connectionId} path={artifact.value} />
+          </div>
         </DialogHeader>
         <div
           aria-label={t.preview.tab}

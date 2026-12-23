@@ -2,8 +2,14 @@ import type { HermesReadFileTextResult } from '@/global'
 import { hermesApi } from '@/hermes'
 import { isReadFileErrorResult } from '@/lib/desktop-fs'
 import { downloadBlob } from '@/lib/download'
-import { localPreviewTarget } from '@/lib/local-preview'
-import { downloadGatewayMediaFile, filePathFromMediaPath, isArtifactFilePath } from '@/lib/media'
+import { composeRemotePreview, decodeRemoteHtml, localPreviewTarget } from '@/lib/local-preview'
+import {
+  downloadGatewayMediaFile,
+  filePathFromMediaPath,
+  isArtifactFilePath,
+  mediaKind,
+  resolveMediaPlaybackSrc
+} from '@/lib/media'
 
 import type { ArtifactRecord } from '../artifact-utils'
 
@@ -20,14 +26,27 @@ export async function loadArtifactFilePreview(
     return artifact.kind === 'image' ? { kind: 'image', src: artifact.href } : { kind: 'unsupported' }
   }
 
+  const media = mediaKind(artifact.value)
+  if (media === 'video' || media === 'audio') {
+    return { kind: media, src: await resolveMediaPlaybackSrc(artifact.value, owner, artifact.sessionId) }
+  }
+
   const query = new URLSearchParams({ path: filePathFromMediaPath(artifact.value), session_id: artifact.sessionId })
 
-  if (kind === 'image' || kind === 'pdf') {
+  if (kind === 'image' || kind === 'pdf' || kind === 'html') {
     const result = await hermesApi<string | { dataUrl?: string }>({ ...owner, path: `/api/fs/read-data-url?${query}` })
     const src = typeof result === 'string' ? result : result.dataUrl
 
     if (!src || !src.startsWith('data:')) {
       throw new Error('File preview is unavailable')
+    }
+
+    if (kind === 'html') {
+      const html = composeRemotePreview(decodeRemoteHtml(src))
+      if (!html) {
+        throw new Error('Invalid HTML preview')
+      }
+      return { kind, ...html }
     }
 
     return { kind, src }
