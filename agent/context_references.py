@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import inspect
 import json
 import mimetypes
@@ -28,6 +29,8 @@ from hermes_cli._subprocess_compat import (
 from hermes_cli.sqlite_safe_read import LiveConnectionError, offline_file_access
 from hermes_cli.sizefmt import format_bytes
 from hermes_platform.resolver.git import inspect_git
+from terminal_backends.workspace_paths import _resolve_path_for_task
+from tools.builtin.files import state as file_state
 
 # ── Plugin context-reference provider API ────────────────────────────────────
 
@@ -504,7 +507,59 @@ def _format_file_reference(ref: ContextReference, path: Path, text: str, max_inl
         # would duplicate it in "--- Context Warnings ---".
         return None, _oversized_text_reference_block(ref, path, text_tokens)
     label = ref.raw if _agent_visible_path(path) else _short_file_label(ref)
-    return None, f"📄 {label} ({text_tokens} tokens)\n```{lang}\n{text}\n```"
+    guidance = "" if ref.line_start is not None else (
+        "Full file below. Use it directly unless the file changed or an edit requires a fresh read.\n"
+    )
+    return None, f"📄 {label} ({text_tokens} tokens)\n{guidance}```{lang}\n{text}\n```"
+
+
+def _matches_inline_file(message: str, path: Path, size: int, digest: str) -> bool:
+    request, _, context = message.partition("--- Attached Context ---\n\n")
+    for ref in parse_context_references(request, plugins=False)[:_MAX_EXPANDED_REFERENCES]:
+        if ref.kind != "file" or ref.line_start is not None or path.name != Path(ref.target).name:
+            continue
+        _, found, block = context.partition(f"📄 {ref.raw} (")
+        if not found:
+            continue
+        # Use the byte length from the read, not a closing fence inside an attached Markdown document.
+        _, fence, body = block.partition("\n```")
+        if not fence:
+            continue
+        data = body.partition("\n")[2][:size + 4].encode("utf-8")
+        if data[size:].startswith(b"\n```") and hashlib.sha256(data[:size]).hexdigest() == digest:
+            return True
+    return False
+
+
+def compact_attached_read(messages: list, task_id: str, path: str | None, result: str) -> str:
+    """Keep the real read and its write guards. Omit duplicate payload only for this turn's exact file."""
+    if not isinstance(result, str) or len(result) < 1024 or not isinstance(path, str):
+        return result
+    message = next((m.get("content") for m in reversed(messages) if m.get("role") == "user"), None)
+    if not isinstance(message, str) or "--- Attached Context ---" not in message:
+        return result
+    try:
+        resolved = _resolve_path_for_task(path, task_id)
+    except (OSError, ValueError):
+        return result
+    view = file_state.get_ledger().view_of(task_id, str(resolved))
+    digest = file_state.version_sha256(view.version) if view else None
+    if not digest:
+        return result
+    try:
+        page = json.loads(result)
+    except ValueError:
+        return result
+    if not isinstance(page, dict) or page.get("error") or not isinstance(page.get("content"), str):
+        return result
+    size = page.get("file_size")
+    if not isinstance(size, int) or size <= 0 or not _matches_inline_file(message, Path(path), size, digest):
+        return result
+    page["content"] = "File unchanged. Use the full file in the current user's Attached Context."
+    if page.get("truncated"):
+        page["hint"] = "The attachment already includes the remaining lines."
+    page["dedup"] = True
+    return json.dumps(page, ensure_ascii=False)
 
 
 def _run_quiet(cmd: list[str], cwd: Path, timeout: int, env: dict | None = None) -> subprocess.CompletedProcess:

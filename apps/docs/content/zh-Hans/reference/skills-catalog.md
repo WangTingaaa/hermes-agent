@@ -37,13 +37,14 @@ Hermes 在执行 `hermes update` 时也会同步内置技能，但同步清单�
 | [`architecture-diagram`](/user-guide/skills/bundled/creative/creative-architecture-diagram) | 以 HTML 形式生成深色主题的 SVG 架构/云/基础设施图。 | `creative/architecture-diagram` |
 | [`ascii-video`](/user-guide/skills/bundled/creative/creative-ascii-video) | ASCII 视频：将视频/音频转换为彩色 ASCII MP4/GIF。 | `creative/ascii-video` |
 | [`baoyu-infographic`](/user-guide/skills/bundled/creative/creative-baoyu-infographic) | 信息图（可视化）：21 种布局 × 21 种风格。 | `creative/baoyu-infographic` |
-| [`claude-design`](/user-guide/skills/bundled/creative/creative-claude-design) | 设计一次性 HTML 制品（落地页、幻灯片、原型）。 | `creative/claude-design` |
+| [`claude-design`](/user-guide/skills/bundled/creative/creative-claude-design) | 设计幻灯片、界面备选方案和交互原型。 | `creative/claude-design` |
 | [`humanizer`](/user-guide/skills/bundled/creative/creative-humanizer) | 人性化文本：去除 AI 腔，加入真实语气。 | `creative/humanizer` |
 | [`manim-video`](/user-guide/skills/bundled/creative/creative-manim-video) | Manim CE 动画：3Blue1Brown 风格数学/算法视频。 | `creative/manim-video` |
 | [`p5js`](/user-guide/skills/bundled/creative/creative-p5js) | p5.js 草图：生成艺术、着色器、交互、3D。 | `creative/p5js` |
 | [`popular-web-designs`](/user-guide/skills/bundled/creative/creative-popular-web-designs) | 54 种真实设计系统（Stripe、Linear、Vercel）的 HTML/CSS 实现。 | `creative/popular-web-designs` |
 | [`songwriting-and-ai-music`](/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music) | 歌曲创作技巧与 Suno AI 音乐 prompt（提示词）。 | `creative/songwriting-and-ai-music` |
 | [`srt-whiteboard-animation`](/user-guide/skills/bundled/creative/creative-srt-whiteboard-animation) | 根据字幕和插图制作白板手绘视频。 | `creative/srt-whiteboard-animation` |
+| [`taste-design`](/user-guide/skills/bundled/creative/creative-taste-design) | 用本地响应式模板设计品牌落地页和仪表盘。 | `creative/taste-design` |
 | [`video-maker`](/user-guide/skills/bundled/creative/creative-video-maker) | 制作动态短片，先预览再导出 MP4。 | `creative/video-maker` |
 
 ## devops

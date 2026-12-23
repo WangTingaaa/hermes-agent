@@ -1,0 +1,103 @@
+<style>
+/* Give the message room. Group evidence and action. Name the destination. */
+.ts-inbox {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(.875rem, 2.45vw, 2.5rem);
+  padding: var(--space) clamp(.5rem, 50% - 9rem, var(--space));
+  gap: 1.15rem var(--space);
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 5fr) minmax(12rem, 2fr);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "title scope"
+    "work scope"
+    "detail scope"
+    "actions scope";
+  margin-inline: auto;
+  max-inline-size: 72rem;
+}
+.ts-inbox > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+.ts-inbox :where(label, button, input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+:where(.ts-inbox :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-inbox > .title {
+  grid-area: title;
+  font-weight: 610;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);
+}
+.ts-inbox > .work {
+  grid-area: work;
+  max-inline-size: 68ch;
+  line-height: 1.6;
+}
+.ts-inbox > .detail {
+  grid-area: detail;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+}
+.ts-inbox > .actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  align-self: start;
+}
+.ts-inbox > .scope {
+  grid-area: scope;
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: .4rem;
+}
+@media (max-width: 810px) {
+  .ts-inbox {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto);
+    grid-template-areas:
+      "title"
+      "work"
+      "detail"
+      "actions"
+      "scope";
+    min-block-size: auto;
+  }
+  .ts-inbox > .scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .65rem 1.25rem;
+  }
+}
+.ts-inbox [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+</style>
+<!-- Give the message room. Group evidence and action. Name the destination. -->
+<!-- Local actions by their targets. Keep the existing shell. -->
+<section class="ts-inbox">
+  <h1 class="title">$title</h1>
+  <div class="work"><!-- Full message --></div>
+  <div class="detail"><!-- Evidence for the decision --></div>
+  <div class="actions"><!-- Reply or act --></div>
+  <div class="scope"><!-- Queue position and way back --></div>
+</section>

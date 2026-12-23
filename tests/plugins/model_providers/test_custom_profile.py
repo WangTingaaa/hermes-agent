@@ -8,6 +8,7 @@ was silently dropped for every custom endpoint.
 
 These tests pin the wire-shape contract:
     - disabled on Ollama  → extra_body.think = False + reasoning_effort=none
+    - disabled on CoreGPU DeepSeek V4 → native thinking toggle
     - disabled elsewhere  → reasoning_effort=none, no think (strict APIs 422)
     - enabled + effort    → top-level reasoning_effort (native OpenAI-compat
                           format GLM/ARK expect), passed through verbatim
@@ -235,3 +236,25 @@ class TestCustomResponsesEffortVocabulary:
             },
         )
         assert (effort, enabled) == ("xhigh", True)
+
+
+@pytest.mark.parametrize("model,host,native", [
+    ("DeepSeek-V4-Flash-A", "ai.api.coregpu.cn", True),
+    ("deepseek/DeepSeek-V4.1-Flash-1214", "ai.api.coregpu.cn", True),
+    ("Qwen3.7-Plus-A", "ai.api.coregpu.cn", False),
+    ("DeepSeek-V4-Flash-A", "ai.api.coregpu.cn.example.org", False),
+])
+def test_custom_deepseek_off_wire(custom_profile, model, host, native):
+    from agent.transports.chat_completions import ChatCompletionsTransport
+
+    kwargs = ChatCompletionsTransport().build_kwargs(
+        model=model, messages=[{"role": "user", "content": "ping"}], tools=None,
+        provider_profile=custom_profile, reasoning_config={"enabled": False},
+        base_url=f"https://{host}/v1", provider_name="custom",
+    )
+    if native:
+        assert kwargs.get("extra_body", {}).get("thinking") == {"type": "disabled"}
+        assert "reasoning_effort" not in kwargs
+    else:
+        assert kwargs["reasoning_effort"] == "none"
+        assert "thinking" not in kwargs.get("extra_body", {})

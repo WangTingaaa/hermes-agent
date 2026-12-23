@@ -1,11 +1,12 @@
 import { atom } from 'nanostores'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { jobTitle } from '@/app/cron/job-state'
 import { remoteBrowserManageRefusal } from '@/app/session/hooks/use-prompt-actions/browser-manage-refusal'
 import { friendlyRemoteAttachError } from '@/app/session/hooks/use-prompt-actions/utils'
 import { buildToolView, type ToolPart } from '@/components/assistant-ui/tool/fallback-model'
 import { signInLabel } from '@/components/boot-failure-reauth'
+import { getRuntimeI18nLocale, setRuntimeI18nLocale } from '@/i18n/runtime'
 import { providePortalPresentation } from '@/store/shell-presentation'
 import type { CronJob } from '@/types/cron'
 
@@ -61,12 +62,28 @@ async function messages() {
   }
 }
 
+const previousLocale = getRuntimeI18nLocale()
+beforeEach(() => setRuntimeI18nLocale('en'))
+
 afterEach(() => {
+  setRuntimeI18nLocale(previousLocale)
   portal.set(false)
   providePortalPresentation(atom(false))
 })
 
 describe('hardcoded copy per shell', () => {
+  it('localizes task summaries and keeps user-supplied names intact', () => {
+    setRuntimeI18nLocale('zh')
+    providePortalPresentation(portal)
+    expect(cronView({ action: 'pause' }, { ok: true }).subtitle).toBe('定时任务 · 暂停')
+    portal.set(true)
+    expect(cronView({ action: 'list' }, { jobs: [{ id: '' }, { name: 'Digest' }] })).toEqual({
+      detail: '- 例行任务\n- Digest',
+      subtitle: '2 个例行任务'
+    })
+    expect(cronView({ action: 'list' }, { jobs: [] }).detail).toBe('暂无例行任务')
+  })
+
   it('keeps the main-branch wording in classic', async () => {
     providePortalPresentation(portal)
 

@@ -57,6 +57,31 @@ function relativeTime(ms: number | null | undefined, a: Translations['settings']
   return a.daysAgo(Math.round(diff / 86_400_000))
 }
 
+interface AboutHeaderProps {
+  agentVersion: string | null
+  loaded: boolean
+}
+
+function AboutHeader({ agentVersion, loaded }: AboutHeaderProps) {
+  const { locale, t } = useI18n()
+  const a = t.settings.about
+  const versionLabel = locale === 'zh' ? '版本' : 'Mira Agent'
+  const agentVersionLine = agentVersion
+    ? `${versionLabel} ${locale === 'zh' ? '' : 'v'}${agentVersion}`
+    : `${versionLabel} · ${loaded ? a.versionUnavailable : '…'}`
+
+  return (
+    <div className="flex flex-col items-center gap-3 pt-6 pb-2 text-center">
+      <BrandMark className="size-16" />
+      <div>
+        <h2 className="text-lg font-semibold tracking-tight">{locale === 'zh' ? 'Mira 智能体' : a.heading}</h2>
+        <p className="mt-1 text-xs text-muted-foreground">{agentVersionLine}</p>
+        {locale === 'zh' && <p className="mt-1 text-xs text-muted-foreground">由文镜团队开发与维护</p>}
+      </div>
+    </div>
+  )
+}
+
 export function MiraAboutSettings() {
   const { t } = useI18n()
   const a = t.settings.about
@@ -205,12 +230,6 @@ export function MiraAboutSettings() {
 
   const agentVersion = runtimeState?.installedVersion || versions.agent
 
-  const agentVersionLine = agentVersion
-    ? `Mira Agent v${agentVersion}`
-    : versions.loaded
-      ? `Mira Agent · ${a.versionUnavailable}`
-      : 'Mira Agent · …'
-
   const releaseVersion =
     versions.agent && a.runtimeReleaseNotes[versions.agent] ? versions.agent : Object.keys(a.runtimeReleaseNotes)[0]
 
@@ -220,13 +239,7 @@ export function MiraAboutSettings() {
 
   return (
     <SettingsContent>
-      <div className="flex flex-col items-center gap-3 pt-6 pb-2 text-center">
-        <BrandMark className="size-16" />
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight">{a.heading}</h2>
-          <p className="mt-1 text-xs text-muted-foreground">{agentVersionLine}</p>
-        </div>
-      </div>
+      <AboutHeader agentVersion={agentVersion} loaded={versions.loaded} />
 
       <div className="mx-auto mt-4 w-full max-w-2xl">
         <SectionHeading icon={RefreshCw} title={a.updates} />

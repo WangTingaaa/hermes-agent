@@ -47,4 +47,8 @@ it('switches catalog covers in place for Wenjing without losing the functional s
 
   act(() => $portalAccent.set('blue'))
   expect(images()).toEqual([entry.imageUrl, entry.imageUrl, base + '/demo.png', related.imageUrl])
+
+  act(() => $shellChoice.set(false))
+  expect(images()).toEqual([base + '/demo.png'])
+  expect(container.querySelector('.catalog-card-image svg')).not.toBeNull()
 })

@@ -157,16 +157,16 @@
   --portal-page-scrollbar-gutter: var(--portal-page-scrollbar-size);
   --portal-page-end-space: 2rem;
   /* The page header (PageHeader, app/redesign/page-header.tsx), one geometry for every routed page so
-     its H1 sits at the same y on all of them: 48 from the top of the content area (HADESK-387), a
-     title block that always reserves the agent header's 68 (877:4166: 56 tile, or H1 44 + 6 + one
-     13px line), 24 to the tabs and from the tabs to the content (877:4166 gap 24), 32h tabs
-     (877:4200) and the page rhythm of 24 between sections and after a heading with no tabs. A detail
-     page's breadcrumb (12/16 + 8 above the H1) sits inside that 48 band: its container starts at
+     its H1 sits at the same y on all of them: 40 from the top of the content area (HADESK-387), a
+     title block that always reserves the agent header's 56px tile, 20 to the tabs and from
+     the tabs to the content, 32h tabs
+     (877:4200) and the page rhythm of 20 between sections and after a heading with no tabs. A detail
+     page's breadcrumb (12/16 + 8 above the H1) sits inside that 40 band: its container starts at
      --portal-page-top-breadcrumb so the H1 never moves. */
-  --portal-page-top: 3rem;
-  --portal-page-title-block: 4.25rem;
-  --portal-page-header-gap: 1.5rem;
-  --portal-page-rhythm: 1.5rem;
+  --portal-page-top: 2.5rem;
+  --portal-page-title-block: 3.5rem;
+  --portal-page-header-gap: 1.25rem;
+  --portal-page-rhythm: 1.25rem;
   --portal-page-tab-height: 2rem;
   /* The breadcrumb's line and the gap under it: together the band a detail page's trail takes out of
      the page top, so the H1 below it stays at --portal-page-top (0 on compact, where the page top is
@@ -178,36 +178,36 @@
   );
   /* A page's list panel (Agents, Routines) shares the chat sidebar's and the Settings column's header
      (Top 16292:15498, 16292:16360): its title 30px in and 30px down on a 36px line, its first control
-     122px under the panel's top, where New chat and the Settings rows start. */
+     96px under the panel's top, aligned with the Settings rows. */
   --portal-panel-title-top: 1.875rem;
   --portal-panel-title-inset: 1.875rem;
   --portal-panel-title-line: 2.25rem;
-  --portal-panel-first-row: 7.625rem;
+  --portal-panel-first-row: 6rem;
   /* Global Settings ("Prod - Desktop" 06 · Settings/Account, Panel/flexible 16292:16447) and shared
-     page cards (HADESK-379): a 640px column centred in the stage, its header 48px under the stage's
+     page cards (HADESK-379): a 640px column centred in the stage, its header 40px under the stage's
      top (HADESK-387: the same top as every page), or the page top less the breadcrumb band when a
      subpage shows one; every card bleeds 24px (16px under 640px) past the text edge with 8px block
-     padding, and rows pad 12px top and bottom with no side padding so every page shares one text
+     padding, and rows pad 10px top and bottom with no side padding so every page shares one text
      edge. */
   --portal-settings-column: 40rem;
-  --portal-settings-top: 3rem;
+  --portal-settings-top: var(--portal-page-top);
   --portal-settings-inset: 1.5rem;
   /* The Messaging platform sheet's card and banner bleed past its text edge (HADESK-528,
      Foundations 02/06): 24px at the 640 sheet, 16px under 640, matching the page's cards. */
   --portal-sheet-bleed: 1.5rem;
   --portal-card-pad-block: 0.5rem;
   --portal-settings-card-pad: 1rem;
-  --portal-settings-row-pad: 0.75rem;
+  --portal-settings-row-pad: 0.625rem;
   /* The column's panel (Panel 16292:16359): the title on a 30px inset, 30px down, 20px over 40px rows
      4px apart; the Agent settings card 20px under them (16292:16428). */
   --portal-settings-nav-inset: 1.875rem;
   --portal-settings-nav-gap: 0.25rem;
   --portal-settings-related-gap: 1.25rem;
   --portal-settings-link-width: 17.125rem;
-  /* Its title is Nous/Identity: 30px on a 36px line (16292:16363). The rows start 122px down: Figma's
+  /* Its title uses the panel scale on a 36px line (16292:16363). The rows start 96px down: Figma's
      "// META INFO" caption under the title is placeholder copy and not built, its room is kept. */
   --portal-settings-nav-title-line: 2.25rem;
-  --portal-settings-nav-head-gap: 3.5rem;
+  --portal-settings-nav-head-gap: 1.875rem;
   /* The actions of a dialog or drawer footer (1038:7792): taller than the page's 36px buttons. */
   --portal-dialog-action-height: 2.75rem;
   /* The band's title pill starts 25px past the stage's leading edge (tab 16292:15297 at x 425, the
@@ -275,13 +275,6 @@
 @media (min-width: 640px) {
   :root[data-shell='portal'][data-developer-rail] [data-band-end='window'] {
     --portal-band-trail-inset: 0rem;
-  }
-}
-
-/* Medium (breakpoints.ts: max-width 1023.98px). */
-@media (max-width: 1023.98px) {
-  :root[data-shell='portal'] {
-    --portal-settings-top: var(--portal-page-top);
   }
 }
 

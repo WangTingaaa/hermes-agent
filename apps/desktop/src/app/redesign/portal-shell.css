@@ -356,6 +356,26 @@ html[data-hermes-desktop-host='browser']:root[data-shell='portal'] [data-slot='g
   margin-bottom: 0.25rem;
 }
 
+/* 文镜 owns the window controls. Center both headings on the chat tab bar.
+   Only the global rail starts outside the workspace inset and its 1px border. */
+@media (min-width: 640px) {
+  :root[data-shell='portal'][data-host-surface='wenjing'] {
+    --portal-sidebar-head-top: calc((var(--portal-chat-bar-height) - var(--portal-sidebar-wordmark-line)) / 2);
+  }
+
+  html:root[data-shell='portal'][data-host-surface='wenjing'] [data-slot='global-nav'][data-collapsed].portal-rail {
+    padding-block-start: calc(var(--portal-workspace-inset-top) + 1px + var(--portal-sidebar-head-top));
+  }
+
+  :root[data-shell='portal'][data-host-surface='wenjing'] .portal-nav-header {
+    height: var(--portal-sidebar-wordmark-line);
+  }
+
+  :root[data-shell='portal'][data-host-surface='wenjing'] .portal-sidebar-head {
+    align-items: center;
+  }
+}
+
 :root[data-shell='portal'] .portal-nav-toggle {
   display: grid;
   width: 1.25rem;

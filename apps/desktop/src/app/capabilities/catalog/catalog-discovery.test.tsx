@@ -1,9 +1,11 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
+import * as platform from '@/lib/platform'
 
 import type { CatalogEntry } from './catalog-data'
+import { CatalogDeveloper } from './catalog-developer'
 import { CatalogDiscovery } from './catalog-discovery'
 
 const entry = (name: string, category: string, source = 'community') =>
@@ -41,13 +43,15 @@ describe('featured slider', () => {
   const curated = (name: string, featured: number) => ({ ...entry(name, 'tools', 'official'), featured, imageUrl: 'x.png' }) as CatalogEntry
 
   it('shows one hero bare, and several as a slider with a dot per pick', () => {
+    const { carousel, slide } = TRANSLATIONS[DEFAULT_LOCALE].desktopUi
+    const slides = `[aria-roledescription="${slide}"]`
     const one = renderDiscovery([curated('a', 1), entry('b', 'tools')], false)
-    expect(one.querySelector('[aria-roledescription=carousel]')).toBeNull()
+    expect(one.querySelector(`[aria-roledescription="${carousel}"]`)).toBeNull()
 
     const many = renderDiscovery([curated('a', 1), curated('b', 2), curated('c', 3)], false)
-    expect(many.querySelectorAll('[aria-roledescription=slide]')).toHaveLength(3)
+    expect(many.querySelectorAll(slides)).toHaveLength(3)
     expect(many.querySelectorAll('.catalog-featured-dot')).toHaveLength(3)
-    expect(many.querySelectorAll('[aria-roledescription=slide]:not([inert])')).toHaveLength(1)
+    expect(many.querySelectorAll(`${slides}:not([inert])`)).toHaveLength(1)
   })
 })
 
@@ -63,4 +67,21 @@ describe('Show more', () => {
 
     expect(more.getAttribute('data-variant')).toBe('secondary')
   })
+})
+
+it('keeps catalog management available without developer promotion in Wenjing', () => {
+  const host = vi.spyOn(platform, 'isWenjingEmbeddedDesktop').mockReturnValue(true)
+  try {
+    const { container, rerender } = render(<CatalogDeveloper kind="plugins" />)
+    expect(container.firstChild).toBeNull()
+    rerender(<CatalogDeveloper actions={<button>Manage</button>} kind="plugins" />)
+    expect(screen.getByRole('button', { name: 'Manage' })).toBeTruthy()
+    expect(container.querySelector('h2')).toBeNull()
+
+    host.mockReturnValue(false)
+    rerender(<CatalogDeveloper kind="plugins" />)
+    expect(screen.getByRole('heading', { name: TRANSLATIONS[DEFAULT_LOCALE].catalog.developer.heading })).toBeTruthy()
+  } finally {
+    host.mockRestore()
+  }
 })

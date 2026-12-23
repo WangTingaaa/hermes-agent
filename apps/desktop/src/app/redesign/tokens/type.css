@@ -39,34 +39,30 @@
   --portal-type-loading-headline-size: clamp(30px, 3.2vw, 34px);
   --portal-tracking-loading-headline: -1px;
   /* Page H1, agent name (1036:7378). */
-  --portal-type-display-xl-size: 2.5rem;
+  --portal-type-display-xl-size: 1.75rem;
   /* Panel title, sub-page H2, dialog and drawer title (1036:7476, 1038:7797). */
-  --portal-type-display-lg-size: 1.875rem;
-  /* Messaging platform drawer title (HADESK-411, Figma 2937:10668: Oswald Light 36/44). */
-  --portal-type-display-md-size: 2.25rem;
-  /* Global nav brand mark (HADESK-265 / Figma 2659:20401: Oswald Light 20/24, -1%). */
-  --portal-type-display-sm-size: 1.25rem;
+  --portal-type-display-lg-size: 1.375rem;
+  /* Messaging platform drawer title. */
+  --portal-type-display-md-size: 1.5rem;
+  /* Global nav brand mark. */
+  --portal-type-display-sm-size: 1.125rem;
   /* Section heading, stat value (1036:7481). */
   --portal-type-section-size: 0.875rem;
-  /* Row label, button, tab, input value (label 500, body 400); a dialog's body, its field labels and
-     its lists (design review 2026-11-17: 14px body in the redesign). */
-  --portal-type-body-size: 0.875rem;
-  /* Nav row, sidebar row, menu item, description. Figma draws 13px (1036:7410); the designer asked
-     for 14 after seeing it in the app (2026-11-13). */
-  --portal-type-ui-size: 0.875rem;
+  /* Row label, button, tab, input value and dialog body. */
+  --portal-type-body-size: 0.8125rem;
+  /* Nav row, sidebar row, menu item and description. */
+  --portal-type-ui-size: 0.8125rem;
   /* Timestamps, row meta, the composer's model row (906:19738). */
   --portal-type-meta-size: 0.75rem;
   /* Nav counts, tags, the "You" label (1036:7434). */
   --portal-type-micro-size: 0.75rem;
-  /* The notifications tray's title and card title (HADESK-1076): Oswald Regular 28/32 over Mona
-     Sans 16/22. The rest of the tray rides the 14px body and 12px meta steps. */
-  --portal-type-tray-title-size: 1.75rem;
-  --portal-type-tray-card-title-size: 1rem;
+  /* Tray headings use the same hierarchy as panels. */
+  --portal-type-tray-title-size: var(--portal-type-display-lg-size);
+  --portal-type-tray-card-title-size: var(--portal-type-section-size);
   /* Keycaps (1038:7401): one step under micro, so ⌘ N sits inside its 20px cap. */
   --portal-type-keycap-size: 0.6875rem;
-  /* The simplified composer's own two steps (HADESK-378, Yuna's prototype): the editor is 15/22, the
-     queued line and the sub-row's pills ride the prototype's 13. */
-  --portal-type-composer-size: 0.9375rem;
+  /* Keep drafts one step above the toolbar labels. */
+  --portal-type-composer-size: 0.875rem;
   --portal-type-composer-line: 1.375rem;
   --portal-type-compact-size: 0.8125rem;
   /* UPPERCASE group labels, table headers, stat labels, menu labels (1036:7408). */
@@ -77,13 +73,12 @@
      focused field under 16px (px, not rem: the zoom rule reads CSS pixels). */
   --portal-type-field-touch-min: 16px;
 
-  /* Global Settings (16292:16447): the H1 at Figma's display tracking (Oswald ExtraLight); row labels
-     in the 14px body; descriptions in Mona Sans (the mono face is for raw data only). */
-  --portal-settings-h1-line: 3rem;
+  /* Global Settings uses the shared page and body scale. */
+  --portal-settings-h1-line: 2.25rem;
   --portal-settings-h1-tracking: var(--portal-tracking-title);
-  --portal-settings-row-label-size: 0.875rem;
+  --portal-settings-row-label-size: var(--portal-type-body-size);
   --portal-settings-row-label-line: 1.4;
-  /* Section heads: Nous/Compact SemiBold on a 20px line, at the UI step (Figma's 13 drawn at 14). */
+  /* Section headings keep a 20px line. */
   --portal-settings-section-line: 1.25rem;
   --portal-settings-meta-font: var(--portal-font-body);
 
@@ -97,11 +92,10 @@
   --font-weight-normal: 500;
   --font-weight-medium: 600;
 
-  /* Tracking per role: display headers take -1px (HADESK-332), small UI opens up,
-     captions and chips open most. */
-  --portal-tracking-title: -1px;
-  --portal-tracking-overview: -1px;
-  --portal-tracking-display: -1px;
+  /* Proportional tracking keeps small titles legible across scripts. */
+  --portal-tracking-title: -0.015em;
+  --portal-tracking-overview: var(--portal-tracking-title);
+  --portal-tracking-display: var(--portal-tracking-title);
   --portal-tracking-ui: 0.01em;
   --portal-tracking-chip: 0.04em;
   --portal-tracking-caption: 0.06em;

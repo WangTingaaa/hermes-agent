@@ -15,7 +15,7 @@ import {
   submitOAuthCode,
   validateProviderCredential
 } from '@/hermes'
-import { translateNow } from '@/i18n'
+import { runtimeTranslations, translateNow } from '@/i18n'
 import { writeClipboardText } from '@/lib/clipboard'
 import { isLoopbackPreviewUrl } from '@/lib/local-preview'
 import { restOfLongPollGap } from '@/lib/long-poll'
@@ -366,15 +366,6 @@ export function settleLocalRuntimeNotice(runtime: RuntimeReadinessResult) {
   }
 }
 
-// The Webapp has no Local models pane (the flag is Electron-only), so there the way forward it can
-// offer is another model, and the sentence must not send the user to a pane they cannot open.
-const WEBAPP_LOCAL_RUNTIME_DOWN =
-  "The local model server isn't running. Install or start the runtime in the Hermes desktop app or run `hermes model` in a terminal, or choose another model."
-
-// Desktop has the pane, so its notice names it next to the button that opens it.
-const DESKTOP_LOCAL_RUNTIME_DOWN =
-  "The local model server isn't running. Check Settings → Providers → Local models. If the runtime is missing, choose Install runtime."
-
 function keepConfiguredWithLocalRuntimeDown(reason: string) {
   const pane = $localModelsEnabled.get()
 
@@ -382,28 +373,17 @@ function keepConfiguredWithLocalRuntimeDown(reason: string) {
   patch({ configured: true, reason })
   notify({
     action: pane
-      ? { label: 'Open Local models', onClick: () => requestRoute(LOCAL_MODELS_ROUTE) }
-      : { label: 'Choose another model', onClick: () => setModelPickerOpen(true) },
+      ? { label: translateNow('desktopUi.modelSetup.openLocal'), onClick: () => requestRoute(LOCAL_MODELS_ROUTE) }
+      : { label: translateNow('desktopUi.modelSetup.chooseAnother'), onClick: () => setModelPickerOpen(true) },
     id: LOCAL_RUNTIME_NOTICE_ID,
     kind: 'warning',
-    message: pane ? DESKTOP_LOCAL_RUNTIME_DOWN : WEBAPP_LOCAL_RUNTIME_DOWN,
-    title: 'Local model unavailable'
+    message: translateNow(pane ? 'desktopUi.modelSetup.localDesktop' : 'desktopUi.modelSetup.localWeb'),
+    title: translateNow('desktopUi.modelSetup.localUnavailable')
   })
 }
 
 function notifyReady(provider: string) {
-  notify({ kind: 'success', title: 'Mira is ready', message: `${provider} connected.` })
-}
-
-// Human-friendly labels for tools auto-routed through the Nous Tool Gateway,
-// mirroring hermes_cli/nous_subscription._GATEWAY_TOOL_LABELS so the GUI and
-// CLI describe the same thing.
-const GATEWAY_TOOL_LABELS: Record<string, string> = {
-  browser: 'browser automation',
-  image_gen: 'image generation',
-  tts: 'text-to-speech',
-  video_gen: 'video generation',
-  web: 'web search & extract'
+  notify({ kind: 'success', title: translateNow('desktopUi.modelSetup.ready'), message: translateNow('desktopUi.modelSetup.connected', provider) })
 }
 
 // When switching to Nous auto-routes unconfigured tools through the Tool
@@ -414,14 +394,14 @@ function notifyGatewayTools(tools: string[] | undefined) {
     return
   }
 
-  const labels = tools.map(t => GATEWAY_TOOL_LABELS[t] ?? t)
-  const list = labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`
+  const copy = runtimeTranslations().desktopUi.modelSetup
+  const labels = tools.map(tool => Object.hasOwn(copy.toolNames, tool) ? copy.toolNames[tool] : tool)
 
   notify({
     durationMs: 8000,
     kind: 'info',
-    message: `${list} now run through your Nous subscription — no separate API keys needed.`,
-    title: 'Tool Gateway enabled'
+    message: copy.gatewayMessage(labels),
+    title: translateNow('desktopUi.modelSetup.gatewayEnabled')
   })
 }
 
@@ -614,7 +594,7 @@ async function completeWithModelConfirm(
         return
       }
 
-      onFail(error instanceof Error ? error.message : 'Hermes could not save the selected model.')
+      onFail(error instanceof Error ? error.message : translateNow('desktopUi.modelSetup.saveFailed'))
 
       return
     }
@@ -683,9 +663,9 @@ async function followSignedInMove(signedIn: OnboardingSignedIn | undefined, gene
 function providerResolutionFailure(reason: null | string) {
   const detail = reason?.trim()
 
-  return detail
-    ? `Connected, but Mira still cannot resolve a usable provider. ${detail}`
-    : 'Connected, but Mira still cannot resolve a usable provider.'
+  const message = translateNow('desktopUi.modelSetup.noProvider')
+
+  return detail ? `${message} ${detail}` : message
 }
 
 /** Re-read the OAuth provider list into the onboarding cache. Exported so a
@@ -991,9 +971,9 @@ export async function refreshOnboarding(ctx: OnboardingContext, stillWanted?: ()
       notify({
         id: 'runtime-not-ready',
         kind: 'info',
-        title: 'Runtime not ready',
+        title: translateNow('desktopUi.modelSetup.runtimePending'),
         message:
-          'Mira Desktop could not verify the running backend on startup. Some features may be unavailable until the gateway is reachable.'
+          translateNow('desktopUi.modelSetup.runtimePendingHint')
       })
     }
 
@@ -1621,7 +1601,7 @@ export async function recheckExternalSignin(ctx: OnboardingContext) {
       provider,
       message:
         reason?.trim() ||
-        `Mira still cannot reach ${provider.name}. Run \`${provider.cli_command}\` in a terminal first.`
+        translateNow('desktopUi.modelSetup.runCommand', provider.name, provider.cli_command)
     })
   )
 }
@@ -1648,7 +1628,7 @@ export async function saveOnboardingApiKey(
   const trimmed = value.trim()
 
   if (!trimmed) {
-    return { ok: false, message: 'Enter a value first.' }
+    return { ok: false, message: translateNow('desktopUi.modelSetup.valueRequired') }
   }
 
   // The "Local / custom endpoint" option carries a base URL (in `value`) plus
@@ -1683,7 +1663,7 @@ export async function saveOnboardingApiKey(
 
     return { ok: true }
   } catch (error) {
-    notifyError(error, `Could not save ${label}`)
+    notifyError(error, translateNow('desktopUi.modelSetup.saveLabel', label))
 
     return { ok: false, message: errMessage(error) }
   }
@@ -1731,7 +1711,7 @@ export async function saveOnboardingLocalEndpoint(
   const manualModel = modelName?.trim() ?? ''
 
   if (!url) {
-    return { ok: false, message: 'Enter the endpoint URL first.' }
+    return { ok: false, message: translateNow('desktopUi.modelSetup.endpointRequired') }
   }
 
   // Probe connectivity + discover the served models. Any HTTP response proves
@@ -1751,17 +1731,17 @@ export async function saveOnboardingLocalEndpoint(
     }
 
     if (!probe.ok && probe.reachable) {
-      return { ok: false, message: probe.message || 'Could not reach that endpoint.' }
+      return { ok: false, message: probe.message || translateNow('desktopUi.modelSetup.unreachable') }
     }
 
     if (!probe.reachable) {
-      return { ok: false, message: probe.message || `Could not reach ${url}.` }
+      return { ok: false, message: probe.message || translateNow('desktopUi.modelSetup.cannotReach', url) }
     }
 
     model = (probe.models?.[0] ?? '').trim()
     resolvedUrl = probe.resolved_base_url?.trim() || url
   } catch {
-    return { ok: false, message: `Could not reach ${url}.` }
+    return { ok: false, message: translateNow('desktopUi.modelSetup.cannotReach', url) }
   }
 
   // Prefer the user-supplied model name when present; fall back to discovery.
@@ -1778,7 +1758,7 @@ export async function saveOnboardingLocalEndpoint(
     return {
       ok: false,
       needsModelInput: true,
-      message: `Connected to ${url}, but it didn't enumerate any models at /v1/models. Enter a model name below (e.g. command-a-plus-05-2026) to continue.`
+      message: translateNow('desktopUi.modelSetup.noModels', url)
     }
   }
 
@@ -1806,16 +1786,16 @@ export async function saveOnboardingLocalEndpoint(
     if (!runtime.ready) {
       const detail = (runtime.reason ?? '').trim()
 
-      return { ok: false, message: detail || `Saved, but Mira still cannot reach ${resolvedUrl}.` }
+      return { ok: false, message: detail || translateNow('desktopUi.modelSetup.savedUnavailable', resolvedUrl) }
     }
 
-    notifyReady('Local / custom endpoint')
+    notifyReady(translateNow('desktopUi.localEndpoint'))
     completeDesktopOnboarding(true)
     ctx.onCompleted?.()
 
     return { ok: true }
   } catch (error) {
-    notifyError(error, 'Could not save local endpoint')
+    notifyError(error, translateNow('desktopUi.modelSetup.saveEndpoint'))
 
     return { ok: false, message: errMessage(error) }
   }
@@ -1870,7 +1850,7 @@ export async function setOnboardingModel(model: string, providerSlug: string, la
       return
     }
 
-    notifyError(error, 'Could not change model')
+    notifyError(error, translateNow('desktopUi.modelSetup.changeFailed'))
     const current = $desktopOnboarding.get().flow
 
     if (current.status === 'confirming_model') {
@@ -1909,7 +1889,7 @@ export async function confirmOnboardingModel(ctx: OnboardingContext) {
 
       notifyGatewayTools(res.gateway_tools)
     } catch (error) {
-      notifyError(error, 'Could not save the selected model.')
+      notifyError(error, translateNow('desktopUi.modelSetup.saveFailed'))
     }
   }
 

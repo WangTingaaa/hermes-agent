@@ -1,6 +1,6 @@
 ---
 name: meso-insights
-description: "管理文镜知识库、云端文件和知识卡片，归档本轮交付的 HTML、文档、表格、图片等文件."
+description: "在文镜文件系统连接电脑文件夹、同步位置到云端、操作 AI 阅读、管理知识库和知识卡片、归档交付文件."
 version: 1.0.0
 author: Tina
 license: MIT
@@ -26,6 +26,24 @@ metadata:
 需要已连接并配置有效 API Token 的 `mesoInsights` MCP 服务。使用下方工具前确认服务可用；AI 接口还要求 AI 阅读模块开放及 `intelligence.read` 权限。
 
 ## How to Run
+
+### 桌面可见操作
+
+在文镜中，“帮我连接一个电脑上的文件夹，叫材料包”和“在文件系统连接桌面上的材料包”都指位置管理器。用户只说连接时，禁止创建或切换 Hermes Project、修改工作目录或扫描本地文件。只有明确要求管理 Mira 项目或工作目录时才走项目操作。
+
+用 `mcp__mesoInsights__wenjing_operate` 操作文镜已有控件。工具延迟加载时用 `tool_search` 精确查找 `wenjing_operate`，再按返回的名称和参数通过 `tool_call` 调用。工具不可用时说明限制并给出文镜里的手动入口。仅在用户要求执行时调用，每次只提交一个动作。
+
+- `select_local` 只在位置管理器选中指定文件夹，不授权、不连接。例如「帮我选中桌面上的材料包」用 `{"action":"select_local","folder":"桌面/材料包"}`。
+- `connect_local` 选中并点击「连接文件夹」，首次访问由用户确认。未给名称时打开系统选择器。只要求连接时，到此为止。
+- `connect_and_sync` 仅用于明确要求连接并同步的指令，例如 `{"action":"connect_and_sync","folder":"桌面/材料包"}`。连接成功后继续同步同一位置，禁止再重复调用同步工具。
+- `sync_location` 同步已连接的本地位置。以上动作的 `folder` 保留用户指定的桌面、下载或文档位置。只给名称时传原名，由文镜精确匹配。工具发起的云端同步需在文镜确认。已提交同步时告知用户在任务中心查看进度。
+- `reader_import` 右键打开研究笔记的文件导入窗口，由用户选择本地文件。
+- `reader_ask` 用 `prompt` 传入用户的问题，留空时仅定位输入框。
+- `reader_generate` 根据所选文件的解析正文创建知识卡片。可传 `prompt` 和 `format`，后者支持 `markdown`、`mermaid`、`table`、`echarts`、`html`。
+
+把动作名传给 `action`。AI 阅读用 `folder` 指定研究笔记，用 `file` 指定完整文件名。缺少名称时留空，由用户在文镜里选择。根据返回的 `status` 和 `message` 说明结果。`submitted` 只表示已提交，`handoff` 需要用户接手。停止、失败或超时后不要自动重试，也不要用其他工具重复提交。
+
+### 业务接口
 
 先按产品模块选择工具：文镜“知识库”使用 `*_knowledge_base*` 工具；“云端文件夹”使用 `*_user_folder*` 工具；“Wiki 空间”使用 `*_wiki_space*` 工具。它们是不同对象，不能因为都容纳文件而互相替代。查找文件夹时优先按名称搜索，再按路径定位。
 

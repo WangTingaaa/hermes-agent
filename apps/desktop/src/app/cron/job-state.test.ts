@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
 import type { CronJob } from '@/hermes'
+import { getRuntimeI18nLocale, setRuntimeI18nLocale } from '@/i18n/runtime'
 import { $shellChoice } from '@/store/shell-variant'
 
 import { jobTitle, truncateText } from './job-state'
@@ -37,12 +38,20 @@ describe('truncateText', () => {
 })
 
 describe('jobTitle', () => {
-  afterEach(() => $shellChoice.set(null))
+  const originalLocale = getRuntimeI18nLocale()
+
+  afterEach(() => {
+    $shellChoice.set(null)
+    setRuntimeI18nLocale(originalLocale)
+  })
 
   it.each([
-    [false, 'Cron job'],
-    [true, 'Routine']
-  ])('names a job with nothing to name it by with the noun, never a count (V2=%s)', (enabled, noun) => {
+    ['zh', false, '定时任务'],
+    ['zh', true, '例行任务'],
+    ['en', false, 'Cron job'],
+    ['en', true, 'Routine']
+  ] as const)('uses the %s task noun for unnamed jobs (V2=%s)', (locale, enabled, noun) => {
+    setRuntimeI18nLocale(locale)
     $shellChoice.set(enabled)
 
     expect(jobTitle({ id: '' } as CronJob)).toBe(noun)

@@ -1,0 +1,71 @@
+import { getRuntimeI18nLocale } from '@/i18n/runtime'
+
+const en = {
+  navigated: 'Navigated in browser',
+  snapshotTaken: 'Captured a browser accessibility snapshot',
+  clicked: 'Clicked on page',
+  field: 'Field: ',
+  value: 'Value: ',
+  filled: 'Filled page input',
+  query: 'Query: ',
+  searched: 'Queried web sources',
+  executed: 'Executed command',
+  changedFile: 'Changed file',
+  fetched: 'Fetched webpage',
+  buttons: 'buttons',
+  links: 'links',
+  inputs: 'inputs',
+  details: 'Details',
+  snapshotSummary: 'Snapshot summary',
+  errorDetails: 'Error details',
+  schedule: 'Schedule',
+  repeat: 'Repeat',
+  delivery: 'Delivery',
+  nextRun: 'Next run',
+  colon: ': ',
+  duration: 'Duration:',
+  error: 'Tool returned an error.',
+  failed: 'Tool returned success=false.',
+  clickedElement: (ref: string) => `Clicked page element (internal ref ${ref})`,
+  clickedTarget: (target: string) => `Clicked ${target}`,
+  topControls: (labels: string[]) => `Top controls: ${labels.join(', ')}`,
+  commandFailed: (exit: number) => `Command failed with exit code ${exit}.`,
+  status: (status: string) => `Tool returned status "${status}".`
+}
+
+const zh: typeof en = {
+  navigated: '已在浏览器中打开页面',
+  snapshotTaken: '已获取浏览器无障碍快照',
+  clicked: '已点击页面',
+  field: '字段：',
+  value: '值：',
+  filled: '已填写页面输入框',
+  query: '搜索：',
+  searched: '已搜索网页',
+  executed: '已执行命令',
+  changedFile: '已修改文件',
+  fetched: '已获取网页',
+  buttons: '个按钮',
+  links: '个链接',
+  inputs: '个输入框',
+  details: '详情',
+  snapshotSummary: '快照摘要',
+  errorDetails: '错误详情',
+  schedule: '执行计划',
+  repeat: '重复次数',
+  delivery: '投递目标',
+  nextRun: '下次运行',
+  colon: '：',
+  duration: '耗时：',
+  error: '工具执行出错。',
+  failed: '工具执行失败。',
+  clickedElement: (ref: string) => `已点击页面元素（内部引用 ${ref}）`,
+  clickedTarget: (target: string) => `已点击 ${target}`,
+  topControls: (labels: string[]) => `主要控件：${labels.join('、')}`,
+  commandFailed: (exit: number) => `命令执行失败，退出码为 ${exit}。`,
+  status: (status: string) => `工具返回的状态为“${status}”。`
+}
+
+export function toolCopy() {
+  return getRuntimeI18nLocale() === 'zh' ? zh : en
+}

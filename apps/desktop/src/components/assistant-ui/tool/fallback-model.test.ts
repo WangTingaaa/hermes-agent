@@ -29,6 +29,16 @@ afterEach(() => {
   setRuntimeI18nLocale('en')
 })
 
+it('shows Chinese tool summaries without treating a no-match exit as an error', () => {
+  setRuntimeI18nLocale('zh')
+  const terminal = buildToolView(part({ toolName: 'terminal', result: { exit_code: 1 } }), '')
+  expect(terminal.status).toBe('notice')
+  expect(terminal.detail).toContain('退出码为 1')
+  const search = buildToolView(part({ toolName: 'web_search', result: { result_count: 3 } }), '')
+  expect(search.countLabel).toBe('3 条结果')
+  expect(search.detailLabel).toBe('详情')
+})
+
 describe('buildToolView image handling', () => {
   it('keeps local image paths for the activity renderer to resolve', () => {
     expect(buildToolView(part({ args: { path: '/Users/me/shot.png' } }), '').imageUrl).toBe('/Users/me/shot.png')

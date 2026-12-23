@@ -292,6 +292,27 @@ afterEach(() => {
   setMessages([])
 })
 
+it('consumes only a typed command the embed accepts, without also starting a model turn', () => {
+  const onSubmit = vi.fn().mockResolvedValue(true)
+  const command = '帮我连接一个电脑上的文件夹，叫材料包'
+  const handleLocalCommand = vi.fn((text: string) => text.trim() === command)
+  vi.stubGlobal('hermesDesktop', { ...window.hermesDesktop, handleLocalCommand })
+  try {
+    stashSessionDraft('stored-B', command, [])
+    stashSessionDraft('stored-A', '创建一个项目', [])
+    seed({ onSubmit })
+    act(() => handles.submit.submitDraft())
+    expect(handleLocalCommand).toHaveBeenCalledTimes(1)
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(editorText()).toBe('')
+    act(() => navigate('A'))
+    act(() => handles.submit.submitDraft())
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
+
 it('keeps a late rejected B submit out of A’s draft and next ordinary Send (#66661)', async () => {
   let rejectSubmit!: (error: Error) => void
   vi.mocked(requestGatewayForProfile).mockImplementation(async (_profile, method) => {

@@ -1,6 +1,3 @@
-import { useWorkspaceComposerTarget } from '@/components/chat/mira-workspace/composer-host'
-import { useCloudFiles } from './cloud-files'
-import { useFileGeneration } from './file-generation'
 import { ComposerPrimitive } from '@assistant-ui/react'
 import { useStore } from '@nanostores/react'
 import {
@@ -20,6 +17,7 @@ import { useTourMarker } from '@/app/chat/tour-marker'
 import { useHudComposerDrag } from '@/app/hud/composer-drag'
 import { ComposerSurfaceBacking } from '@/app/redesign/composer-surface-backing'
 import { composerFloatingStrip, composerInputBacking, composerSurfaceRing } from '@/components/chat/composer-dock'
+import { useWorkspaceComposerTarget } from '@/components/chat/mira-workspace/composer-host'
 import { useSetupChatView } from '@/components/onboarding/first-run/assembly'
 import { OnboardingSkip } from '@/components/onboarding/skip-setup'
 import { Slot as ContribSlot } from '@/contrib/react/slot'
@@ -60,12 +58,14 @@ import { type ChatConnectionStatus, composerConnectionUnusable } from '../connec
 
 import { deriveBusySubmitState } from './busy-submit-state'
 import { ComposerDockGlow, ComposerPopoutChrome, QueuedEditBanner } from './chat-bar-parts'
+import { useCloudFiles } from './cloud-files'
 import { ComposerCodingStatus } from './coding-status'
 import { useCompactControlsSheet } from './compact-controls-sheet'
 import { ComposerTopSlot } from './composer-top-slot'
 import {
   acceptsTriggerCompletion,
   composerInputWidthClass,
+  controlRowGridClass,
   implicitSlashAcceptIndex,
   liveComposerDraft,
   type QueueEditState,
@@ -78,6 +78,7 @@ import { ComposerControls } from './controls'
 import { ComposerDirectiveActions } from './directive-actions'
 import { COMPOSER_DROP_ACTIVE_CLASS, COMPOSER_DROP_FADE_CLASS } from './drop-affordance'
 import { escapeHaltsTurn } from './escape-halts-turn'
+import { useFileGeneration } from './file-generation'
 import { markActiveComposer } from './focus'
 import { HelpHint } from './help-hint'
 import { HistoryGhost, useHistorySuggestion } from './history-ghost'
@@ -109,7 +110,6 @@ import { useSlashCompletions } from './hooks/use-slash-completions'
 import { useStatusDrawer } from './hooks/use-status-drawer'
 import { useSessionStatusPresence } from './hooks/use-status-presence'
 import { shouldConvertPasteToAttachment } from './large-paste'
-import { ComposerLayout } from './layout'
 import { ActionBadges } from './micro-actions'
 import { chipTypedPathOnSpace, pathifyRefs } from './path-refs'
 import { pausedReplyControls, queueableReplyPause } from './paused-reply'
@@ -178,19 +178,6 @@ function portalScopeKey(activeQueueSessionKey: string | null | undefined, freshD
 /** The history ghost is off with the input, or when the user turns composer autopredict off. */
 function historyGhostDisabled(inputDisabled: boolean, autopredict: boolean): boolean {
   return inputDisabled || !autopredict
-}
-
-/** Grid areas for the menu / input / controls row: one row when roomy, input
- *  above menu + controls when stacked, and one area per row once two touch-size
- *  controls no longer fit side by side. */
-function controlRowGridClass(singleColumn: boolean, stacked: boolean): string {
-  if (singleColumn) {
-    return 'grid-cols-[minmax(0,1fr)] gap-(--composer-row-gap) [grid-template-areas:"input"_"menu"_"controls"]'
-  }
-
-  return stacked
-    ? 'grid-cols-[auto_1fr] gap-(--composer-row-gap) [grid-template-areas:"input_input"_"menu_controls"]'
-    : 'grid-cols-[auto_1fr_auto] items-center gap-(--composer-control-gap) [grid-template-areas:"menu_input_controls"]'
 }
 
 /** The "+" group. The redesign centres its children like the trailing group's,
@@ -1550,18 +1537,22 @@ export const ChatBar = memo(function ChatBar({
   // dispatchSubmitRef — no effect needed for a plain mirror.
   voiceStopRef.current = { active: voiceConversationActive, end: endConversation }
 
+  const fileActions = {
+    onGenerateFile: handleGenerateFile,
+    onPickCloudFile: pickCloudFile,
+    onUploadCloudFile: uploadCloudFile,
+    sessionKey: activeQueueSessionKey
+  }
+
   const contextMenu = (
     <ContextMenu
-      onGenerateFile={handleGenerateFile}
+      {...fileActions}
       onInsertText={insertText}
       onOpenUrlDialog={openUrlDialog}
       onPasteClipboardImage={onPasteClipboardImage}
-      onPickCloudFile={pickCloudFile}
       onPickFiles={onPickFiles}
       onPickFolders={onPickFolders}
       onPickImages={onPickImages}
-      onUploadCloudFile={uploadCloudFile}
-      sessionKey={activeQueueSessionKey}
       state={state}
     />
   )
@@ -1894,6 +1885,7 @@ export const ChatBar = memo(function ChatBar({
                       dictate={dictate}
                       disabled={composerControlsDisabled}
                       editorRef={editorRef}
+                      fileActions={fileActions}
                       guidedChat={guidedChat}
                       hasComposerPayload={hasComposerPayload}
                       input={input}

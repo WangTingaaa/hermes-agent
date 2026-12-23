@@ -1,14 +1,14 @@
 ---
-title: "Claude Design — 设计一次性 HTML 制品（落地页、幻灯片、原型）"
+title: "Claude Design — 设计幻灯片、界面备选方案和交互原型"
 sidebar_label: "Claude Design"
-description: "设计一次性 HTML 制品（落地页、幻灯片、原型）"
+description: "设计幻灯片、界面备选方案和交互原型"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
 # Claude Design
 
-设计一次性 HTML 制品（落地页、幻灯片、原型）。
+设计幻灯片、界面备选方案和交互原型。
 
 ## Skill 元数据
 
@@ -16,7 +16,7 @@ description: "设计一次性 HTML 制品（落地页、幻灯片、原型）"
 |---|---|
 | 来源 | 内置（默认安装） |
 | 路径 | `skills/creative/claude-design` |
-| 版本 | `1.0.0` |
+| 版本 | `1.2.0` |
 | 作者 | BadTechBandit |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
@@ -31,7 +31,9 @@ description: "设计一次性 HTML 制品（落地页、幻灯片、原型）"
 
 # 面向 CLI/API Agent 的 Claude Design
 
-当用户请求通常适合 Claude Design 的设计工作，但 agent 运行在 CLI/API 环境而非托管的 Claude Design Web UI 时，使用此 skill。
+当用户明确要求视觉设计时使用此流程，例如品牌落地页、高保真原型、幻灯片或现有界面改版。用户点名使用此技能时也适用。
+
+如果用户只要求实现待办清单、计算器、小游戏等功能，跳过后续设计流程。遵循项目约定和指定的保存路径。未指定路径时，在当前工作区新建文件，避免覆盖已有成果。实现一个版本并验证所需功能。仅凭文件格式或保存位置无法判断用户是否需要视觉设计。
 
 目标是保留 Claude Design 有价值的设计行为与审美，同时去除当前 agent 环境中不存在的托管工具管道。
 
@@ -109,7 +111,7 @@ HTML 是默认工具，但媒介随任务而变：
 
 ## 适用场景
 
-此 skill 适用于：
+视觉设计需求示例包括：
 
 - 落地页
 - 预告页

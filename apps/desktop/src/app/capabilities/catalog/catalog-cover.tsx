@@ -58,7 +58,7 @@ import { $portalShell } from '@/store/shell-variant'
 
 import type { CatalogEntry } from './catalog-data'
 
-const $wenjingCovers = computed([$portalShell, $visibleAccent], (portal, accent) => portal && accent === 'wenjing')
+const $wenjingCovers = computed([$portalShell, $visibleAccent], (portal, accent) => !portal || accent === 'wenjing')
 
 export const useWenjingCovers = () => useStore($wenjingCovers)
 

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { DialogTitle } from '@/components/ui/dialog'
+import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
 
 import type { CatalogEntry } from './catalog-data'
 import { CatalogDetailDialog } from './catalog-detail-dialog'
@@ -21,7 +22,7 @@ const renderDialog = (onOpenChange = vi.fn()) =>
 it('keeps the close X on a fixed high-contrast disc over any artwork', () => {
   renderDialog()
 
-  const close = screen.getByRole<HTMLButtonElement>('button', { name: 'Close' })
+  const close = screen.getByRole<HTMLButtonElement>('button', { name: TRANSLATIONS[DEFAULT_LOCALE].common.close })
 
   // Portal controls give every page button a 3px radius; this disc opts back into the circle.
   expect(close.hasAttribute('data-catalog-detail-close')).toBe(true)
@@ -38,7 +39,7 @@ it('closes through the dialog root', () => {
   const onOpenChange = vi.fn()
   renderDialog(onOpenChange)
 
-  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  fireEvent.click(screen.getByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].common.close }))
 
   expect(onOpenChange).toHaveBeenCalledWith(false)
 })
@@ -84,7 +85,7 @@ it('returns focus to the visible trigger, not a hidden duplicate of the same ent
   fireEvent.click(visible)
   await screen.findByRole('dialog')
 
-  fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+  fireEvent.click(screen.getByRole('button', { name: TRANSLATIONS[DEFAULT_LOCALE].common.close }))
 
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   await waitFor(() => expect(visible.ownerDocument.activeElement).toBe(visible))

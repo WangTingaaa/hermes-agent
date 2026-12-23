@@ -1,0 +1,125 @@
+<style>
+/* Keep the whole object visible, including its shadow. */
+.ts-showcase {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 1fr 1.7fr .8fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "menu menu menu"
+    "title work ."
+    "context work action";
+}
+.ts-showcase > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+:where(.ts-showcase :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-showcase > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  align-self: start;
+}
+.ts-showcase > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 5.7vw, 8rem);
+  font-weight: 415;
+  letter-spacing: -0.013em;
+  line-height: 1.05;
+  align-self: end;
+}
+.ts-showcase > .context {
+  grid-area: context;
+  font-size: clamp(1.125rem, 1.56vw, 2rem);
+  max-inline-size: 41ch;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  align-self: start;
+}
+.ts-showcase > .work {
+  grid-area: work;
+  align-self: center;
+}
+.ts-showcase > .action {
+  grid-area: action;
+  justify-self: start;
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
+  align-self: end;
+  justify-self: end;
+  text-align: end;
+}
+.ts-showcase > .work img {
+  inline-size: auto;
+  block-size: auto;
+  max-block-size: 78svh;
+  margin-inline: auto;
+}
+@media not all and (max-width: 760px) {
+  .ts-showcase > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
+  .ts-showcase > .title { min-inline-size: auto; max-inline-size: min(6em,68vw); overflow-wrap: break-word; }
+}
+@media (max-width: 760px) {
+  .ts-showcase {
+    grid-template-columns: minmax(min-content,1fr) .75fr 1fr;
+    grid-template-rows: auto 1fr auto auto auto;
+    grid-template-areas:
+      "menu menu menu"
+      "work work work"
+      "title title title"
+      "context context context"
+      "action action action";
+    min-block-size: auto;
+    min-block-size: 87svh;
+  }
+  .ts-showcase > .title {
+    font-size: clamp(1.65rem, 12.2vw, 16rem);
+  }
+  .ts-showcase > .action {
+    box-sizing: border-box;
+    min-inline-size: auto;
+    max-inline-size: 100%;
+    justify-self: end;
+    text-align: end;
+    align-self: end;
+  }
+  .ts-showcase > .work img {
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: 57svh;
+    margin-inline: auto;
+  }
+}
+.ts-showcase [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+</style>
+<!-- Keep the whole object visible, including its shadow. -->
+<!-- Stack short links in a quiet corner, clear of the action. -->
+<section class="ts-showcase">
+  <nav class="menu"><!-- Use short navigation links that wrap on phones. --></nav>
+  <h1 class="title">$title</h1>
+  <p class="context"><!-- Optional paragraph by the title --></p>
+  <div class="work"><!-- Whole result. Move its surroundings on scroll. --></div>
+  <div class="action">$action</div>
+</section>

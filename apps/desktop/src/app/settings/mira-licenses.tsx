@@ -23,26 +23,24 @@ const licenses = [
   ['Cua', cua]
 ]
 
-const labels: Record<string, [string, string]> = {
-  en: ['Open source licenses', 'Mira is an independent adaptation of Hermes Agent by Nous Research.'],
-  zh: ['开源许可', 'Mira 由文镜团队基于 Nous Research 的 Hermes Agent 独立开发和维护。'],
-  'zh-hant': ['開放原始碼授權', 'Mira 由文鏡團隊基於 Nous Research 的 Hermes Agent 獨立開發和維護。'],
-  ja: ['オープンソースライセンス', 'Mira は Nous Research の Hermes Agent を基に独自に開発されています。'],
-  de: ['Open-Source-Lizenzen', 'Mira ist eine unabhängige Anpassung von Hermes Agent von Nous Research.'],
-  es: ['Licencias de código abierto', 'Mira es una adaptación independiente de Hermes Agent de Nous Research.'],
-  fr: ['Licences open source', 'Mira est une adaptation indépendante de Hermes Agent de Nous Research.'],
-  ru: ['Лицензии открытого ПО', 'Mira — независимая адаптация Hermes Agent от Nous Research.'],
-  ar: ['تراخيص المصادر المفتوحة', 'Mira نسخة مطوّرة بشكل مستقل استنادًا إلى Hermes Agent من Nous Research.']
+const labels: Record<string, string> = {
+  en: 'Open source licenses',
+  zh: '开源许可',
+  'zh-hant': '開放原始碼授權',
+  ja: 'オープンソースライセンス',
+  de: 'Open-Source-Lizenzen',
+  es: 'Licencias de código abierto',
+  fr: 'Licences open source',
+  ru: 'Лицензии открытого ПО',
+  ar: 'تراخيص المصادر المفتوحة'
 }
 
 export function MiraLicenses() {
   const { locale } = useI18n()
-  const [title, description] = labels[locale] ?? labels.en
 
   return (
-    <section className="mt-6 rounded-xl border border-border/70 bg-muted/20 px-5 py-4 text-sm">
-      <h3 className="font-medium">{title}</h3>
-      <p className="mt-1 mb-3 text-xs leading-5 text-muted-foreground">{description}</p>
+    <details className="mt-6 rounded-xl border border-border/70 bg-muted/20 px-5 text-sm">
+      <summary className="cursor-pointer py-4 font-medium">{labels[locale] ?? labels.en}</summary>
       {licenses.map(([name, text]) => (
         <details className="border-t border-border/50 py-2" key={name}>
           <summary className="cursor-pointer">{name}</summary>
@@ -51,6 +49,6 @@ export function MiraLicenses() {
           </pre>
         </details>
       ))}
-    </section>
+    </details>
   )
 }

@@ -372,7 +372,7 @@ describe('refreshBackgroundProcesses dead-session guard', () => {
     await stopBackgroundProcess(SID, 'unreachable')
 
     expect(items()).toEqual([expect.objectContaining({ id: 'unreachable', state: 'running' })])
-    expect(notifyError).toHaveBeenCalledWith(expect.any(Error), 'Could not stop the process')
+    expect(notifyError).toHaveBeenCalledWith(expect.any(Error), '无法停止进程')
   })
 
   it('dismisses and latches when Stop discovers the runtime is gone', async () => {

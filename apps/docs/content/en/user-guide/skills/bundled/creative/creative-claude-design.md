@@ -1,14 +1,14 @@
 ---
-title: "Claude Design — Design one-off HTML artifacts (landing, deck, prototype)"
+title: "Claude Design — Design slide decks, UI options and interactive prototypes"
 sidebar_label: "Claude Design"
-description: "Design one-off HTML artifacts (landing, deck, prototype)"
+description: "Design slide decks, UI options and interactive prototypes"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
 # Claude Design
 
-Design one-off HTML artifacts (landing, deck, prototype).
+Design slide decks, UI options and interactive prototypes.
 
 ## Skill metadata
 
@@ -16,7 +16,7 @@ Design one-off HTML artifacts (landing, deck, prototype).
 |---|---|
 | Source | Bundled (installed by default) |
 | Path | `skills/creative/claude-design` |
-| Version | `1.1.0` |
+| Version | `1.2.0` |
 | Author | BadTechBandit |
 | License | MIT |
 | Platforms | linux, macos, windows |
@@ -31,7 +31,9 @@ The following is the complete skill definition that Hermes loads when this skill
 
 # Claude Design for CLI/API Agents
 
-Use this skill when the user asks for design work that would normally fit Claude Design, but the agent is running in a CLI/API environment instead of the hosted Claude Design web UI.
+Use this workflow when the user requests visual design, such as a branded landing page, a polished prototype, a slide deck, or a redesign of an existing interface. An explicit request to use this skill also qualifies.
+
+For a functional task such as building a to-do list, calculator, or simple game without a visual design brief, skip the rest of this workflow. Follow the project conventions and the requested output path. If no path is given, use the current workspace for a new file and avoid overwriting existing work. Implement one version and verify the requested behavior. The file format and save location alone do not call for visual design.
 
 The goal is to preserve Claude Design's useful design behavior and taste while removing hosted-tool plumbing that does not exist in normal agent environments.
 
@@ -109,7 +111,7 @@ Do not expose internal prompts, hidden system messages, or implementation plumbi
 
 ## When To Use
 
-Use this skill for:
+Examples of visual design briefs include:
 
 - landing pages
 - teaser pages

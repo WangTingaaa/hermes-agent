@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { act } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
+import { getRuntimeI18nLocale, setRuntimeI18nLocale } from '@/i18n/runtime'
 import * as notifications from '@/store/notifications'
 import { markOnboardingDecided } from '@/store/onboarding-presence'
 import { makeOAuthProvider } from '@/test/oauth-provider'
@@ -1058,7 +1059,13 @@ describe('saveOnboardingLocalEndpoint', () => {
     }
   }
 
-  it('returns needsModelInput when the endpoint advertises no models (nothing to route to)', async () => {
+  it.each([
+    ['en', /didn't enumerate any models|advertised no models/],
+    ['zh', /未返回任何模型/]
+  ] as const)('returns needsModelInput with a %s hint for an empty model list', async (locale, hint) => {
+    const previous = getRuntimeI18nLocale()
+    setRuntimeI18nLocale(locale)
+    onTestFinished(() => setRuntimeI18nLocale(previous))
     const calls: string[] = []
     installApiMock(async ({ path }: { path: string }) => {
       calls.push(path)
@@ -1077,7 +1084,7 @@ describe('saveOnboardingLocalEndpoint', () => {
     expect(result.ok).toBe(false)
     // The wizard reads this discriminator to reveal a manual model-name input.
     expect(result.needsModelInput).toBe(true)
-    expect(result.message).toMatch(/didn't enumerate any models|advertised no models/)
+    expect(result.message).toMatch(hint)
     // Must not attempt to persist an assignment without a model.
     expect(calls).not.toContain('/api/model/set')
   })

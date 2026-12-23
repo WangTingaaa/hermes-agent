@@ -91,6 +91,12 @@ describe('MiraAboutSettings host runtime update', () => {
   it('shows the upstream license and plugin notices offline', async () => {
     setRuntimeBridge()
     await renderAbout()
+    expect(screen.getByText('Mira 智能体')).toBeTruthy()
+    const licenses = screen.getByText('开源许可')
+    expect(licenses.closest('details')?.open).toBe(false)
+    fireEvent.click(licenses)
+    expect(licenses.closest('details')?.open).toBe(true)
+    fireEvent.click(screen.getByText('Hermes Agent'))
     expect(screen.getByText(/Copyright \(c\) 2025 Nous Research/)).toBeTruthy()
     expect(screen.getByText(/Hermes Agent security-guidance plugin/)).toBeTruthy()
   })

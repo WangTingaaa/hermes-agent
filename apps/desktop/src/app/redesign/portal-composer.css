@@ -217,9 +217,9 @@
   transform: rotate(180deg);
 }
 
-/* Editor (906:19854): 14/1.6, two lines tall at rest. */
+/* Editor (906:19854): two lines tall at rest. */
 :root[data-shell='portal'] [data-redesigned-composer] [data-slot='composer-rich-input'] {
-  --conversation-text-base-size: 0.875rem;
+  --conversation-text-base-size: var(--portal-type-body-size);
   min-height: 2lh;
   padding: 0;
   line-height: 1.6;
@@ -697,7 +697,7 @@
 }
 
 :root[data-shell='portal'] [data-room-composer-grid] textarea {
-  --conversation-text-base-size: 0.875rem;
+  --conversation-text-base-size: var(--portal-type-body-size);
   /* One line centred on the row's controls at rest; a longer draft grows the row upward. A block
      box, so no inline descender gap pads the row past the controls. */
   display: block;

@@ -8,7 +8,9 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { $apiRequestScope } from '@/api/client'
 import type * as HermesApi from '@/hermes'
 import type { AutomationBlueprint, CronJob, ProfileInfo } from '@/hermes'
-import { en } from '@/i18n/en'
+import { I18nProvider } from '@/i18n/context'
+import { en as baseEnglish } from '@/i18n/en'
+import { redesignCatalog } from '@/i18n/redesign'
 import { queryClient } from '@/lib/query-client'
 import { agentSidebarKey } from '@/store/agent-sidebar-preferences'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
@@ -26,6 +28,7 @@ import { notify, notifyError } from '@/store/notifications'
 import { $profiles } from '@/store/profile'
 import { $shellChoice } from '@/store/shell-variant'
 import { deferred } from '@/test/deferred'
+import { renderInEnglish } from '@/test/render-in-english'
 
 import { SimplifiedGlobalNav } from '../chat/sidebar/simplified-global-nav'
 
@@ -55,6 +58,7 @@ vi.mock('@/hermes', async importOriginal => ({ ...(await importOriginal<typeof H
 vi.mock('@/store/notifications', () => ({ notify: vi.fn(), notifyError: vi.fn() }))
 vi.mock('@/lib/model-options', () => ({ requestModelOptions: vi.fn(async () => ({ providers: [] })) }))
 
+const en = redesignCatalog('en', baseEnglish)
 const copy = routinesCopy('en')
 
 const brief = {
@@ -117,7 +121,7 @@ function LocationProbe() {
   return <span data-testid="location">{`${location.pathname}${location.search}`}</span>
 }
 
-function renderPage(path = '/cron', { strict = false } = {}) {
+function renderPage(path = '/cron', { strict = false, locale = 'en' } = {}) {
   const page = (
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={[path]}>
@@ -127,7 +131,11 @@ function renderPage(path = '/cron', { strict = false } = {}) {
     </QueryClientProvider>
   )
 
-  return render(strict ? <StrictMode>{page}</StrictMode> : page)
+  return render(
+    <I18nProvider configClient={null} initialLocale={locale}>
+      {strict ? <StrictMode>{page}</StrictMode> : page}
+    </I18nProvider>
+  )
 }
 
 const heading = () => screen.getByRole('heading', { level: 1 })
@@ -537,7 +545,7 @@ describe('the run history', () => {
       }
     ])
     selectRoutine({ id: brief.id, profile: 'default' })
-    render(
+    renderInEnglish(
       <QueryClientProvider client={queryClient}>
         <MemoryRouter>
           <RoutinesPage onClose={vi.fn()} onOpenSession={vi.fn()} />
@@ -654,6 +662,24 @@ describe('creating a routine', () => {
     expect(vi.mocked(notify)).toHaveBeenCalledWith(expect.objectContaining({ kind: 'success', title: en.cron.created }))
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect($routineSelection.get()).toEqual({ id: 'job-new', profile: 'default' })
+  })
+
+  it('searches the Chinese catalog and fills a Chinese routine without mutating the cached template', async () => {
+    renderPage('/cron', { locale: 'zh' })
+    fireEvent.click(screen.getByRole('button', { name: /新建.*任务/ }))
+    const created = within(await screen.findByRole('dialog', { name: '新建例行任务' }))
+    fireEvent.click(created.getByRole('radio', { name: /模板/ }))
+    expect(await created.findByText('重要邮件监控')).toBeTruthy()
+    expect(created.queryByText(workday.description)).toBeNull()
+    const search = created.getByPlaceholderText('搜索模板')
+    fireEvent.change(search, { target: { value: '每天 工作日' } })
+    expect(created.queryByText('重要邮件监控')).toBeNull()
+    expect(created.getByText('工作日开始提醒')).toBeTruthy()
+    fireEvent.change(search, { target: { value: 'weekday' } })
+    fireEvent.click(created.getByRole('button', { name: /工作日开始提醒/ }))
+    expect((created.getByLabelText(/^名称/) as HTMLInputElement).value).toBe('工作日开始提醒')
+    expect((created.getByLabelText('指令') as HTMLTextAreaElement).value).toContain('今日日程')
+    expect(workday.prefill?.name).toBe('Workday start reminder')
   })
 
   it('starts from a template: searched by category, everything it can fill already filled', async () => {
@@ -969,7 +995,7 @@ describe('an agent’s routines for its chats', () => {
 
 describe('the rail’s Routines destination', () => {
   function renderRail() {
-    return render(
+    return renderInEnglish(
       <MemoryRouter>
         <SimplifiedGlobalNav onNavigate={vi.fn()} />
       </MemoryRouter>

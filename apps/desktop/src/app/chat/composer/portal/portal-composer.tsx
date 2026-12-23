@@ -239,6 +239,7 @@ export function PortalComposer(props: PortalComposerProps) {
           <PortalAttachMenu
             advanced={advanced}
             disabled={disabled}
+            fileActions={props.fileActions}
             onInsertText={onInsertText}
             onOpenUrlDialog={onOpenUrlDialog}
             onPickFiles={onPickFiles}

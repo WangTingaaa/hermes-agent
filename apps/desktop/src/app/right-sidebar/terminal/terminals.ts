@@ -3,6 +3,7 @@ import type { WebglAddon } from '@xterm/addon-webgl'
 import type { Terminal } from '@xterm/xterm'
 import { atom, computed, type ReadableAtom } from 'nanostores'
 
+import { translateNow } from '@/i18n'
 import { readKey, writeKey } from '@/lib/storage'
 import { closeTarget, keepOpener, openedFrom, type TabOpener } from '@/lib/tab-opener'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
@@ -542,7 +543,7 @@ export function closeTerminal(id: string): void {
   void closeSaved(id).then(closed => {
     if (!closed) {throw new Error('Terminal close was not confirmed; retry closing this tab')}
     removeExitedTerminal(id)
-  }).catch(error => notifyError(error, 'Could not close terminal')).finally(() => closingTerminals.delete(id))
+  }).catch(error => notifyError(error, translateNow('desktopUi.terminalCloseFailed'))).finally(() => closingTerminals.delete(id))
 }
 
 export function removeExitedTerminal(id: string): void {

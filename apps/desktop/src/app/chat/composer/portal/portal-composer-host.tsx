@@ -5,6 +5,7 @@ import type { ComposerAttachment } from '@/store/composer'
 import type { QueuedPromptEntry } from '@/store/composer-queue'
 
 import type { ConversationStatus } from '../hooks/use-voice-conversation'
+import type { ComposerFileActions } from '../type'
 import type { ChatBarState, VoiceActivityState, VoiceStatus } from '../types'
 
 import { PortalComposer } from './portal-composer'
@@ -42,6 +43,7 @@ interface PortalComposerHostProps {
   input: ReactNode
   model: ChatBarState['model']
   onEndConversation: () => void
+  fileActions?: ComposerFileActions
   onInsertText: (text: string) => void
   onOpenUrlDialog: () => void
   onPickFiles?: () => void
@@ -96,6 +98,7 @@ export function PortalComposerHost(props: PortalComposerHostProps) {
       }}
       disabled={props.disabled}
       editorRef={props.editorRef}
+      fileActions={props.fileActions}
       hasComposerPayload={props.hasComposerPayload}
       hideModelPill={props.guidedChat}
       input={props.input}

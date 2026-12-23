@@ -1,6 +1,7 @@
 import { stripAnsi } from '@hermes/shared/ansi'
 
 import { type ToolTitleKey, translateNow } from '@/i18n'
+import { getRuntimeI18nLocale } from '@/i18n/runtime'
 import { normalizeExternalUrl } from '@/lib/external-link'
 import { isLocalFilesystemImageTarget, mediaKind } from '@/lib/media'
 import { shellCopy } from '@/lib/shell-copy'
@@ -24,6 +25,7 @@ import {
   unwrapToolPayload
 } from './format'
 import { findFirstUrl, hostnameOf, looksLikePath, looksLikeUrl } from './targets'
+import { toolCopy } from './tool-copy'
 import type {
   CountMetric,
   MessageRunningStateSlice,
@@ -416,7 +418,25 @@ function pluralizeNoun(noun: string, count: number): string {
   return `${noun}s`
 }
 
+const ZH_COUNT_UNITS = new Map([
+  ['result', '条结果'],
+  ['match', '个匹配项'],
+  ['item', '项'],
+  ['file', '个文件'],
+  ['entry', '条记录'],
+  ['row', '行'],
+  ['source', '个来源'],
+  ['step', '步'],
+  ['todo', '项待办'],
+  ['document', '份文档'],
+  ['search', '次搜索']
+])
+
 function formatCountLabel(metric: CountMetric): string {
+  if (getRuntimeI18nLocale() === 'zh') {
+    return `${metric.count} ${ZH_COUNT_UNITS.get(metric.noun) ?? '项'}`
+  }
+
   return `${metric.count} ${pluralizeNoun(metric.noun, metric.count)}`
 }
 
@@ -591,10 +611,11 @@ export function cleanVisibleText(text: string): string {
 function summarizeBrowserSnapshot(snapshot: string): string {
   const count = (re: RegExp) => snapshot.match(re)?.length ?? 0
 
+  const copy = toolCopy()
   const stats = [
-    `${count(/button\s+"[^"]+"/g)} buttons`,
-    `${count(/link\s+"[^"]+"/g)} links`,
-    `${count(/(?:textbox|combobox|searchbox)\s+"[^"]+"/g)} inputs`
+    `${count(/button\s+"[^"]+"/g)} ${copy.buttons}`,
+    `${count(/link\s+"[^"]+"/g)} ${copy.links}`,
+    `${count(/(?:textbox|combobox|searchbox)\s+"[^"]+"/g)} ${copy.inputs}`
   ].join(' · ')
 
   const labels = Array.from(snapshot.matchAll(/(?:button|link|combobox|textbox)\s+"([^"]+)"/g))
@@ -602,7 +623,7 @@ function summarizeBrowserSnapshot(snapshot: string): string {
     .filter(Boolean)
     .slice(0, 4)
 
-  return labels.length ? `${stats}\nTop controls: ${labels.join(', ')}` : stats
+  return labels.length ? `${stats}\n${copy.topControls(labels)}` : stats
 }
 
 function collectResultItems(value: unknown): unknown[] {
@@ -669,7 +690,7 @@ function toolErrorText(part: ToolPart, result: Record<string, unknown>): string 
       extractedError ||
       envelopeErrorText(part.toolResultMetadata) ||
       (typeof part.result === 'string' && part.result.trim()) ||
-      'Tool returned an error.'
+      toolCopy().error
     )
   }
 
@@ -678,11 +699,11 @@ function toolErrorText(part: ToolPart, result: Record<string, unknown>): string 
   }
 
   if (result.success === false || result.ok === false) {
-    return firstStringField(result, ['message', 'reason', 'detail']) || 'Tool returned success=false.'
+    return firstStringField(result, ['message', 'reason', 'detail']) || toolCopy().failed
   }
 
   if (typeof result.status === 'string' && /^(error|failed|failure|fatal|exception)$/i.test(result.status.trim())) {
-    return firstStringField(result, ['message', 'reason', 'detail']) || `Tool returned status "${result.status}".`
+    return firstStringField(result, ['message', 'reason', 'detail']) || toolCopy().status(result.status)
   }
 
   // A non-zero exit code alone is a weak failure signal: grep returns 1 on
@@ -697,7 +718,7 @@ function toolErrorText(part: ToolPart, result: Record<string, unknown>): string 
   if (exit !== null && exit !== 0) {
     const hasOutput = Boolean(firstStringField(result, ['output', 'stdout', 'stderr', 'output_preview'])?.trim())
 
-    return hasOutput ? '' : `Command failed with exit code ${exit}.`
+    return hasOutput ? '' : toolCopy().commandFailed(exit)
   }
 
   return ''
@@ -733,7 +754,10 @@ function toolStatus(part: ToolPart, resultRecord: Record<string, unknown>): Tool
     return 'notice'
   }
 
-  if (part.toolName === 'terminal' && error === 'Command failed with exit code 1.') {
+  if (
+    part.toolName === 'terminal' &&
+    (error === toolCopy().commandFailed(1) || error === 'Command failed with exit code 1.')
+  ) {
     return 'notice'
   }
 
@@ -922,7 +946,7 @@ function formatCronTime(iso: string): string {
     return iso
   }
 
-  return new Date(ts).toLocaleString(undefined, {
+  return new Date(ts).toLocaleString(getRuntimeI18nLocale(), {
     month: 'short',
     day: 'numeric',
     hour: '2-digit',
@@ -930,10 +954,28 @@ function formatCronTime(iso: string): string {
   })
 }
 
+const ZH_CRON_ACTIONS = new Map([
+  ['create', '创建'],
+  ['list', '查看列表'],
+  ['update', '更新'],
+  ['pause', '暂停'],
+  ['resume', '恢复'],
+  ['remove', '删除'],
+  ['run', '运行'],
+  ['cancel', '取消'],
+  ['manage', '管理']
+])
+
 function cronjobSubtitle(argsRecord: Record<string, unknown>, resultRecord: Record<string, unknown>): string {
   const jobs = Array.isArray(resultRecord.jobs) ? resultRecord.jobs : null
 
+  const zh = getRuntimeI18nLocale() === 'zh'
+
   if (jobs) {
+    if (zh) {
+      return jobs.length ? translateNow('cron.count', jobs.length) : translateNow('cron.emptyTitleNew')
+    }
+
     return jobs.length
       ? shellCopy({
           classic: `${jobs.length} cron job${jobs.length === 1 ? '' : 's'}`,
@@ -950,6 +992,11 @@ function cronjobSubtitle(argsRecord: Record<string, unknown>, resultRecord: Reco
 
   const action = firstStringField(argsRecord, ['action']) || 'manage'
   const name = firstStringField(resultRecord, ['name']) || firstStringField(argsRecord, ['name', 'job_id'])
+  if (zh) {
+    const verb = ZH_CRON_ACTIONS.get(action) ?? action
+    return name ? `${verb} ${name}` : `${translateNow('cron.title')} · ${verb}`
+  }
+
   const label = capitalize(action)
 
   return name
@@ -960,19 +1007,26 @@ function cronjobSubtitle(argsRecord: Record<string, unknown>, resultRecord: Reco
 function cronjobDetail(argsRecord: Record<string, unknown>, resultRecord: Record<string, unknown>): string {
   const jobs = Array.isArray(resultRecord.jobs) ? resultRecord.jobs : null
 
+  const zh = getRuntimeI18nLocale() === 'zh'
+
   if (jobs) {
     if (!jobs.length) {
+      if (zh) {
+        return translateNow('cron.emptyTitleNew')
+      }
+
       return shellCopy({ classic: 'No cron jobs scheduled', redesign: translateNow('cron.emptyTitleNew') })
     }
+
+    const noun = translateNow('assistant.tool.titles.cronjob.done')
+    const fallbackName = zh ? noun : shellCopy({ classic: 'job', redesign: noun })
 
     return jobs
       .slice(0, 20)
       .map(job => {
         const row = isRecord(job) ? job : {}
 
-        const name =
-          firstStringField(row, ['name', 'id']) ||
-          shellCopy({ classic: 'job', redesign: translateNow('assistant.tool.titles.cronjob.done') })
+        const name = firstStringField(row, ['name', 'id']) || fallbackName
 
         const sched = firstStringField(row, ['schedule_display', 'schedule'])
 
@@ -983,14 +1037,16 @@ function cronjobDetail(argsRecord: Record<string, unknown>, resultRecord: Record
 
   const nextRun = cronScalar(resultRecord.next_run_at)
 
+  const copy = toolCopy()
+  const delivery = cronScalar(resultRecord.deliver)
   const rows: [string, string][] = [
-    ['Schedule', cronScalar(resultRecord.schedule)],
-    ['Repeat', cronScalar(resultRecord.repeat)],
-    ['Delivery', cronScalar(resultRecord.deliver)],
-    ['Next run', nextRun ? formatCronTime(nextRun) : '']
+    [copy.schedule, cronScalar(resultRecord.schedule)],
+    [copy.repeat, cronScalar(resultRecord.repeat)],
+    [copy.delivery, zh && delivery === 'local' ? translateNow('cron.deliveryLabels.local') : delivery],
+    [copy.nextRun, nextRun ? formatCronTime(nextRun) : '']
   ]
 
-  const lines = rows.filter(([, value]) => value).map(([key, value]) => `${key}: ${value}`)
+  const lines = rows.filter(([, value]) => value).map(([key, value]) => `${key}${copy.colon}${value}`)
 
   return lines.length ? lines.join('\n') : fallbackDetailText(argsRecord, resultRecord)
 }
@@ -1001,6 +1057,7 @@ function toolSubtitle(
   resultRecord: Record<string, unknown>
 ): string {
   const toolName = part.toolName
+  const copy = toolCopy()
 
   if (toolName === 'browser_navigate') {
     const url =
@@ -1008,23 +1065,23 @@ function toolSubtitle(
       firstStringField(resultRecord, ['url']) ||
       findFirstUrl(argsRecord, resultRecord)
 
-    return url ? hostnameOf(url) : 'Navigated in browser'
+    return url ? hostnameOf(url) : copy.navigated
   }
 
   if (toolName === 'browser_snapshot') {
     const snapshot = firstStringField(resultRecord, ['snapshot'])
 
-    return snapshot ? summarizeBrowserSnapshot(snapshot) : 'Captured a browser accessibility snapshot'
+    return snapshot ? summarizeBrowserSnapshot(snapshot) : copy.snapshotTaken
   }
 
   if (toolName === 'browser_click') {
     const clicked = firstStringField(resultRecord, ['clicked']) || firstStringField(argsRecord, ['ref', 'target'])
 
     if (!clicked) {
-      return 'Clicked on page'
+      return copy.clicked
     }
 
-    return clicked.startsWith('@') ? `Clicked page element (internal ref ${clicked})` : `Clicked ${clicked}`
+    return clicked.startsWith('@') ? copy.clickedElement(clicked) : copy.clickedTarget(clicked)
   }
 
   if (toolName === 'browser_fill' || toolName === 'browser_type') {
@@ -1032,15 +1089,16 @@ function toolSubtitle(
     const value = firstStringField(argsRecord, ['value', 'text'])
 
     return (
-      [field && `Field: ${field}`, value && `Value: ${compactPreview(value, 42)}`].filter(Boolean).join(' · ') ||
-      'Filled page input'
+      [field && `${copy.field}${field}`, value && `${copy.value}${compactPreview(value, 42)}`]
+        .filter(Boolean)
+        .join(' · ') || copy.filled
     )
   }
 
   if (toolName === 'web_search') {
     const query = firstStringField(argsRecord, ['search_term', 'query']) || contextValue(argsRecord)
 
-    return query ? `Query: ${query}` : 'Queried web sources'
+    return query ? `${copy.query}${query}` : copy.searched
   }
 
   if (toolName === 'terminal' || toolName === 'execute_code') {
@@ -1065,7 +1123,7 @@ function toolSubtitle(
 
     const command = firstStringField(argsRecord, ['context', 'preview', 'command', 'code']) || contextValue(argsRecord)
 
-    return command ? '' : 'Executed command'
+    return command ? '' : copy.executed
   }
 
   if (toolName === 'read_file' || isFileEditTool(toolName)) {
@@ -1083,7 +1141,7 @@ function toolSubtitle(
       return fallbackDetailText(argsRecord, resultRecord)
     }
 
-    return inlineDiffFromResult(resultRecord) ? 'Changed file' : ''
+    return inlineDiffFromResult(resultRecord) ? copy.changedFile : ''
   }
 
   if (toolName === 'web_extract') {
@@ -1092,7 +1150,7 @@ function toolSubtitle(
       firstStringField(resultRecord, ['url']) ||
       findFirstUrl(argsRecord, resultRecord)
 
-    return url ? hostnameOf(url) : 'Fetched webpage'
+    return url ? hostnameOf(url) : copy.fetched
   }
 
   if (toolName === 'memory') {
@@ -1116,11 +1174,11 @@ function toolSubtitle(
 
 function toolDetailLabel(toolName: string): string {
   if (toolName === 'web_search') {
-    return 'Details'
+    return toolCopy().details
   }
 
   if (toolName === 'browser_snapshot') {
-    return 'Snapshot summary'
+    return toolCopy().snapshotSummary
   }
 
   return ''
@@ -1225,8 +1283,8 @@ function toolDetailText(
     }
 
     return detail
-      .replace(/^\s*-\s*Duration\s+S\s*:\s*[-+]?[\d.]+(?:e[-+]?\d+)?\s*$/gim, `- Duration: ${duration}`)
-      .replace(/\bDuration\s+S\s*:/gi, 'Duration:')
+      .replace(/^\s*-\s*Duration\s+S\s*:\s*[-+]?[\d.]+(?:e[-+]?\d+)?\s*$/gim, `- ${toolCopy().duration} ${duration}`)
+      .replace(/\bDuration\s+S\s*:/gi, toolCopy().duration)
   }
 
   if (part.toolName === 'cronjob') {
@@ -1579,7 +1637,7 @@ export function buildToolView(part: ToolPart, inlineDiff: string): ToolView {
   return {
     countLabel: resultCount ? formatCountLabel(resultCount) : undefined,
     detail,
-    detailLabel: error ? 'Error details' : toolDetailLabel(part.toolName),
+    detailLabel: error ? toolCopy().errorDetails : toolDetailLabel(part.toolName),
     durationLabel: durationLabel(resultRecord),
     icon: meta.icon,
     imageUrl: toolImageUrl(argsRecord, resultRecord),

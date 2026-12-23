@@ -25,6 +25,7 @@ import { ContribBoundary, ContribRender } from '@/contrib/react/boundary'
 import { useContributions } from '@/contrib/react/use-contributions'
 import { registry } from '@/contrib/registry'
 import { getLogs } from '@/hermes'
+import { useI18n } from '@/i18n'
 import { normalizeOrLocalPreviewTarget } from '@/lib/local-preview'
 import { cn } from '@/lib/utils'
 import { openPreview } from '@/store/preview'
@@ -39,6 +40,7 @@ import { $focusedWorkspaceCwd } from '@/store/session-states'
 const LOGS_BOTTOM_THRESHOLD = 48
 
 export function LogsPane() {
+  const { t } = useI18n()
   const visible = usePaneVisible()
   const { data, error } = useQuery({
     queryKey: ['contrib-logs-tail'],
@@ -75,13 +77,13 @@ export function LogsPane() {
   }
 
   if (error) {
-    return <div className="p-3 text-xs text-(--ui-text-quaternary)">log unavailable: {String(error)}</div>
+    return <div className="p-3 text-xs text-(--ui-text-quaternary)">{t.desktopUi.logUnavailable(String(error))}</div>
   }
 
   if (!data) {
     return (
       <div className="grid h-full place-items-center">
-        <DecodeText className="text-(--ui-text-quaternary)" cursor prefix={1} text="LOGS" />
+        <DecodeText className="text-(--ui-text-quaternary)" cursor prefix={1} text={t.desktopUi.logTitle} />
       </div>
     )
   }

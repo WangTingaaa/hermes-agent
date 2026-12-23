@@ -836,6 +836,7 @@ interface ToolDetailBodyProps {
 
 /** Error text, stdout/stderr split, or a normal detail block — one branch each. */
 function ToolDetailBody({ detailSections, fullHeight, maxRenderChars, renderDetailAsCode, view }: ToolDetailBodyProps) {
+  const { t } = useI18n()
   const fullHeightClass = fullHeight ? 'max-h-none' : undefined
 
   return (
@@ -866,7 +867,7 @@ function ToolDetailBody({ detailSections, fullHeight, maxRenderChars, renderDeta
         {view.detailLabel && <p className={TOOL_SECTION_LABEL_CLASS}>{view.detailLabel}</p>}
         {view.stdout && (
           <div className="space-y-0.5">
-            {view.stderr && <p className={TOOL_SECTION_LABEL_CLASS}>stdout</p>}
+            {view.stderr && <p className={TOOL_SECTION_LABEL_CLASS}>{t.desktopUi.stdout}</p>}
             <pre className={cn(TOOL_SECTION_PRE_CLASS, 'whitespace-pre-wrap wrap-anywhere')}>
               {view.rendersAnsi ? (
                 <AnsiText text={clampForDisplay(view.stdout, maxRenderChars)} />
@@ -878,7 +879,7 @@ function ToolDetailBody({ detailSections, fullHeight, maxRenderChars, renderDeta
         )}
         {view.stderr && (
           <div className={cn('space-y-0.5', view.stdout && 'mt-1.5')}>
-            <p className={TOOL_SECTION_LABEL_CLASS}>stderr</p>
+            <p className={TOOL_SECTION_LABEL_CLASS}>{t.desktopUi.stderr}</p>
             <pre
               className={cn(
                 TOOL_SECTION_PRE_CLASS,
@@ -1035,6 +1036,7 @@ interface TerminalTranscriptProps {
 }
 
 function TerminalTranscript({ command, exitCode }: TerminalTranscriptProps) {
+  const { t } = useI18n()
   if (!command && exitCode === undefined) {
     return null
   }
@@ -1056,7 +1058,7 @@ function TerminalTranscript({ command, exitCode }: TerminalTranscriptProps) {
             exitCode === 0 ? 'text-ds-success' : 'text-ds-warning'
           )}
         >
-          exit {exitCode}
+          {t.desktopUi.exitCode} {exitCode}
         </span>
       )}
     </div>
@@ -1138,6 +1140,7 @@ function ToolRunHeader({
   /** A call in the run acted on the user's computer: the collapsed line says so too. */
   userDevice: boolean
 }) {
+  const { t } = useI18n()
   const portal = usePortalShell()
 
   if (portal) {
@@ -1169,7 +1172,7 @@ function ToolRunHeader({
             <DrawerSummary instant={instant} text={summary} />
           </FadeText>
           {userDevice && <UserDeviceMark />}
-          <span className="tool-summary-count">{count} steps</span>
+          <span className="tool-summary-count">{t.desktopUi.stepCount(count)}</span>
           <span className="tool-summary-duration">
             <TimelineTimestamp completedAt={completedAt} timestamp={startedAt} />
           </span>

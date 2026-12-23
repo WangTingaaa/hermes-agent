@@ -7,6 +7,7 @@
 import { useStore } from '@nanostores/react'
 
 import { useContributions } from '@/contrib/react/use-contributions'
+import { runtimeTranslations, useI18n } from '@/i18n'
 import type { IconComponent } from '@/lib/icons'
 import { $offeredKeybindActions, keybindAction, type KeybindActionMeta } from '@/lib/keybinds/actions'
 
@@ -44,9 +45,30 @@ export type PaletteContributionRow = PaletteContribution & { key: string }
 /** Contributed palette rows, with stable render keys. */
 export function usePaletteContributions(): PaletteContributionRow[] {
   const offered = useStore($offeredKeybindActions)
+  const { t } = useI18n()
+  const labels = new Map([
+    ['layout.editMode', t.desktopUi.layoutEdit],
+    ['plugins.reload', t.desktopUi.reloadDesktopPlugins],
+    ['layout.reset', t.desktopUi.layoutReset],
+    ['view.toggleStatusbar', t.keybinds.actions['view.toggleStatusbar']],
+    ['view.toggleProfileRail', t.keybinds.actions['view.toggleProfileRail']],
+    ['view.toggleTabStrip', t.keybinds.actions['view.toggleTabStrip']],
+    ['keybinds.panel', t.keybinds.title],
+    ['profile.export', t.profiles.exportProfile],
+    ['profile.import', t.profiles.importProfile],
+    ['logs.toggle', t.desktopUi.toggleLogs],
+    ['session.yolo', t.desktopUi.toggleYolo]
+  ])
 
   return useContributions(PALETTE_AREA)
-    .map(c => ({ key: `${c.source ?? 'core'}:${c.id}`, ...(c.data as PaletteContribution) }))
+    .map(c => {
+      const item = c.data as PaletteContribution
+      const key = `${c.source ?? 'core'}:${c.id}`
+      const label = !c.source || c.source === 'core' ? labels.get(c.id) : undefined
+      return label && label !== item.label
+        ? { ...item, key, label, keywords: [...(item.keywords ?? []), item.label] }
+        : { ...item, key }
+    })
     .filter(item => Boolean(item.label && item.run) && actionOffered(item.action, offered))
 }
 
@@ -68,7 +90,7 @@ export function paletteToggle(
 
   const data: PaletteContribution = {
     ...rest,
-    detail: () => (get() ? 'on' : 'off'),
+    detail: () => runtimeTranslations().common[get() ? 'on' : 'off'],
     detailVariant: 'state',
     keepOpen: true,
     keywords: [...keywords, 'on', 'off', 'enable', 'disable'],

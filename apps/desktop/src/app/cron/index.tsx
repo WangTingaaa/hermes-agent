@@ -70,6 +70,8 @@ import {
   type PanelPillTone,
   PanelSectionLabel
 } from '../overlays/panel'
+import { describeSchedule } from '../routines/routine-schedule'
+import { routinesCopy } from '../routines/routines-copy'
 import { RoutinesPage } from '../routines/routines-page'
 import type { SetStatusbarItemGroup } from '../shell/statusbar-controls'
 
@@ -149,7 +151,17 @@ function jobPrompt(job: CronJob): string {
   return asText(job.prompt)
 }
 
-function jobScheduleDisplay(job: CronJob): string {
+function jobScheduleDisplay(job: CronJob, chinese?: Translations['cron']): string {
+  if (chinese && job.schedule) {
+    const copy = routinesCopy('zh')
+    const words = { copy, dayName: (day: string) => dayName(day, chinese), locale: 'zh' }
+    const summary = describeSchedule(job.schedule, words, job.next_run_at)
+
+    if (summary !== copy.schedule.custom) {
+      return summary
+    }
+  }
+
   return asText(job.schedule_display) || asText(job.schedule?.display) || asText(job.schedule?.expr) || '—'
 }
 
@@ -679,7 +691,10 @@ function ClassicCronView({ onClose, onOpenSession, setStatusbarItemGroup: _setSt
       notifyError(refreshError, c.failedLoad)
     }
 
-    notify({ kind: 'success', title: c.blueprints.scheduled, message: asText(job.schedule_display) || blueprint.title })
+    const message = locale === 'zh' && job.schedule
+      ? jobScheduleDisplay(job, c)
+      : asText(job.schedule_display) || blueprint.title
+    notify({ kind: 'success', title: c.blueprints.scheduled, message })
     setEditor({ mode: 'closed' })
   }
 
@@ -919,6 +934,7 @@ function CronJobDetail({
   runLive,
   stopping
 }: CronJobDetailProps) {
+  const { locale } = useI18n()
   const state = runLive ? 'running' : jobState(job)
   // The pill shows the live run; Pause/Resume acts on the saved schedule state, which a running
   // paused job still has (handlePauseResume reads jobState too).
@@ -958,7 +974,7 @@ function CronJobDetail({
 
         <PanelMeta
           rows={[
-            { label: c.frequencyLabel, value: jobScheduleDisplay(job) },
+            { label: c.frequencyLabel, value: jobScheduleDisplay(job, locale === 'zh' ? c : undefined) },
             { label: c.last.replace(/:$/, ''), value: formatTime(job.last_run_at) },
             {
               label: (nextRunOverdueMs(job) === null ? c.next : c.overdueSince).replace(/:$/, ''),

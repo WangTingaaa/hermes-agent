@@ -708,6 +708,23 @@ export function useComposerSubmit({
     return pathifyRefs(draftRef.current)
   }
 
+  // Widgets, retries and queue drains must never open the native file picker.
+  const submitTypedPayload = (text: string, blockingPrompt: boolean) => {
+    const local =
+      !blockingPrompt &&
+      !attachments.length &&
+      !isSlashCommandText(text) &&
+      !replyTargetFor(scope.sessionKey ?? activeQueueSessionKeyRef.current) &&
+      window.hermesDesktop?.handleLocalCommand?.(text)
+
+    if (local) {
+      resetBrowseState(sessionId)
+      clearDraft()
+    } else {
+      sendDraftNow(text)
+    }
+  }
+
   const submitDraft = () => {
     if (sessionLoading || (disabled && !replyPaused)) {
       return
@@ -766,7 +783,7 @@ export function useComposerSubmit({
     } else if (!payloadPresent && queuedPrompts.length > 0) {
       void drainNextQueued()
     } else if (payloadPresent) {
-      sendDraftNow(text)
+      submitTypedPayload(text, blockingPrompt)
     }
 
     refocusAfterSend(editorHadFocus)

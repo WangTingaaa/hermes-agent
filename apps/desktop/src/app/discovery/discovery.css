@@ -152,7 +152,7 @@
   gap: 0.75rem;
 }
 
-/* "Welcome to Hermes": Nous / Display, 40/48 Light. */
+/* Match the page title hierarchy. */
 :root[data-shell='portal'] .discovery-welcome-title {
   margin: 0;
   font-family: var(--portal-font-display);
@@ -167,7 +167,7 @@
 }
 
 /* Figma's Nous/Body (16 Medium, .8) on step 1 and Nous/Compact (13 SemiBold, .8) on step 2, both at
-   the redesign's 14px body. */
+   the shared body size. */
 :root[data-shell='portal'] .discovery-welcome-subtitle {
   margin: 0;
   color: var(--portal-text-secondary);
@@ -273,8 +273,7 @@
   align-self: flex-start;
   inline-size: var(--portal-welcome-glyph);
   block-size: var(--portal-welcome-glyph);
-  /* token-exempt: centres the 16px glyph on the name's 21px line */
-  margin-block-start: 0.15625rem;
+  margin-block-start: calc((1.5 * var(--portal-type-body-size) - var(--portal-welcome-glyph)) / 2);
   font-size: var(--portal-welcome-glyph);
 }
 
@@ -293,8 +292,7 @@
   opacity: 0.65;
 }
 
-/* The place's name: Nous/Body Regular at the 14px body; its line: Nous/Metadata, mono at .6. Only a
-   first-time row the pointer or focus is on takes the SemiBold (above). */
+/* Only a first-time row the pointer or focus is on takes the SemiBold (above). */
 :root[data-shell='portal'] .discovery-welcome-place-name {
   font-size: var(--portal-type-body-size);
   line-height: 1.5;
@@ -306,10 +304,10 @@
 
 :root[data-shell='portal'] .discovery-welcome-place-line {
   color: var(--portal-text-tertiary);
-  font-family: var(--portal-font-signal);
+  font-family: var(--portal-font-body);
   font-size: var(--portal-type-ui-size);
   font-weight: var(--portal-weight-display);
-  line-height: 1.2;
+  line-height: 1.5;
 }
 
 /* A row's count (E5 18677:29831): Nous/Metadata at .8, an 88px column at the end. */
@@ -438,7 +436,7 @@
   min-inline-size: 0;
 }
 
-/* Nous/Body in full ink at the redesign's 14px body, on Figma's 21px line, like the places' names. */
+/* Nous/Body in full ink at the shared body size, on Figma's 21px line, like the places' names. */
 :root[data-shell='portal'] .discovery-web-app-title {
   margin: 0;
   color: var(--portal-text-primary);

@@ -204,7 +204,7 @@ Classic dispatch preserves the same semantic destination and owner. Retained
 instruction revisions and config draft/baseline/save queues live above the
 presentation branch, not in duplicate hidden editors; a pending save cannot erase
 a newer draft after switching presentation.
-The overview header uses a 40px light Mona Sans title and the outline avatar.
+The overview header uses a page-scale light Mona Sans title and the outline avatar.
 **Open chat** sits beside the action menu: duplicate, set default, hide/show in
 the chat list, copy the actual profile path, and a hint directing deletion to
 Settings → General. Menu rows have 44px targets. Disconnection warnings reflect
@@ -371,8 +371,8 @@ rails share their rows (the lights sit in the 60px band above either way): 30px 
 16px glyphs at .4 ink, the open one a
 brighter tile with its glyph in full ink; the foot (notifications, usage, Settings) carries 20px glyphs 40px off the
 floor, and Routines draws a clock. The rail never moves between states and has no edge of its own. The redesigned chat sidebar
-(340px, "Prod - Desktop" Panel 16292:15497) opens with its header (Top 16292:15498): the "Hermes"
-wordmark in Oswald Light 30 over a mono "// NOUS RESEARCH" caption (brand marks, never translated),
+(340px, "Prod - Desktop" Panel 16292:15497) opens with its header (Top 16292:15498): a localized
+Chats title at the panel title size,
 and at its end a 30px search button. Search lives behind that button: it brings out a rimmed field
 under New chat with the session-search shortcut's keycaps (hidden on touch), and the shortcut or the
 command palette bring it out too; Escape on an empty field or the button again puts it away and ends
@@ -471,7 +471,7 @@ About & Updates, Advanced (device-level and remaining global pages), and an Agen
 settings card. Provider accounts and keys live under Agent › Providers & Keys.
 A page's list panel (Agents, Routines; `PageSidebarPanel`) wears the chat sidebar's and the
 Settings column's header: its title 30px in and 30px down on a 36px line, its start row (New agent,
-New routine) 122px under the panel's top where New chat starts, as New chat's borderless light/5 slab
+New routine) 96px under the panel's top, as New chat's borderless light/5 slab
 with rimless mono keycaps, and its open row a light/5 fill with no stroke.
 Every rail page keeps one page frame, laid by one rule: the page stage contract in
 `redesign/portal-pages.css`. A page marks the element its content hangs off `page-stage` (plus
@@ -485,12 +485,12 @@ A stage narrower than the column keeps `--page-content-inset` (24px, 16 on a pho
 that reads the column token (`page-column`), so a new page cannot lay its own.
 Every H1 (or agent hero) tops out at the same y; header actions end
 at the column's right edge. Global Settings is the exception ("Prod - Desktop" 06 · Settings/Account,
-16292:16447): a 640px column centred in the stage, its H1 (Oswald Light 40/48, -1px) 104px under the
-stage's top with a mono description; the column's content box is its text column, 32px inside
+16292:16447): a 640px column centred in the stage, its H1 at the shared page size on a 36px
+line with a description below; the column's content box is its text column, 32px inside
 the 640 (the header and the scroller pad to it), so the header, section heads (14 SemiBold at .8),
 forms and every page's own content start at one x, and only the card primitives (SettingsCard,
 SettingsDisclosure, the empty block) bleed out to the column's edges with their rows padded back in; cards are radius 15, borderless, white .02 / black .50 / blue .10, 16px over
-and under their rows, rows 12px with 16px Regular labels and mono descriptions. Its panel (16292:16359)
+and under their rows, rows with 10px vertical padding and body-size labels. Its panel (16292:16359)
 titles "Settings" on a 30px inset with the settings search at its end (the band's pill is gone; typing
 and ⌘K still open the palette), 40px rows 4px apart in SemiBold with no stroke on the selected one, and
 the Agent settings card 20px under them: radius 9, borderless, the lattice art masked in from its
@@ -595,7 +595,7 @@ opened, or a new one, starts closed; a new chat's panel goes with it into the co
 first send. Browser tabs follow their own session already; the other tools are remembered per stored
 session (`hermes.desktop.chatToolPanels.v1`, the 256 most recently changed). Classic keeps one panel
 for the window. Menus draw no stroke: the floating fill and its shadow raise them; popovers, dialogs
-and toasts keep their hairline. A dialog's text reads at the 14px body size, its field labels too.
+and toasts keep their hairline. A dialog's text reads at the 13px body size, its field labels too.
 The rail's Settings menu lists the Settings page's destinations, in its order and under its names
 (`settings/redesign-navigation.ts`), with Interface mode and Documentation below a separator.
 
@@ -1035,29 +1035,29 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-font-signal` | `var(--dt-font-chosen, var(--dt-font-mono)), var(--dt-font-mono)` | ″ | Signal text drawn in the mono face (Figma's Nous/Uppercase and Nous/Metadata: tags, statuses, eyebrows, keycaps, captions, status-bar chips, an agent's own words). It is read, not parsed, so a chosen font leads it too; without one it is the mono face Figma draws. |
 | `--portal-type-loading-headline-size` | `clamp(30px, 3.2vw, 34px)` | ″ | The loading screen's headline (HADESK-464): Oswald Regular, 34px at a wide window, down to 30 at a narrow one, on the display tracking step. |
 | `--portal-tracking-loading-headline` | `-1px` | ″ |  |
-| `--portal-type-display-xl-size` | `2.5rem` | ″ | Page H1, agent name (1036:7378). |
-| `--portal-type-display-lg-size` | `1.875rem` | ″ | Panel title, sub-page H2, dialog and drawer title (1036:7476, 1038:7797). |
-| `--portal-type-display-md-size` | `2.25rem` | ″ | Messaging platform drawer title (HADESK-411, Figma 2937:10668: Oswald Light 36/44). |
-| `--portal-type-display-sm-size` | `1.25rem` | ″ | Global nav brand mark (HADESK-265 / Figma 2659:20401: Oswald Light 20/24, -1%). |
+| `--portal-type-display-xl-size` | `1.75rem` | ″ | Page H1, agent name (1036:7378). |
+| `--portal-type-display-lg-size` | `1.375rem` | ″ | Panel title, sub-page H2, dialog and drawer title (1036:7476, 1038:7797). |
+| `--portal-type-display-md-size` | `1.5rem` | ″ | Messaging platform drawer title. |
+| `--portal-type-display-sm-size` | `1.125rem` | ″ | Global nav brand mark. |
 | `--portal-type-section-size` | `0.875rem` | ″ | Section heading, stat value (1036:7481). |
-| `--portal-type-body-size` | `0.875rem` | ″ | Row label, button, tab, input value (label 500, body 400); a dialog's body, its field labels and its lists (design review 2026-11-17: 14px body in the redesign). |
-| `--portal-type-ui-size` | `0.875rem` | ″ | Nav row, sidebar row, menu item, description. Figma draws 13px (1036:7410); the designer asked for 14 after seeing it in the app (2026-11-13). |
+| `--portal-type-body-size` | `0.8125rem` | ″ | Row label, button, tab, input value and dialog body. |
+| `--portal-type-ui-size` | `0.8125rem` | ″ | Nav row, sidebar row, menu item and description. |
 | `--portal-type-meta-size` | `0.75rem` | ″ | Timestamps, row meta, the composer's model row (906:19738). |
 | `--portal-type-micro-size` | `0.75rem` | ″ | Nav counts, tags, the "You" label (1036:7434). |
-| `--portal-type-tray-title-size` | `1.75rem` | ″ | The notifications tray's title and card title (HADESK-1076): Oswald Regular 28/32 over Mona Sans 16/22. The rest of the tray rides the 14px body and 12px meta steps. |
-| `--portal-type-tray-card-title-size` | `1rem` | ″ |  |
+| `--portal-type-tray-title-size` | `var(--portal-type-display-lg-size)` | ″ | Tray headings use the same hierarchy as panels. |
+| `--portal-type-tray-card-title-size` | `var(--portal-type-section-size)` | ″ |  |
 | `--portal-type-keycap-size` | `0.6875rem` | ″ | Keycaps (1038:7401): one step under micro, so ⌘ N sits inside its 20px cap. |
-| `--portal-type-composer-size` | `0.9375rem` | ″ | The simplified composer's own two steps (HADESK-378, Yuna's prototype): the editor is 15/22, the queued line and the sub-row's pills ride the prototype's 13. |
+| `--portal-type-composer-size` | `0.875rem` | ″ | Keep drafts one step above the toolbar labels. |
 | `--portal-type-composer-line` | `1.375rem` | ″ |  |
 | `--portal-type-compact-size` | `0.8125rem` | ″ |  |
 | `--portal-type-caption-size` | `0.75rem` | ″ | UPPERCASE group labels, table headers, stat labels, menu labels (1036:7408). |
 | `--portal-type-chip-size` | `0.75rem` | ″ | UPPERCASE DEFAULT / RUNNING / EMPTY chips (1036:7318). |
 | `--portal-type-field-touch-min` | `16px` | ″ | The smallest text a field may use on a coarse pointer in the browser: iOS Safari zooms into any focused field under 16px (px, not rem: the zoom rule reads CSS pixels). |
-| `--portal-settings-h1-line` | `3rem` | ″ | Global Settings (16292:16447): the H1 at Figma's display tracking (Oswald ExtraLight); row labels in the 14px body; descriptions in Mona Sans (the mono face is for raw data only). |
+| `--portal-settings-h1-line` | `2.25rem` | ″ | Global Settings uses the shared page and body scale. |
 | `--portal-settings-h1-tracking` | `var(--portal-tracking-title)` | ″ |  |
-| `--portal-settings-row-label-size` | `0.875rem` | ″ |  |
+| `--portal-settings-row-label-size` | `var(--portal-type-body-size)` | ″ |  |
 | `--portal-settings-row-label-line` | `1.4` | ″ |  |
-| `--portal-settings-section-line` | `1.25rem` | ″ | Section heads: Nous/Compact SemiBold on a 20px line, at the UI step (Figma's 13 drawn at 14). |
+| `--portal-settings-section-line` | `1.25rem` | ″ | Section headings keep a 20px line. |
 | `--portal-settings-meta-font` | `var(--portal-font-body)` | ″ |  |
 | `--portal-weight-display` | `400` | ″ | Weights (HADESK-332): Oswald display headers stay Regular 400; Mona Sans shifts up one step (400 -> 500, 500 -> 600, 600/700 unchanged) for legibility on dark surfaces. |
 | `--portal-weight-light` | `300` | ″ |  |
@@ -1066,9 +1066,9 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-weight-semibold` | `600` | ″ |  |
 | `--font-weight-normal` | `500` | ″ |  |
 | `--font-weight-medium` | `600` | ″ |  |
-| `--portal-tracking-title` | `-1px` | ″ | Tracking per role: display headers take -1px (HADESK-332), small UI opens up, captions and chips open most. |
-| `--portal-tracking-overview` | `-1px` | ″ |  |
-| `--portal-tracking-display` | `-1px` | ″ |  |
+| `--portal-tracking-title` | `-0.015em` | ″ | Proportional tracking keeps small titles legible across scripts. |
+| `--portal-tracking-overview` | `var(--portal-tracking-title)` | ″ |  |
+| `--portal-tracking-display` | `var(--portal-tracking-title)` | ″ |  |
 | `--portal-tracking-ui` | `0.01em` | ″ |  |
 | `--portal-tracking-chip` | `0.04em` | ″ |  |
 | `--portal-tracking-caption` | `0.06em` | ″ |  |
@@ -1133,31 +1133,31 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-page-scrollbar-size` | `0.875rem` | ″ |  |
 | `--portal-page-scrollbar-gutter` | `var(--portal-page-scrollbar-size)` | ″ | What `scrollbar-gutter: stable` really reserves beside a page scroller: the size above where the browser draws the styled scrollbar, 0 under overlay scrollbars. Measured at boot onto <html> (page-scrollbar-gutter.ts); a page stage gives this back, never the size (portal-pages.css). |
 | `--portal-page-end-space` | `2rem` | ″ |  |
-| `--portal-page-top` | `3rem` | ″ | The page header (PageHeader, app/redesign/page-header.tsx), one geometry for every routed page so its H1 sits at the same y on all of them: 48 from the top of the content area (HADESK-387), a title block that always reserves the agent header's 68 (877:4166: 56 tile, or H1 44 + 6 + one 13px line), 24 to the tabs and from the tabs to the content (877:4166 gap 24), 32h tabs (877:4200) and the page rhythm of 24 between sections and after a heading with no tabs. A detail page's breadcrumb (12/16 + 8 above the H1) sits inside that 48 band: its container starts at --portal-page-top-breadcrumb so the H1 never moves. `(max-width: 639.98px)`: `1.5rem`. |
-| `--portal-page-title-block` | `4.25rem` | ″ |  |
-| `--portal-page-header-gap` | `1.5rem` | ″ |  |
-| `--portal-page-rhythm` | `1.5rem` | ″ |  |
+| `--portal-page-top` | `2.5rem` | ″ | The page header (PageHeader, app/redesign/page-header.tsx), one geometry for every routed page so its H1 sits at the same y on all of them: 40 from the top of the content area (HADESK-387), a title block that always reserves the agent header's 56px tile, 20 to the tabs and from the tabs to the content, 32h tabs (877:4200) and the page rhythm of 20 between sections and after a heading with no tabs. A detail page's breadcrumb (12/16 + 8 above the H1) sits inside that 40 band: its container starts at --portal-page-top-breadcrumb so the H1 never moves. `(max-width: 639.98px)`: `1.5rem`. |
+| `--portal-page-title-block` | `3.5rem` | ″ |  |
+| `--portal-page-header-gap` | `1.25rem` | ″ |  |
+| `--portal-page-rhythm` | `1.25rem` | ″ |  |
 | `--portal-page-tab-height` | `2rem` | ″ | `(hover: none), (pointer: coarse)` on `html[data-hermes-desktop-host='browser'][data-shell='portal']`: `var(--portal-touch-target)`. |
 | `--portal-breadcrumb-line` | `1rem` | ″ | The breadcrumb's line and the gap under it: together the band a detail page's trail takes out of the page top, so the H1 below it stays at --portal-page-top (0 on compact, where the page top is the same 24 the trail needs). |
 | `--portal-breadcrumb-gap` | `0.5rem` | ″ |  |
 | `--portal-page-top-breadcrumb` | `calc( var(--portal-page-top) - var(--portal-breadcrumb-line) - var(--portal-breadcrumb-gap) )` | ″ |  |
-| `--portal-panel-title-top` | `1.875rem` | ″ | A page's list panel (Agents, Routines) shares the chat sidebar's and the Settings column's header (Top 16292:15498, 16292:16360): its title 30px in and 30px down on a 36px line, its first control 122px under the panel's top, where New chat and the Settings rows start. |
+| `--portal-panel-title-top` | `1.875rem` | ″ | A page's list panel (Agents, Routines) shares the chat sidebar's and the Settings column's header (Top 16292:15498, 16292:16360): its title 30px in and 30px down on a 36px line, its first control 96px under the panel's top, aligned with the Settings rows. |
 | `--portal-panel-title-inset` | `1.875rem` | ″ |  |
 | `--portal-panel-title-line` | `2.25rem` | ″ |  |
-| `--portal-panel-first-row` | `7.625rem` | ″ |  |
-| `--portal-settings-column` | `40rem` | ″ | Global Settings ("Prod - Desktop" 06 · Settings/Account, Panel/flexible 16292:16447) and shared page cards (HADESK-379): a 640px column centred in the stage, its header 48px under the stage's top (HADESK-387: the same top as every page), or the page top less the breadcrumb band when a subpage shows one; every card bleeds 24px (16px under 640px) past the text edge with 8px block padding, and rows pad 12px top and bottom with no side padding so every page shares one text edge. `(min-width: 1440px)`: `52rem`; `(min-width: 1760px)`: `58rem`. |
-| `--portal-settings-top` | `3rem` | ″ | `(max-width: 1023.98px)`: `var(--portal-page-top)`. |
+| `--portal-panel-first-row` | `6rem` | ″ |  |
+| `--portal-settings-column` | `40rem` | ″ | Global Settings ("Prod - Desktop" 06 · Settings/Account, Panel/flexible 16292:16447) and shared page cards (HADESK-379): a 640px column centred in the stage, its header 40px under the stage's top (HADESK-387: the same top as every page), or the page top less the breadcrumb band when a subpage shows one; every card bleeds 24px (16px under 640px) past the text edge with 8px block padding, and rows pad 10px top and bottom with no side padding so every page shares one text edge. `(min-width: 1440px)`: `52rem`; `(min-width: 1760px)`: `58rem`. |
+| `--portal-settings-top` | `var(--portal-page-top)` | ″ |  |
 | `--portal-settings-inset` | `1.5rem` | ″ | `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sheet-bleed` | `1.5rem` | ″ | The Messaging platform sheet's card and banner bleed past its text edge (HADESK-528, Foundations 02/06): 24px at the 640 sheet, 16px under 640, matching the page's cards. `(max-width: 639.98px)`: `1rem`. |
 | `--portal-card-pad-block` | `0.5rem` | ″ |  |
 | `--portal-settings-card-pad` | `1rem` | ″ |  |
-| `--portal-settings-row-pad` | `0.75rem` | ″ |  |
+| `--portal-settings-row-pad` | `0.625rem` | ″ |  |
 | `--portal-settings-nav-inset` | `1.875rem` | ″ | The column's panel (Panel 16292:16359): the title on a 30px inset, 30px down, 20px over 40px rows 4px apart; the Agent settings card 20px under them (16292:16428). |
 | `--portal-settings-nav-gap` | `0.25rem` | ″ |  |
 | `--portal-settings-related-gap` | `1.25rem` | ″ |  |
 | `--portal-settings-link-width` | `17.125rem` | ″ |  |
-| `--portal-settings-nav-title-line` | `2.25rem` | ″ | Its title is Nous/Identity: 30px on a 36px line (16292:16363). The rows start 122px down: Figma's "// META INFO" caption under the title is placeholder copy and not built, its room is kept. |
-| `--portal-settings-nav-head-gap` | `3.5rem` | ″ |  |
+| `--portal-settings-nav-title-line` | `2.25rem` | ″ | Its title uses the panel scale on a 36px line (16292:16363). The rows start 96px down: Figma's "// META INFO" caption under the title is placeholder copy and not built, its room is kept. |
+| `--portal-settings-nav-head-gap` | `1.875rem` | ″ |  |
 | `--portal-dialog-action-height` | `2.75rem` | ″ | The actions of a dialog or drawer footer (1038:7792): taller than the page's 36px buttons. |
 | `--portal-session-tab-inset` | `1.5625rem` | ″ | The band's title pill starts 25px past the stage's leading edge (tab 16292:15297 at x 425, the stage at 400), after the Back/Forward group. |
 | `--portal-band-trail-inset` | `0.8125rem` | ″ | The band's trailing Agent settings (settings-2 16292:15303) steps 13px in from the trailing cluster's end, which stands 12px off the window or beside the native caption buttons: 25px from the window's end, 10px inside a frame that ends 15px from it. |
@@ -1305,13 +1305,13 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--sessions-pane-min-width` | `17.5rem` | ″ | Below this the New-chat split and the agent cards start to truncate (sash drags); the sash reaches 40px past the default. |
 | `--sessions-pane-max-width` | `23.75rem` | ″ |  |
 | `--sessions-pane-collapse-width` | `calc(var(--sessions-pane-min-width) - 4.5rem)` | ″ | Dragging the sash this far under the minimum folds the sidebar away (1054:22350), as ⌘B does; a drag that stops short of it rests at the minimum. Classic has no such width, so it never folds. |
-| `--portal-sidebar-head-top` | `1.875rem` | ″ | The header (Top 16292:15498): the wordmark and its caption on a 30px inset, 30px under the panel's top edge, the search button 28px from its end edge; 24px over New chat (its own 12 plus the list's 12px top pad). `(max-width: 639.98px)`: `1rem`. |
-| `--portal-sidebar-head-bottom` | `1.5rem` | ″ | `(max-width: 639.98px)`: `1rem`. |
+| `--portal-sidebar-head-top` | `1.875rem` | ″ | The header (Top 16292:15498): the wordmark and its caption on a 30px inset, 30px under the panel's top edge, the search button 28px from its end edge; 18px over New chat. `(max-width: 639.98px)`: `1rem`. |
+| `--portal-sidebar-head-bottom` | `1.125rem` | ″ | `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sidebar-head-start` | `1.875rem` | ″ | `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sidebar-head-end` | `1.75rem` | ″ | `(max-width: 639.98px)`: `0.75rem`. |
-| `--portal-sidebar-wordmark-size` | `2rem` | ″ | Chats column title (Figma 2659:20401: Oswald Light 32/36, -1px). `(max-width: 639.98px)`: `1.5rem`. |
-| `--portal-sidebar-wordmark-line` | `2.25rem` | ″ | `(max-width: 639.98px)`: `1.75rem`. |
-| `--portal-sidebar-wordmark-tracking` | `-1px` | ″ |  |
+| `--portal-sidebar-wordmark-size` | `var(--portal-type-display-lg-size)` | ″ | Chats shares the panel title scale. `(max-width: 639.98px)`: `1.25rem`. |
+| `--portal-sidebar-wordmark-line` | `2rem` | ″ | `(max-width: 639.98px)`: `1.75rem`. |
+| `--portal-sidebar-wordmark-tracking` | `var(--portal-tracking-title)` | ″ |  |
 | `--portal-sidebar-wordmark-gap` | `0.625rem` | ″ |  |
 | `--portal-sidebar-inset` | `2rem` | ″ | The list (Centre 16292:15509): section captions and row text on a 32px inset; New chat and row fills bleed 12px past it (the 300px New chat in a 340px panel); 12px between the actions and the first section. `(max-width: 639.98px)`: `1rem`. |
 | `--portal-sidebar-bleed` | `0.75rem` | ″ | `(max-width: 639.98px)`: `0.375rem`. |
@@ -1330,8 +1330,8 @@ blocks'; an override under a media query (a width class, a coarse pointer) is no
 | `--portal-sidebar-caption` | `var(--portal-type-meta-size)` | ″ | Tags, ages and statuses: Figma's Nous/Uppercase at 0.6px tracking, on the shared 12px meta step (LB-08, HADESK-322: no redesign label under the 11px floor; Figma draws 10). |
 | `--portal-sidebar-caption-tracking` | `0.06em` | ″ |  |
 | `--portal-sidebar-meta-font` | `var(--portal-font-signal)` | ″ |  |
-| `--portal-sidebar-label-font` | `var(--portal-font-signal)` | ″ | Section captions: Nous/Metadata, the mono signal font in sentence case (16292:15526); 14px where Figma draws 13, as every 13px UI step (type.css › --portal-type-ui-size). |
-| `--portal-sidebar-label-size` | `var(--portal-type-ui-size)` | ″ |  |
+| `--portal-sidebar-label-font` | `var(--portal-font-body)` | ″ | Section captions sit one step below the chat names. |
+| `--portal-sidebar-label-size` | `var(--portal-type-meta-size)` | ″ |  |
 | `--portal-sidebar-label-line` | `1rem` | ″ |  |
 | `--portal-sidebar-label-glyph` | `1rem` | ″ |  |
 | `--portal-sidebar-row-weight` | `500` | ″ | Row titles: Nous/Compact at 20px line (16292:15538) — Medium 500 at rest, SemiBold 600 when open (HADESK-332). |

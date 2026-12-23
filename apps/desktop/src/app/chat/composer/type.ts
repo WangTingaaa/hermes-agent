@@ -11,14 +11,17 @@ export interface ContextMenuItemProps {
   onSelect?: () => void
 }
 
-export interface ContextMenuProps {
+export interface ComposerFileActions {
   sessionKey?: null | string
-  onInsertText: (text: string) => void
   onGenerateFile?: () => Promise<void> | void
-  onOpenUrlDialog: () => void
-  onPasteClipboardImage?: (opts?: { silent?: boolean }) => Promise<boolean> | void
   onPickCloudFile?: () => Promise<void> | void
   onUploadCloudFile?: () => Promise<void> | void
+}
+
+export interface ContextMenuProps extends ComposerFileActions {
+  onInsertText: (text: string) => void
+  onOpenUrlDialog: () => void
+  onPasteClipboardImage?: (opts?: { silent?: boolean }) => Promise<boolean> | void
   onPickFiles?: () => void
   onPickFolders?: () => void
   onPickImages?: () => void

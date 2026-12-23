@@ -34,12 +34,13 @@ After difficult/iterative tasks, offer to save as a skill. If a skill you loaded
     - architecture-diagram: Dark-themed SVG architecture/cloud/infra diagrams as HTML.
     - ascii-video: ASCII video: convert video/audio to colored ASCII MP4/GIF.
     - baoyu-infographic: Infographics: 21 layouts x 21 styles (信息图, 可视化).
-    - claude-design: Design one-off HTML artifacts (landing, deck, prototype).
+    - claude-design: Design slide decks, UI options and interactive prototypes.
     - humanizer: Humanize text: strip AI-isms and add real voice.
     - manim-video: Manim CE animations: 3Blue1Brown math/algo videos.
     - p5js: p5.js sketches: gen art, shaders, interactive, 3D.
     - popular-web-designs: 54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.
     - songwriting-and-ai-music: Songwriting craft and Suno AI music prompts.
+    - taste-design: Design branded landing pages and polished dashboard layouts.
   email:
     - email-inbox-triage: Triage an inbox: prioritize threads, draft replies safely.
     - himalaya: Himalaya CLI: IMAP/SMTP email from terminal.

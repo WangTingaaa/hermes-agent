@@ -39,13 +39,13 @@ it('keeps the profile rail toggle at its registered position in classic and drop
   )
   render(<Probe />)
 
-  expect(rows).toEqual(['Reset layout', 'Toggle profile rail', 'Toggle status bar'])
+  expect(rows).toEqual(['Reset layout', '切换配置档案栏', '切换状态栏'])
 
   act(() => $shellChoice.set(true))
-  expect(rows).toEqual(['Reset layout', 'Toggle status bar'])
+  expect(rows).toEqual(['Reset layout', '切换状态栏'])
 
   act(() => $shellChoice.set(false))
-  expect(rows).toEqual(['Reset layout', 'Toggle profile rail', 'Toggle status bar'])
+  expect(rows).toEqual(['Reset layout', '切换配置档案栏', '切换状态栏'])
 })
 
 it('keeps rows whose action is outside the keybind catalog', () => {

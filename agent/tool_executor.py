@@ -21,6 +21,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
+from agent.context_references import compact_attached_read
 from agent.display import (
     KawaiiSpinner,
     build_tool_preview as _build_tool_preview,
@@ -1102,7 +1103,6 @@ def _commit_tool_result(
     """
     function_name, function_args, tool_call_id, effective_task_id = ref.name, ref.args, ref.call_id, ref.task_id
     from hermes_cli.observability.shared_metrics_harness import observe_tool_outcome
-
     observe_tool_outcome(agent, function_name, is_error)
     if not (blocked or is_error):
         function_result = observe_onboarding_result(agent, function_name, function_args, function_result)
@@ -1130,7 +1130,7 @@ def _commit_tool_result(
     _status_suffix = " (error)" if is_error else ""
     agent._touch_activity(f"tool completed: {function_name} ({tool_duration:.1f}s){_status_suffix}")
 
-    persisted_result = _spill_tool_result(ref, function_result, budget)
+    persisted_result = _spill_tool_result(ref, function_result, budget, messages=None if blocked or is_error else messages)
     _record_persisted_path_for_stub(agent, tool_call_id, persisted_result)
     note_tool_result(agent, function_name, tool_call_id, function_result, persisted_result)
     if not blocked:  # which checkouts the conversation works in (the composer's branch list)
@@ -1143,8 +1143,7 @@ def _commit_tool_result(
     # are told on this new row (outside any untrusted-data wrapper).
     lsp_deferred.forward_to_agent(agent)
     notices = plugin_live_notes.attach_to_tool_message(agent, tool_message)
-    # Prepare presentation data before the append. The emitting completion callback
-    # stays below the durability fence; raw tool/model content remains unchanged.
+    # Prepare display metadata before the append; emit completion only after the durability fence.
     prepare_metadata = getattr(agent, "tool_result_metadata_callback", None)
     if not blocked and prepare_metadata:
         try:
@@ -1176,8 +1175,9 @@ def _commit_tool_result(
     return persisted_result, function_result, tool_message.get("_tool_output_risk")
 
 
-def _spill_tool_result(ref: _ToolCallRef, result, budget: BudgetConfig):
-    """``result`` with its oversized text spilled to a file, a preview in its place."""
+def _spill_tool_result(ref: _ToolCallRef, result, budget: BudgetConfig, *, messages=None):
+    if ref.name == "read_file" and messages:
+        result = compact_attached_read(messages, ref.task_id, ref.args.get("path"), result)
     env = result_environment(ref.task_id)
     if _is_multimodal_tool_result(result):
         return _persist_multimodal_text_parts(result, ref.name, ref.call_id, env, budget)

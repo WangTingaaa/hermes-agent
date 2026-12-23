@@ -9,6 +9,7 @@ import {
 } from '@/api/sessions'
 import type { SidebarProjectTree } from '@/app/chat/sidebar/projects/workspace-groups'
 import type { ProjectMembershipEdit, SessionInfo } from '@/hermes'
+import { translateNow } from '@/i18n'
 import { isMessagingSource, normalizeSessionSource } from '@/lib/session-source'
 import { agentSidebarKey, type AgentSidebarOwner } from '@/store/agent-sidebar-preferences'
 import {
@@ -715,9 +716,9 @@ async function writePortalSessionMembership(
     }
 
     if (isInvalidProjectError(err)) {
-      notifyError(err, 'Project no longer exists or is archived')
+      notifyError(err, translateNow('desktopUi.projectGone'))
     } else {
-      notifyError(err, 'Could not update chat project')
+      notifyError(err, translateNow('desktopUi.chatProjectFailed'))
     }
 
     return isDefinitiveSessionMutationRejection(err) ? 'refused' : 'unknown'
@@ -1230,7 +1231,7 @@ export async function createPortalProjectSynced(
 
       if (options.moveSessionId && mapped.path) {
         void moveWorkspaceSession(owner, options.moveSessionId, mapped.path).catch(err =>
-          notifyError(err, 'Could not move chat folder')
+          notifyError(err, translateNow('desktopUi.moveFolderFailed'))
         )
       }
 
@@ -1240,7 +1241,7 @@ export async function createPortalProjectSynced(
     }
   } catch (err) {
     if (!isOfflineOrUnsupportedRpc(err)) {
-      notifyError(err, 'Could not create project')
+      notifyError(err, translateNow('desktopUi.createProjectFailed'))
 
       return null
     }
@@ -1308,7 +1309,7 @@ export function deletePortalProjectSynced(
       }
     })
     .catch(err => {
-      notifyError(err, 'Could not delete project')
+      notifyError(err, translateNow('desktopUi.deleteProjectFailed'))
       void syncPortalAgentProjects(owner)
     })
 }
@@ -1343,7 +1344,7 @@ export function renamePortalProjectSynced(
       }
     })
     .catch(err => {
-      notifyError(err, 'Could not rename project')
+      notifyError(err, translateNow('desktopUi.renameProjectFailed'))
       void syncPortalAgentProjects(owner)
     })
 
@@ -1385,7 +1386,7 @@ export function setPortalProjectAppearanceSynced(
       }
     })
     .catch(err => {
-      notifyError(err, 'Could not update project appearance')
+      notifyError(err, translateNow('desktopUi.projectAppearanceFailed'))
       void syncPortalAgentProjects(owner)
     })
 }
@@ -1425,7 +1426,7 @@ export function setPortalProjectAgentsSynced(
       refreshSharedProjectAgents(owner, sharingAgents)
     })
     .catch(err => {
-      notifyError(err, 'Could not update project sharing')
+      notifyError(err, translateNow('desktopUi.projectSharingFailed'))
       void syncPortalAgentProjects(owner)
     })
 }
@@ -1490,7 +1491,7 @@ export function addPortalProjectFolderSynced(
       }
     })
     .catch(err => {
-      notifyError(err, 'Could not attach folder')
+      notifyError(err, translateNow('desktopUi.attachFolderFailed'))
       void syncPortalAgentProjects(owner)
     })
 }
@@ -1546,7 +1547,7 @@ export async function moveSessionToPortalProjectSynced(
       await moveWorkspaceSession(owner, sessionId, project.path)
       void syncPortalAgentProjects(owner)
     } catch (err) {
-      notifyError(err, 'Could not move chat folder')
+      notifyError(err, translateNow('desktopUi.moveFolderFailed'))
 
       return false
     }

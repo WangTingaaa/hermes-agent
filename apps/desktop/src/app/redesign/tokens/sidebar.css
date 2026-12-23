@@ -13,16 +13,15 @@
      drag that stops short of it rests at the minimum. Classic has no such width, so it never folds. */
   --sessions-pane-collapse-width: calc(var(--sessions-pane-min-width) - 4.5rem);
   /* The header (Top 16292:15498): the wordmark and its caption on a 30px inset, 30px under the
-     panel's top edge, the search button 28px from its end edge; 24px over New chat (its own 12 plus
-     the list's 12px top pad). */
+     panel's top edge, the search button 28px from its end edge; 18px over New chat. */
   --portal-sidebar-head-top: 1.875rem;
-  --portal-sidebar-head-bottom: 1.5rem;
+  --portal-sidebar-head-bottom: 1.125rem;
   --portal-sidebar-head-start: 1.875rem;
   --portal-sidebar-head-end: 1.75rem;
-  /* Chats column title (Figma 2659:20401: Oswald Light 32/36, -1px). */
-  --portal-sidebar-wordmark-size: 2rem;
-  --portal-sidebar-wordmark-line: 2.25rem;
-  --portal-sidebar-wordmark-tracking: -1px;
+  /* Chats shares the panel title scale. */
+  --portal-sidebar-wordmark-size: var(--portal-type-display-lg-size);
+  --portal-sidebar-wordmark-line: 2rem;
+  --portal-sidebar-wordmark-tracking: var(--portal-tracking-title);
   --portal-sidebar-wordmark-gap: 0.625rem;
   /* The list (Centre 16292:15509): section captions and row text on a 32px inset; New chat and row
      fills bleed 12px past it (the 300px New chat in a 340px panel); 12px between the actions and
@@ -51,10 +50,9 @@
   --portal-sidebar-caption: var(--portal-type-meta-size);
   --portal-sidebar-caption-tracking: 0.06em;
   --portal-sidebar-meta-font: var(--portal-font-signal);
-  /* Section captions: Nous/Metadata, the mono signal font in sentence case (16292:15526); 14px where
-     Figma draws 13, as every 13px UI step (type.css › --portal-type-ui-size). */
-  --portal-sidebar-label-font: var(--portal-font-signal);
-  --portal-sidebar-label-size: var(--portal-type-ui-size);
+  /* Section captions sit one step below the chat names. */
+  --portal-sidebar-label-font: var(--portal-font-body);
+  --portal-sidebar-label-size: var(--portal-type-meta-size);
   --portal-sidebar-label-line: 1rem;
   --portal-sidebar-label-glyph: 1rem;
   /* Row titles: Nous/Compact at 20px line (16292:15538) — Medium 500 at rest, SemiBold 600 when
@@ -210,7 +208,7 @@
     --portal-sidebar-head-bottom: 1rem;
     --portal-sidebar-head-start: 1rem;
     --portal-sidebar-head-end: 0.75rem;
-    --portal-sidebar-wordmark-size: 1.5rem;
+    --portal-sidebar-wordmark-size: 1.25rem;
     --portal-sidebar-wordmark-line: 1.75rem;
     --portal-sidebar-inset: 1rem;
     --portal-sidebar-bleed: 0.375rem;

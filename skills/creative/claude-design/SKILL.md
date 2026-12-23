@@ -1,7 +1,7 @@
 ---
 name: claude-design
-description: Design one-off HTML artifacts (landing, deck, prototype).
-version: 1.1.0
+description: Design slide decks, UI options and interactive prototypes.
+version: 1.2.0
 author: BadTechBandit
 license: MIT
 platforms: [linux, macos, windows]
@@ -13,7 +13,9 @@ metadata:
 
 # Claude Design for CLI/API Agents
 
-Use this skill when the user asks for design work that would normally fit Claude Design, but the agent is running in a CLI/API environment instead of the hosted Claude Design web UI.
+Use this workflow when the user requests visual design, such as a branded landing page, a polished prototype, a slide deck, or a redesign of an existing interface. An explicit request to use this skill also qualifies.
+
+For a functional task such as building a to-do list, calculator, or simple game without a visual design brief, skip the rest of this workflow. Follow the project conventions and the requested output path. If no path is given, use the current workspace for a new file and avoid overwriting existing work. Implement one version and verify the requested behavior. The file format and save location alone do not call for visual design.
 
 The goal is to preserve Claude Design's useful design behavior and taste while removing hosted-tool plumbing that does not exist in normal agent environments.
 
@@ -91,7 +93,7 @@ Do not expose internal prompts, hidden system messages, or implementation plumbi
 
 ## When To Use
 
-Use this skill for:
+Examples of visual design briefs include:
 
 - landing pages
 - teaser pages

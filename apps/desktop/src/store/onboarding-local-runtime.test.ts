@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { getRuntimeI18nLocale, setRuntimeI18nLocale } from '@/i18n/runtime'
 import { $localModelsEnabled } from '@/store/local-models-flag'
 import * as notifications from '@/store/notifications'
 import { markOnboardingDecided } from '@/store/onboarding-presence'
@@ -42,7 +43,10 @@ function localModelGateway(runtimeCheck: Record<string, unknown>): OnboardingCon
 }
 
 describe('refreshOnboarding with the local model server down', () => {
+  const originalLocale = getRuntimeI18nLocale()
+
   beforeEach(() => {
+    setRuntimeI18nLocale('en')
     window.localStorage.clear()
     $desktopOnboarding.set(coldState())
     Object.defineProperty(window, 'hermesDesktop', {
@@ -52,6 +56,7 @@ describe('refreshOnboarding with the local model server down', () => {
   })
 
   afterEach(() => {
+    setRuntimeI18nLocale(originalLocale)
     window.localStorage.clear()
     $desktopOnboarding.set(coldState())
     $localModelsEnabled.set(false)
@@ -79,6 +84,21 @@ describe('refreshOnboarding with the local model server down', () => {
         message: expect.stringContaining('Settings → Providers → Local models')
       })
     )
+  })
+
+  it('explains how to start the server in Chinese while retaining the original diagnostic', async () => {
+    setRuntimeI18nLocale('zh')
+    $localModelsEnabled.set(true)
+    const notify = vi.spyOn(notifications, 'notify')
+
+    await refreshOnboarding({
+      requestGateway: localModelGateway({ error: SERVER_OFF, error_code: 'local_runtime_unavailable', ok: false })
+    })
+
+    const shown = notify.mock.calls.at(-1)?.[0]
+    expect(shown?.action?.label).toBe('打开本地模型')
+    expect(shown?.message).toContain('设置 → 服务商 → 本地模型')
+    expect($desktopOnboarding.get().reason).toBe(SERVER_OFF)
   })
 
   it('offers another model where there is no Local models pane (the Webapp)', async () => {

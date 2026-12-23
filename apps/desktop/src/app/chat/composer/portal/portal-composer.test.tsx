@@ -66,7 +66,7 @@ describe('simplified composer (HADESK-378)', () => {
     expect(overlay?.textContent?.replace(/\s+/g, ' ').trim()).toBe('Ask Hermes anything')
   })
 
-  it('offers only files/photos + link and the paste hint in Simple', async () => {
+  it('offers files/photos + link and the paste hint in Simple', async () => {
     wrap(
       <PortalAttachMenu
         advanced={false}
@@ -82,7 +82,39 @@ describe('simplified composer (HADESK-378)', () => {
     await screen.findByText('Files and photos')
     expect(screen.getByText('Link')).toBeTruthy()
     expect(screen.queryByText('Folder')).toBeNull()
+    expect(screen.queryByText('Generate file…')).toBeNull()
+    expect(screen.queryByText('Reference cloud file')).toBeNull()
+    expect(screen.queryByText('Upload cloud file')).toBeNull()
     expect(screen.getByText(`Drag files or paste (${formatCombo('mod+v')})`)).toBeTruthy()
+  })
+
+  it.each([false, true])('runs host actions and inserts snippets (advanced=%s)', async advanced => {
+    const fileActions = { onGenerateFile: vi.fn(), onPickCloudFile: vi.fn(), onUploadCloudFile: vi.fn() }
+    const insert = vi.fn()
+    wrap(
+      <PortalAttachMenu
+        advanced={advanced}
+        disabled={false}
+        fileActions={fileActions}
+        onInsertText={insert}
+        onOpenUrlDialog={vi.fn()}
+      />
+    )
+
+    const select = async (label: string) => {
+      fireEvent.pointerDown(screen.getByRole('button', { name: 'Add files or links' }))
+      fireEvent.click(await screen.findByText(label))
+    }
+
+    await select('Generate file…')
+    expect(fileActions.onGenerateFile).toHaveBeenCalledOnce()
+    await select('Upload cloud file')
+    expect(fileActions.onUploadCloudFile).toHaveBeenCalledOnce()
+    await select('Reference cloud file')
+    expect(fileActions.onPickCloudFile).toHaveBeenCalledOnce()
+    await select('Prompt snippets…')
+    fireEvent.click(await screen.findByText('Code review'))
+    expect(insert).toHaveBeenCalledWith('Please review this for bugs, regressions, and missing tests.')
   })
 
   it('adds Folder and the directive tip in Advanced', async () => {

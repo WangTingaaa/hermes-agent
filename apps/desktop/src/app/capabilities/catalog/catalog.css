@@ -127,24 +127,26 @@
 
 /* Theme-aware cover shared by the shelf, search results, inspector and related entries. */
 .catalog-cover {
-  --cover-tint: var(--portal-surface-brand);
+  --cover-brand: var(--portal-surface-brand, var(--ui-accent));
+  --cover-surface: var(--portal-surface-elevated, var(--ui-bg-elevated));
+  --cover-tint: var(--cover-brand);
   position: relative;
   overflow: hidden;
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--cover-tint) 5%, var(--portal-surface-elevated)),
-    color-mix(in srgb, var(--cover-tint) 15%, var(--portal-surface-elevated))
+    color-mix(in srgb, var(--cover-tint) 5%, var(--cover-surface)),
+    color-mix(in srgb, var(--cover-tint) 15%, var(--cover-surface))
   );
-  color: color-mix(in srgb, var(--portal-text-brand) 52%, var(--cover-tint));
+  color: color-mix(in srgb, var(--portal-text-brand, var(--ui-text-primary)) 52%, var(--cover-tint));
   pointer-events: none;
 }
 
 .catalog-cover[data-tone='sky'] {
-  --cover-tint: color-mix(in srgb, var(--portal-surface-brand) 48%, var(--ui-blue));
+  --cover-tint: color-mix(in srgb, var(--cover-brand) 48%, var(--ui-blue));
 }
 
 .catalog-cover[data-tone='mint'] {
-  --cover-tint: color-mix(in srgb, var(--portal-surface-brand) 40%, var(--ui-green));
+  --cover-tint: color-mix(in srgb, var(--cover-brand) 40%, var(--ui-green));
 }
 
 .catalog-cover[data-tone='sky'] .catalog-cover-landscape {

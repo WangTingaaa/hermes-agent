@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { I18nProvider } from '@/i18n/context'
 import { getAudioContext } from '@/lib/audio-context'
 import { completionSoundMasterGain, playCompletionSound, previewCompletionSound } from '@/lib/completion-sound'
 import { startThinkingSound, stopThinkingSound } from '@/lib/thinking-sound'
@@ -13,6 +14,7 @@ import {
   setCompletionSoundVolume
 } from '@/store/completion-sound'
 import { $hapticsMuted, setHapticsMuted } from '@/store/haptics'
+import { renderInEnglish } from '@/test/render-in-english'
 
 import { NotificationsSettings } from './notifications-settings'
 
@@ -46,8 +48,19 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-it('offers a persisted mute that silences automatic completion, wake and thinking cues with native alerts off', () => {
+it('shows the localized completion sound name in Chinese', () => {
   render(
+    <I18nProvider configClient={null} initialLocale="zh">
+      <MemoryRouter>
+        <NotificationsSettings subpage="sounds" />
+      </MemoryRouter>
+    </I18nProvider>
+  )
+  expect(screen.getByRole('combobox').textContent).toBe('舒心双音')
+})
+
+it('offers a persisted mute that silences automatic completion, wake and thinking cues with native alerts off', () => {
+  renderInEnglish(
     <MemoryRouter>
       <NotificationsSettings subpage="sounds" />
     </MemoryRouter>
@@ -65,7 +78,7 @@ it('offers a persisted mute that silences automatic completion, wake and thinkin
   playCompletionSound()
   playWakeSound()
   startThinkingSound()
-  act(() => vi.advanceTimersByTime(2_000))
+  void act(() => vi.advanceTimersByTime(2_000))
   expect(getAudioContext).not.toHaveBeenCalled()
 
   // An explicit audition remains available without enabling automatic cues.
@@ -74,7 +87,7 @@ it('offers a persisted mute that silences automatic completion, wake and thinkin
   vi.mocked(getAudioContext).mockClear()
 
   cleanup()
-  render(
+  renderInEnglish(
     <MemoryRouter>
       <NotificationsSettings subpage="sounds" />
     </MemoryRouter>
@@ -93,7 +106,7 @@ it('silences cues in this window when a peer window saves mute', () => {
   playCompletionSound()
   playWakeSound()
   startThinkingSound()
-  act(() => vi.advanceTimersByTime(2_000))
+  void act(() => vi.advanceTimersByTime(2_000))
   expect($hapticsMuted.get()).toBe(true)
   expect(getAudioContext).not.toHaveBeenCalled()
 
@@ -112,7 +125,7 @@ it('silences cues in this window when a peer window saves mute', () => {
 })
 
 it('persists completion sound volume, maps gain cleanly, and silences playback at 0%', () => {
-  render(
+  renderInEnglish(
     <MemoryRouter>
       <NotificationsSettings subpage="sounds" />
     </MemoryRouter>
@@ -149,7 +162,7 @@ it('adopts a completion sound volume saved by a peer window', () => {
 })
 
 it('previews the volume only for keys that actually moved the slider', () => {
-  render(
+  renderInEnglish(
     <MemoryRouter>
       <NotificationsSettings subpage="sounds" />
     </MemoryRouter>

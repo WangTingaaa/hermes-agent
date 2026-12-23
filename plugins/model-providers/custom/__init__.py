@@ -76,6 +76,13 @@ class CustomProfile(ProviderProfile):
         if reasoning_config and isinstance(reasoning_config, dict):
             effort = (reasoning_config.get("effort") or "").strip().lower()
             if effort == "none" or reasoning_config.get("enabled", True) is False:
+                # CoreGPU accepts effort=none but still streams DeepSeek V4 reasoning.
+                model_id = str(ctx.get("model") or "").strip().lower().rsplit("/", 1)[-1]
+                if model_id.startswith(("deepseek-v4-", "deepseek-v4.")) and base_url_host_matches(
+                    ctx.get("base_url") or "", "ai.api.coregpu.cn"
+                ):
+                    extra_body["thinking"] = {"type": "disabled"}
+                    return extra_body, top_level
                 # See #14820. MiniMax-M4 / M3.1-Flash always think and 400 on "none", so they get the lowest level.
                 top_level["reasoning_effort"] = "low" if _always_thinks(ctx.get("model")) else "none"
                 if _looks_like_ollama_endpoint(ctx.get("base_url")):

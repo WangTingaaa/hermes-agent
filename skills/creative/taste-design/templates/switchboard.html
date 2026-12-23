@@ -1,0 +1,99 @@
+<style>
+/* Switch views just above their content. Preserve scope. */
+.ts-switchboard {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(.875rem, 2.45vw, 2.5rem);
+  padding: var(--space) clamp(.5rem, 50% - 9rem, var(--space));
+  gap: 1.15rem var(--space);
+  align-items: start;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "title scope"
+    "tools tools"
+    "work work";
+}
+.ts-switchboard > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+.ts-switchboard :where(label, button, input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+:where(.ts-switchboard :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-switchboard > .title {
+  grid-area: title;
+  font-weight: 610;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, 1rem + .65vw, 1.8rem);
+  align-self: center;
+}
+.ts-switchboard > .scope {
+  grid-area: scope;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65rem 1.25rem;
+  justify-content: end;
+}
+.ts-switchboard > .tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1rem;
+  gap: 1rem 2rem;
+}
+.ts-switchboard > .work {
+  grid-area: work;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+.ts-switchboard > .tools [aria-selected="true"] {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+@media (max-width: 810px) {
+  .ts-switchboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    grid-template-areas:
+      "title"
+      "scope"
+      "tools"
+      "work";
+    min-block-size: auto;
+  }
+  .ts-switchboard > .scope {
+    justify-content: start;
+  }
+  .ts-switchboard > .tools {
+    gap: .75rem;
+  }
+}
+.ts-switchboard [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+</style>
+<!-- Switch views just above their content. Preserve scope. -->
+<!-- Sibling views beside the scope. Omit for a single view. -->
+<section class="ts-switchboard">
+  <h1 class="title">$title</h1>
+  <div class="scope"><!-- Scope and status --></div>
+  <div class="tools"><!-- Related views or labeled selector --></div>
+  <div class="work"><!-- Active view, name and actions --></div>
+</section>

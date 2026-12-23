@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 import { composerPanelCard } from '@/components/chat/composer-dock'
 import { Button } from '@/components/ui/button'
@@ -19,8 +19,9 @@ import { Clipboard, Cloud, FileText, FolderOpen, ImageIcon, Link, MessageSquareT
 import { cn } from '@/lib/utils'
 
 import { useComposerAttachmentProviders } from './contrib'
-import { GHOST_ICON_BTN } from './controls'
-import type { ContextMenuItemProps, ContextMenuProps, PromptSnippetsDialogProps } from './type'
+import { GHOST_ICON_BTN } from './control-classes'
+import type { ComposerFileActions, ContextMenuItemProps, ContextMenuProps, PromptSnippetsDialogProps } from './type'
+import { usePaneGatedMenu } from './use-pane-gated-menu'
 
 const SNIPPET_KEYS = ['codeReview', 'implementationPlan', 'explainThis']
 
@@ -39,15 +40,13 @@ export function ContextMenu({
 }: ContextMenuProps) {
   const { t } = useI18n()
   const c = t.composer
-  // Prompt snippets used to be a Radix submenu. That submenu didn't open
-  // reliably when the parent menu was positioned at the bottom of the
-  // window (composer "+" anchor), so we promoted it to a real Dialog —
-  // easier to grow with search / descriptions, and no positioning math.
-  const [snippetsOpen, setSnippetsOpen] = useState(false)
-
-  useEffect(() => {
-    setSnippetsOpen(false)
-  }, [sessionKey])
+  const { cloudItems, promptItems, snippetsDialog } = useComposerMenuActions({
+    sessionKey,
+    onInsertText,
+    onGenerateFile,
+    onPickCloudFile,
+    onUploadCloudFile
+  })
   // `composer.attachments` contributions — plugin/core-registered rows that
   // extend this menu through the same registry as every other surface.
   const attachmentProviders = useComposerAttachmentProviders()
@@ -73,16 +72,7 @@ export function ContextMenu({
       >
         {c.pasteImage}
       </ContextMenuItem>
-      {onUploadCloudFile ? (
-        <ContextMenuItem icon={Upload} onSelect={() => void onUploadCloudFile()}>
-          {c.uploadCloudFile}
-        </ContextMenuItem>
-      ) : null}
-      {onPickCloudFile ? (
-        <ContextMenuItem icon={Cloud} onSelect={() => void onPickCloudFile()}>
-          {c.referenceCloudFile}
-        </ContextMenuItem>
-      ) : null}
+      {cloudItems}
       <ContextMenuItem icon={Link} onSelect={onOpenUrlDialog}>
         {c.url}
       </ContextMenuItem>
@@ -93,15 +83,7 @@ export function ContextMenu({
     <>
       <DropdownMenuSeparator />
 
-      <ContextMenuItem icon={MessageSquareText} onSelect={() => setSnippetsOpen(true)}>
-        {c.promptSnippets}
-      </ContextMenuItem>
-
-      {onGenerateFile && (
-        <ContextMenuItem icon={FileText} onSelect={() => void onGenerateFile()}>
-          {c.generateFile}
-        </ContextMenuItem>
-      )}
+      {promptItems}
 
       {attachmentProviders.length > 0 && <DropdownMenuSeparator />}
       {attachmentProviders.map(provider => (
@@ -156,9 +138,57 @@ export function ContextMenu({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <PromptSnippetsDialog onInsertText={onInsertText} onOpenChange={setSnippetsOpen} open={snippetsOpen} />
+      {snippetsDialog}
     </>
   )
+}
+
+export function useComposerMenuActions({
+  sessionKey,
+  onInsertText,
+  onGenerateFile,
+  onPickCloudFile,
+  onUploadCloudFile
+}: ComposerFileActions & Pick<ContextMenuProps, 'onInsertText'>) {
+  const { t } = useI18n()
+  const c = t.composer
+  const { open, setOpen } = usePaneGatedMenu()
+
+  useEffect(() => {
+    setOpen(false)
+  }, [sessionKey, setOpen])
+
+  const cloudItems = (
+    <>
+      {onUploadCloudFile ? (
+        <ContextMenuItem icon={Upload} onSelect={() => void onUploadCloudFile()}>
+          {c.uploadCloudFile}
+        </ContextMenuItem>
+      ) : null}
+      {onPickCloudFile ? (
+        <ContextMenuItem icon={Cloud} onSelect={() => void onPickCloudFile()}>
+          {c.referenceCloudFile}
+        </ContextMenuItem>
+      ) : null}
+    </>
+  )
+  const promptItems = (
+    <>
+      <ContextMenuItem icon={MessageSquareText} onSelect={() => setOpen(true)}>
+        {c.promptSnippets}
+      </ContextMenuItem>
+
+      {onGenerateFile && (
+        <ContextMenuItem icon={FileText} onSelect={() => void onGenerateFile()}>
+          {c.generateFile}
+        </ContextMenuItem>
+      )}
+    </>
+  )
+  // Keep the dialog mounted outside the dropdown when selecting a snippet closes the menu.
+  const snippetsDialog = <PromptSnippetsDialog onInsertText={onInsertText} onOpenChange={setOpen} open={open} />
+
+  return { cloudItems, promptItems, snippetsDialog }
 }
 
 function PromptSnippetsDialog({ onInsertText, onOpenChange, open }: PromptSnippetsDialogProps) {

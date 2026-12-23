@@ -818,3 +818,41 @@ async def test_refused_url_reference_explains_the_refusal(tmp_path: Path, monkey
     assert "private or internal network address" in result.warnings[0]
     assert "API key or token" in result.warnings[1]
     assert "no content extracted" not in result.message
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_inline_file_read_reuses_only_current_content(tmp_path, changed):
+    from agent.context_references import preprocess_context_references
+    from agent.tool_executor import _ToolCallRef, _commit_tool_result
+    from run_agent import AIAgent
+    from tools.builtin.files.tool import read_file_tool
+    from tools.results import DEFAULT_BUDGET
+
+    path = tmp_path / "design page.html"
+    text = "<html>\n" + "a" * 9000 + "\n</html>"
+    path.write_bytes(text.encode())
+    prompt = preprocess_context_references(
+        "@file:`design page.html` adapt this", cwd=tmp_path, context_length=100000,
+    ).message
+    assert text in prompt
+    if changed:
+        path.write_bytes(text.replace("a", "b").encode())
+    agent = AIAgent(api_key="k", base_url="https://openrouter.ai/api/v1", api_mode="chat_completions",
+                    model="anthropic/claude-sonnet-4.6", provider="openrouter", quiet_mode=True,
+                    skip_context_files=True, skip_memory=True, save_trajectories=False)
+    try:
+        messages = [{"role": "user", "content": prompt}]
+        args = {"path": str(path), "limit": 2}
+        ref = _ToolCallRef("read_file", args, str(tmp_path), "read", [])
+        raw = read_file_tool(**args, task_id=ref.task_id)
+        assert ("b" if changed else "a") * 500 in raw
+        _commit_tool_result(agent, messages, ref, raw, budget=DEFAULT_BUDGET, tool_duration=0.1,
+                            is_error=False, blocked=False, effect_disposition=None)
+        result = messages[-1]["content"]
+        if changed:
+            assert "b" * 500 in result
+        else:
+            assert "a" * 500 not in result
+            assert "Attached Context" in result
+    finally:
+        agent.close()

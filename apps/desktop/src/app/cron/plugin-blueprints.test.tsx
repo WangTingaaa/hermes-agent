@@ -4,7 +4,7 @@ import { atom } from 'nanostores'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { AutomationBlueprint, CronJob } from '@/hermes'
-import { TRANSLATIONS } from '@/i18n'
+import { I18nProvider, TRANSLATIONS } from '@/i18n'
 import { $shellChoice } from '@/store/shell-variant'
 
 const hermes = vi.hoisted(() => ({
@@ -63,12 +63,14 @@ const builtinBlueprint: AutomationBlueprint = {
   title: 'Morning briefing'
 }
 
-function renderView() {
+function renderView(locale: 'zh' | 'en') {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
 
   return render(
     <QueryClientProvider client={client}>
-      <CronView onClose={() => {}} />
+      <I18nProvider configClient={null} initialLocale={locale}>
+        <CronView onClose={() => {}} />
+      </I18nProvider>
     </QueryClientProvider>
   )
 }
@@ -94,28 +96,33 @@ afterEach(() => {
 })
 
 describe('plugin-registered automation blueprints', () => {
-  it('lists the plugin blueprint with its plugin label and instantiates it into the scoped profile', async () => {
-    renderView()
+  it.each(['zh', 'en'] as const)(
+    'localizes built-ins in %s and submits the plugin template unchanged',
+    async locale => {
+      renderView(locale)
+      const copy = TRANSLATIONS[locale].cron
+      expect(await screen.findByText(locale === 'zh' ? '晨间简报' : 'Morning briefing')).toBeTruthy()
 
-    const title = await screen.findByText('Team standup digest')
-    // Each blueprint is a list row that names its plugin.
-    expect(screen.getByText('teamtools')).toBeTruthy()
-    // The catalog is per profile (plugins load per profile): fetched for the job's target profile.
-    expect(hermes.getAutomationBlueprints).toHaveBeenCalledWith('work')
+      const title = await screen.findByText('Team standup digest')
+      // Each blueprint is a list row that names its plugin.
+      expect(screen.getByText('teamtools')).toBeTruthy()
+      // The catalog is per profile (plugins load per profile): fetched for the job's target profile.
+      expect(hermes.getAutomationBlueprints).toHaveBeenCalledWith('work')
 
-    fireEvent.click(title)
-    // The dialog's "Start from" select names the plugin next to the title.
-    expect(await screen.findByText('· teamtools')).toBeTruthy()
+      fireEvent.click(title)
+      // The dialog's "Start from" select names the plugin next to the title.
+      expect(await screen.findByText('· teamtools')).toBeTruthy()
 
-    // The Scheduled jobs page's blueprint dialog keeps main's verb.
-    expect(screen.queryByRole('button', { name: TRANSLATIONS.en.cron.createAction })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Schedule it' }))
+      // The Scheduled jobs page's blueprint dialog keeps main's verb.
+      expect(screen.queryByRole('button', { name: copy.createAction })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: copy.blueprints.scheduleIt }))
 
-    await waitFor(() =>
-      expect(hermes.instantiateAutomationBlueprint).toHaveBeenCalledWith(
-        { blueprint: 'teamtools:standup', values: { time: '09:15' } },
-        'work'
+      await waitFor(() =>
+        expect(hermes.instantiateAutomationBlueprint).toHaveBeenCalledWith(
+          { blueprint: 'teamtools:standup', values: { time: '09:15' } },
+          'work'
+        )
       )
-    )
-  })
+    }
+  )
 })
