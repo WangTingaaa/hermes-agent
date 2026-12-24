@@ -6,6 +6,7 @@ import { useI18n } from '@/i18n'
 import { $freeTierSignInOpen } from '@/store/free-tier'
 import { openFreeTierSignIn } from '@/store/free-tier-sign-in'
 import { $globalNavEffectiveWidth, globalNavProgress } from '@/store/global-nav'
+import { useTheme } from '@/themes/context'
 
 import { $widthClass } from './breakpoints'
 
@@ -14,12 +15,13 @@ import { $widthClass } from './breakpoints'
  *  the rail's foot as a standard nav row, aligned with Notifications and Settings. */
 export function PortalFreeTierSignIn() {
   const { t } = useI18n()
+  const { isWenjingHost } = useTheme()
   const open = useStore($freeTierSignInOpen)
   const width = useStore($globalNavEffectiveWidth)
   const compact = useStore($widthClass) === 'compact'
   const collapsed = globalNavProgress(width) === 0 || compact
 
-  if (!open) {
+  if (isWenjingHost || !open) {
     return null
   }
 
