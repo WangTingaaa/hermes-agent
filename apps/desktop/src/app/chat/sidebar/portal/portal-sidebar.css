@@ -3105,3 +3105,15 @@ button.portal-section-title:hover {
   color: var(--portal-text-danger);
   font-size: var(--portal-type-caption-size);
 }
+
+/* The metal texture needs an opaque backing. Let the photo show through
+   docked agent cards while keeping their hover wash and selection outline. */
+:root[data-local-wallpaper] [data-zone-pane='sessions'] .portal-sidebar [data-slot='agent-heading'] {
+  --portal-agent-card-ground:
+    linear-gradient(var(--portal-agent-card-hover), var(--portal-agent-card-hover)),
+    color-mix(in srgb, var(--portal-sidebar-background) 52%, transparent);
+}
+
+:root[data-local-wallpaper] [data-zone-pane='sessions'] .portal-sidebar [data-slot='agent-heading']::before {
+  content: none;
+}

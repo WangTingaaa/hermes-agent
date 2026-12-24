@@ -425,8 +425,10 @@
      So each panel is its own layer (backface-visibility: no fixed-position containing block, unlike
      a transform) with a plain opaque ground, and its art is painted by a pseudo-element behind its
      content (isolation keeps that pseudo above the ground). A scroller inside a panel is a layer of
-     its own and counts on that plain ground too. */
-:root[data-shell='portal'][data-hermes-glass][data-hermes-glass-scope='sidebar']
+     its own and counts on that plain ground too.
+   A local photo already paints an opaque shell. Keep the workspace and tab strip on that
+   same picture instead of covering it with a solid panel and a second fixed image. */
+:root[data-shell='portal'][data-hermes-glass][data-hermes-glass-scope='sidebar']:not([data-local-wallpaper])
   :is(
     [data-tree-group]:not([data-pane-host], [data-composer-owner], [data-zone-pane='sessions']),
     [data-overlay-surface][data-page-surface]
@@ -438,7 +440,7 @@
   isolation: isolate;
 }
 
-:root[data-shell='portal'][data-hermes-glass][data-hermes-glass-scope='sidebar']
+:root[data-shell='portal'][data-hermes-glass][data-hermes-glass-scope='sidebar']:not([data-local-wallpaper])
   :is(
     [data-tree-group]:not([data-pane-host], [data-composer-owner], [data-zone-pane='sessions']),
     [data-overlay-surface][data-page-surface]
@@ -526,7 +528,7 @@
   background: var(--artwork-stage-noise), linear-gradient(var(--artwork-veil));
 }
 /* Tint only the fixed photo. The other painters already repeat this stack under their content. */
-:root[data-shell='portal'][data-local-wallpaper] {
+html:root[data-shell='portal'][data-local-wallpaper] {
   --wallpaper-mask: color-mix(in srgb, var(--portal-surface-canvas) var(--wallpaper-transparency), transparent);
   --artwork-paint: linear-gradient(var(--wallpaper-mask), var(--wallpaper-mask)),
     var(--local-wallpaper) center / cover no-repeat fixed,
@@ -534,7 +536,7 @@
   --artwork-blend: normal;
   --portal-surface-stage-veil: transparent;
   --portal-surface-stage-veil-conversation: transparent;
-  --artwork-stage-noise: linear-gradient(transparent);
+  --artwork-stage-noise: none;
 }
 
 /* Only the docked sidebar can see through to the canvas without exposing chat text. */

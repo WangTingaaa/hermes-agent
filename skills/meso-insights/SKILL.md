@@ -45,6 +45,18 @@ metadata:
 
 把动作名传给 `action`。AI 阅读用 `folder` 指定研究笔记，用 `file` 指定完整文件名。缺少名称时留空，由用户在文镜里选择。根据返回的 `status` 和 `message` 说明结果。`submitted` 只表示已提交，`handoff` 需要用户接手。停止、失败或超时后不要自动重试，也不要用其他工具重复提交。
 
+| 模块 | 可用的界面动作 |
+| --- | --- |
+| 引导 | `guide` 的 `folder` 可以填引导标题、带模块名的标题或路线 ID。留空时在界面选择路线。 |
+| 文件 | `files_home`、`files_locations`、`files_source`、`files_working`、`files_connections`、`files_cloud`、`files_original`、`files_status`、`files_failed`、`files_tasks`、`files_monitor`。来源用 `folder` 指定，如“百度网盘”。同步进度用 `files_tasks`。 |
+| 文件右键菜单 | `files_menu`、`files_preview`、`files_add_kb`、`files_collect`、`files_read`。用 `file` 指定文件系统当前列表中的文件，分别打开菜单、查看详情、选择知识库、定位收藏入口或用 AI 阅读打开已收藏文件。 |
+| 组织 | `org_files`、`org_status`、`org_dashboard`、`org_manage`、`org_join`、`org_create`。在当前组织中用 `org_members`、`org_groups`、`org_roles`、`org_requests` 查看对应管理页，用 `org_timeline`、`org_list`、`org_people` 切换看板视图。搜索和创建用 `folder` 指定组织名称。`files_org_upload` 用 `folder` 指定工作目录，只打开组织上传确认页。 |
+| AI 阅读 | `reader_home`、`reader_models`、`reader_model_guide`。选定笔记和文件后可用 `reader_preview`、`reader_source`、`reader_compare`、`reader_outline`、`reader_blocks`、`reader_translate`、`reader_chats`、`reader_new_chat`、`reader_suggestions`、`reader_results`、`reader_result_open`。 |
+| 知识库 | `kb_mine`、`kb_market`、`kb_subscribed`、`kb_open`、`kb_create`、`kb_manage`、`kb_subscribe`、`kb_import`、`kb_preview`、`kb_ask`、`kb_file_ask`。用 `folder` 传库名，`scope` 选 `mine`、`subscribed` 或 `market`。单文件问答还须指定 `file`，整库问答不传文件。仅在用户要求提问时填写 `prompt`。新建时 `prompt` 为可选简介。 |
+| Wiki | `wiki_home`、`wiki_files`、`wiki_import`、`wiki_tasks`、`wiki_preview`、`wiki_chat`、`wiki_notes`、`wiki_models`、`wiki_manage_models`、`wiki_defaults`、`wiki_model_test`。用 `file` 指定分类名或文档全名。`wiki_chat` 会新建会话。 |
+
+用户希望在文镜里看到操作时，优先使用可见操作。用用户明确指定的名称，重名交给用户选择。密钥仅由用户在原设置页填写。组织上传、订阅、创建、发布、权限和模型设置等确认页由用户核对后提交。不要在操作停留于表单时声称已保存或再调用接口代为提交。
+
 ### 业务接口
 
 先按产品模块选择工具：文镜“知识库”使用 `*_knowledge_base*` 工具；“云端文件夹”使用 `*_user_folder*` 工具；“Wiki 空间”使用 `*_wiki_space*` 工具。它们是不同对象，不能因为都容纳文件而互相替代。查找文件夹时优先按名称搜索，再按路径定位。

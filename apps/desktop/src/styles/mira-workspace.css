@@ -607,3 +607,17 @@ html[data-hermes-theme='mesoInsights']:not([data-hud-window]) [data-slot='compos
   translate: none;
   transform: none;
 }
+
+/* Keep a single translucent writing surface over the photo. The in-flow
+   editor has no scrolling transcript beneath it to mask. */
+html[data-shell='portal'][data-local-wallpaper] .mira-workspace__composer-card {
+  background: color-mix(in srgb, var(--dt-card) 76%, transparent);
+}
+
+html[data-shell='portal'][data-local-wallpaper] .mira-workspace__composer-host [data-slot='composer-surface'] {
+  --composer-fill: transparent;
+}
+
+html[data-shell='portal'][data-local-wallpaper] .mira-workspace__composer-host [data-slot='composer-dock']::before {
+  content: none;
+}

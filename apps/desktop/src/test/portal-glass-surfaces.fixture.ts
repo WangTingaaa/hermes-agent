@@ -4,6 +4,7 @@
 import '@/styles.css'
 import '@/app/redesign/tokens/index.css'
 import '@/app/redesign/portal-stylesheets'
+import '@/app/redesign/portal-composer.css'
 import '@/app/chat/sidebar/portal/portal-sidebar.css'
 
 const LINE = 'The quick brown fox jumps over the lazy dog, 0123456789.'

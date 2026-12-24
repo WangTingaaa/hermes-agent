@@ -265,7 +265,7 @@ test('Glass (sidebar scope) keeps the chosen artwork in the content column', asy
   await page.close()
 })
 
-test('Wenjing shows the local photo and its transparency over window glass', async () => {
+test('Wenjing shows the local photo across chat, workspace and settings with and without glass', async () => {
   const page = await glassWindow('window')
   await page.evaluate(async () => {
     const root = document.documentElement
@@ -295,6 +295,57 @@ test('Wenjing shows the local photo and its transparency over window glass', asy
   }
 
   await checkTransparency()
+  await page.evaluate(() => {
+    const fixture = window as unknown as FixtureWindow
+    fixture.setGlass('sidebar')
+    document.documentElement.dataset.hermesTheme = 'mesoInsights'
+    document.documentElement.style.setProperty('--wallpaper-transparency', '10%')
+    document.querySelector('.portal-sidebar')!.innerHTML =
+      '<div data-slot="agent-heading" data-active-agent style="height:48px">Mira</div>'
+    document.querySelector('[data-zone-pane="workspace"]')!.innerHTML = `
+      <div data-panel-header class="relative bg-(--ui-sidebar-surface-background)" style="height:48px"></div>
+      <div data-chat-surface data-chat-landing="true" data-mira-workspace class="h-full bg-(--ui-chat-surface-background)">
+        <div data-slot="composer-bounds" class="bg-(--ui-chat-surface-background)">
+          <section class="mira-workspace__composer-card" style="margin:36px 32px">
+            <div class="mira-workspace__composer-host">
+              <div data-slot="composer-dock" data-redesigned-composer>
+                <div data-slot="composer-root">
+                  <div data-slot="composer-surface" class="relative isolate" style="height:96px">
+                    <div aria-hidden class="absolute inset-0 -z-10 bg-(--composer-fill)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>`
+  })
+  const greens = await page.evaluate(async png => {
+    const image = new Image()
+    image.src = 'data:image/png;base64,' + png
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    const ctx = canvas.getContext('2d')!
+    ctx.drawImage(image, 0, 0)
+    const green = (selector: string) => {
+      const { x, y, width, height } = document.querySelector(selector)!.getBoundingClientRect()
+      const [r, g, b] = ctx.getImageData(x + width / 2, y + height / 2, 1, 1).data
+      return g! - Math.max(r!, b!)
+    }
+    return {
+      agent: green('[data-slot="agent-heading"]'),
+      header: green('[data-panel-header]'),
+      stage: green('[data-chat-surface]'),
+      editor: green('[data-slot="composer-surface"]')
+    }
+  }, (await page.screenshot()).toString('base64'))
+  expect(greens.header).toBeGreaterThan(200)
+  expect(greens.stage).toBeGreaterThan(200)
+  expect(greens.editor).toBeGreaterThan(20)
+  expect(greens.agent).toBeGreaterThan(20)
+
   await page.evaluate(() => {
     document.body.insertAdjacentHTML(
       'beforeend',
