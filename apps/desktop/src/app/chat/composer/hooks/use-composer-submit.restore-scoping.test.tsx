@@ -292,7 +292,7 @@ afterEach(() => {
   setMessages([])
 })
 
-it('consumes only a typed command the embed accepts, without also starting a model turn', () => {
+it('sends restored drafts once per conversation even with a legacy host', () => {
   const onSubmit = vi.fn().mockResolvedValue(true)
   const command = '帮我连接一个电脑上的文件夹，叫材料包'
   const handleLocalCommand = vi.fn((text: string) => text.trim() === command)
@@ -302,12 +302,12 @@ it('consumes only a typed command the embed accepts, without also starting a mod
     stashSessionDraft('stored-A', '创建一个项目', [])
     seed({ onSubmit })
     act(() => handles.submit.submitDraft())
-    expect(handleLocalCommand).toHaveBeenCalledTimes(1)
-    expect(onSubmit).not.toHaveBeenCalled()
+    expect(handleLocalCommand).not.toHaveBeenCalled()
+    expect(onSubmit).toHaveBeenCalledOnce()
     expect(editorText()).toBe('')
     act(() => navigate('A'))
     act(() => handles.submit.submitDraft())
-    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(onSubmit).toHaveBeenCalledTimes(2)
   } finally {
     vi.unstubAllGlobals()
   }

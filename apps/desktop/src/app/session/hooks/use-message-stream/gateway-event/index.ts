@@ -8,6 +8,7 @@ import {
   resolveGatewayEventSessionId,
   UNSCOPED_STREAM_EVENT_TYPES
 } from '@/lib/gateway-events'
+import { finishDesktopTurn } from '@/lib/visible-tool'
 import { reconcileSessionCompacting } from '@/store/compaction'
 import { $gateway, activeGatewayConnectionId } from '@/store/gateway'
 import { $activeGatewayProfile, normalizeProfileKey } from '@/store/profile'
@@ -239,6 +240,10 @@ export function useGatewayEventHandler(deps: GatewayEventDeps) {
 
       if (!admitExecutionEvent(executionAuthorities.current, event, sessionId, deps)) {
         return
+      }
+
+      if (sessionId && event.admission_id && (event.type === 'message.complete' || event.type === 'error')) {
+        finishDesktopTurn(sessionId, event.admission_id)
       }
 
       // Late stragglers: an unscoped stream event attributed via the

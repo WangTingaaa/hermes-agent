@@ -463,42 +463,24 @@ describe('useComposerSubmit external request routing', () => {
 })
 
 describe('useComposerSubmit busy-turn routing', () => {
-  it('keeps a local command in the editor when the host needs a retry', () => {
-    const retryMessage = '请点击发送按钮重试'
-    const handleLocalCommand = vi.fn(() => ({ retryMessage }))
+  it.each([
+    '帮我上传桌面上的月报.pdf', '把桌面上的月报.pdf上传到云端', '不要打开文件系统，直接上传',
+    '把“打开文件系统”翻译成英文', '打开 AI 阅读', '上传一个叫「打开AI阅读.pdf」的文件',
+    '怎么打开组织看板？', '后台上传 20 个文件，再打开 AI 阅读展示第一份'
+  ])('submits once without offering text to a legacy host: %s', text => {
+    const handleLocalCommand = vi.fn(() => true)
     vi.stubGlobal('hermesDesktop', { ...window.hermesDesktop, handleLocalCommand })
     try {
-      for (const busy of [false, true]) {
-        const h = renderSubmitHook({ busy, busyInputMode: 'queue', text: '帮我连接桌面上的材料包' })
-        act(() => h.hook.result.current.submitDraft())
-        expect(h.clearDraft).not.toHaveBeenCalled()
-        expect(h.queueCurrentDraft).not.toHaveBeenCalled()
-        expect(h.onSubmit).not.toHaveBeenCalled()
-        expect($notifications.get()).toContainEqual(expect.objectContaining({ message: retryMessage }))
-        h.hook.unmount()
-      }
-    } finally {
-      $notifications.set([])
-      vi.unstubAllGlobals()
-    }
-  })
-
-  it('offers a typed local command to the desktop before steering or queueing it into a running turn', () => {
-    const text = '帮我连接桌面上的材料包'
-    const handleLocalCommand = vi.fn((value: string) => value === text)
-    vi.stubGlobal('hermesDesktop', { ...window.hermesDesktop, handleLocalCommand })
-    try {
-      for (const busyInputMode of ['interrupt', 'queue', 'steer', null] as const) {
-        const h = renderSubmitHook({ busy: true, busyInputMode, text })
-        act(() => h.hook.result.current.submitDraft())
-        expect(handleLocalCommand).toHaveBeenCalledWith(text)
-        expect(h.clearDraft).toHaveBeenCalledOnce()
-        expect(h.queueCurrentDraft).not.toHaveBeenCalled()
-        expect(h.onSteer).not.toHaveBeenCalled()
-        expect(h.onSubmit).not.toHaveBeenCalled()
-        h.hook.unmount()
-      }
-      expect(handleLocalCommand).toHaveBeenCalledTimes(4)
+      const idle = renderSubmitHook({ busy: false, text })
+      act(() => idle.hook.result.current.submitDraft())
+      expect(idle.onSubmit).toHaveBeenCalledOnce()
+      idle.hook.unmount()
+      const busy = renderSubmitHook({ busy: true, busyInputMode: 'queue', text })
+      act(() => busy.hook.result.current.submitDraft())
+      expect(busy.queueCurrentDraft).toHaveBeenCalledOnce()
+      expect(busy.onSubmit).not.toHaveBeenCalled()
+      expect(handleLocalCommand).not.toHaveBeenCalled()
+      busy.hook.unmount()
     } finally {
       vi.unstubAllGlobals()
     }

@@ -708,15 +708,6 @@ export function useComposerSubmit({
     return pathifyRefs(draftRef.current)
   }
 
-  // Only a typed Send can operate the desktop. Offer it before the busy
-  // policy can turn the same words into a steer, interrupt or queued prompt.
-  const submitLocalCommand = (text: string, blockingPrompt: boolean) =>
-    !blockingPrompt &&
-    !attachments.length &&
-    !isSlashCommandText(text) &&
-    !replyTargetFor(scope.sessionKey ?? activeQueueSessionKeyRef.current) &&
-    window.hermesDesktop?.handleLocalCommand?.(text)
-
   const dispatchTypedDraft = (text: string, payloadPresent: boolean, yielded: boolean) => {
     // Approval / sudo / secret prompts also park the turn inside a tool batch,
     // but typing CANNOT answer them (no message text approves a command or
@@ -727,15 +718,9 @@ export function useComposerSubmit({
     // instead; the prompt stays answerable and the queue drains on settle. A
     // setup card that just closed for this message ends its turn the same way.
     const blockingPrompt = !queueEdit && (yielded || hasBlockingPromptRequest(sessionId))
-    const local = !queueEdit && payloadPresent && submitLocalCommand(text, blockingPrompt)
 
     if (queueEdit) {
       exitQueuedEdit('save')
-    } else if (local && local !== true) {
-      notify({ kind: 'warning', message: local.retryMessage })
-    } else if (local) {
-      resetBrowseState(sessionId)
-      clearDraft()
     } else if (busy) {
       return submitWhileBusy(text, payloadPresent, blockingPrompt)
     } else if (!payloadPresent && queuedPrompts.length > 0) {

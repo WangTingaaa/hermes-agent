@@ -8,6 +8,7 @@ import { sentAttachmentRefs } from '@/lib/chat-runtime'
 import { sanitizeComposerInput } from '@/lib/composer-input-sanitize'
 import { isMediaAttachmentKind } from '@/lib/media-attachments'
 import { setMutableRef } from '@/lib/mutable-ref'
+import { rememberDesktopTurn } from '@/lib/visible-tool'
 import {
   isVoicePlaybackActive,
   markVoicePlaybackInterrupted,
@@ -1595,6 +1596,10 @@ export function useSubmitPrompt(deps: SubmitPromptDeps) {
             }
 
             if ((result?.submission_id ?? result?.admission_id) === submissionId) {
+              if (!options?.goalResume && options?.displayKind !== 'hidden' && !options?.surface &&
+                  (result.status === 'queued' || result.status === 'started')) {
+                rememberDesktopTurn(receiptSessionId, result.admission_id ?? submissionId)
+              }
               trackPendingSubmission(targetStoredSessionId ?? liveSessionId, {
                 id: submissionId,
                 text,

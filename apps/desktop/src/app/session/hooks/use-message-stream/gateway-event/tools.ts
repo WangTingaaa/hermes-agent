@@ -4,8 +4,10 @@ import { isPreviewableTarget, toolPreviewOutcome } from '@/components/assistant-
 import { leaveIntroOnLayout } from '@/components/onboarding/first-run/intro'
 import { toolCallOwnerMessageId } from '@/lib/chat-messages'
 import { connectorText, recordOf } from '@/lib/connector-tools'
+import { executionAdmission } from '@/lib/execution-authority'
 import { invalidateSlashCompletions } from '@/lib/slash-completion-cache'
 import { effectiveToolCall } from '@/lib/tool-media-renderers'
+import { reportVisibleTool } from '@/lib/visible-tool'
 import { refreshBackgroundProcesses } from '@/store/composer-status'
 import { noteSkillManageComplete } from '@/store/ia-sticking'
 import { flashPetActivity, setPetActivity } from '@/store/pet'
@@ -174,6 +176,17 @@ export function handleToolEvent(ctx: GatewayEventContext): boolean {
     }
 
     return true
+  }
+
+  const turn = executionAdmission(event)
+  if (isActiveEvent && sessionId && event.session_id === sessionId && !event.replayed && turn && payload &&
+      (event.type === 'tool.start' || event.type === 'tool.complete')) {
+    const call = payload.tool_id || payload.tool_call_id || payload.id
+    if (call && !sessionInterrupted(sessionId)) {
+      reportVisibleTool(sessionId, turn, call, event.type === 'tool.start'
+        ? effectiveToolCall({ toolName: payload.name, args: payload.args ?? payload.arguments })
+        : undefined)
+    }
   }
 
   if (event.type === 'tool.start') {
