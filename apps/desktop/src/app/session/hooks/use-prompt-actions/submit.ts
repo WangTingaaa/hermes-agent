@@ -570,6 +570,18 @@ function createPromptSender(
   }
 }
 
+function rememberAdmittedDesktopTurn(
+  options: SubmitTextOptions | undefined,
+  result: SubmitReceipt,
+  receiptSessionId: string,
+  submissionId: string
+) {
+  if (!options?.goalResume && options?.displayKind !== 'hidden' && !options?.surface &&
+      (result.status === 'queued' || result.status === 'started')) {
+    rememberDesktopTurn(receiptSessionId, result.admission_id ?? submissionId)
+  }
+}
+
 export function useSubmitPrompt(deps: SubmitPromptDeps) {
   const {
     activeSessionIdRef,
@@ -1596,10 +1608,7 @@ export function useSubmitPrompt(deps: SubmitPromptDeps) {
             }
 
             if ((result?.submission_id ?? result?.admission_id) === submissionId) {
-              if (!options?.goalResume && options?.displayKind !== 'hidden' && !options?.surface &&
-                  (result.status === 'queued' || result.status === 'started')) {
-                rememberDesktopTurn(receiptSessionId, result.admission_id ?? submissionId)
-              }
+              rememberAdmittedDesktopTurn(options, result, receiptSessionId, submissionId)
               trackPendingSubmission(targetStoredSessionId ?? liveSessionId, {
                 id: submissionId,
                 text,

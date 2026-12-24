@@ -160,6 +160,12 @@ function noteExecutionAdmission(event: GatewayEvent, sessionId: null | string, d
   }
 }
 
+function finishSettledDesktopTurn(sessionId: string | null | undefined, event: GatewayEvent) {
+  if (sessionId && event.admission_id && (event.type === 'message.complete' || event.type === 'error')) {
+    finishDesktopTurn(sessionId, event.admission_id)
+  }
+}
+
 /** The gateway-event dispatcher, extracted from useMessageStream. */
 export function useGatewayEventHandler(deps: GatewayEventDeps) {
   const executionAuthorities = useRef(new Map())
@@ -242,9 +248,7 @@ export function useGatewayEventHandler(deps: GatewayEventDeps) {
         return
       }
 
-      if (sessionId && event.admission_id && (event.type === 'message.complete' || event.type === 'error')) {
-        finishDesktopTurn(sessionId, event.admission_id)
-      }
+      finishSettledDesktopTurn(sessionId, event)
 
       // Late stragglers: an unscoped stream event attributed via the
       // active-session fallback (no pin) to a session that has no live turn

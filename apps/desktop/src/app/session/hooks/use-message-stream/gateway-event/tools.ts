@@ -142,6 +142,20 @@ function noteSkillManage({ event, fromActiveSource, payload }: GatewayEventConte
   }
 }
 
+function reportActiveTool({ deps, event, sessionId, isActiveEvent, payload }: GatewayEventContext) {
+  const { sessionInterrupted } = deps
+  const turn = executionAdmission(event)
+  if (isActiveEvent && sessionId && event.session_id === sessionId && !event.replayed && turn && payload &&
+      (event.type === 'tool.start' || event.type === 'tool.complete')) {
+    const call = payload.tool_id || payload.tool_call_id || payload.id
+    if (call && !sessionInterrupted(sessionId)) {
+      reportVisibleTool(sessionId, turn, call, event.type === 'tool.start'
+        ? effectiveToolCall({ toolName: payload.name, args: payload.args ?? payload.arguments })
+        : undefined)
+    }
+  }
+}
+
 /** tool.generating / tool.start / tool.complete / subagent.*. */
 export function handleToolEvent(ctx: GatewayEventContext): boolean {
   const { deps, event, payload, sessionId, isActiveEvent, occurredAt } = ctx
@@ -178,16 +192,7 @@ export function handleToolEvent(ctx: GatewayEventContext): boolean {
     return true
   }
 
-  const turn = executionAdmission(event)
-  if (isActiveEvent && sessionId && event.session_id === sessionId && !event.replayed && turn && payload &&
-      (event.type === 'tool.start' || event.type === 'tool.complete')) {
-    const call = payload.tool_id || payload.tool_call_id || payload.id
-    if (call && !sessionInterrupted(sessionId)) {
-      reportVisibleTool(sessionId, turn, call, event.type === 'tool.start'
-        ? effectiveToolCall({ toolName: payload.name, args: payload.args ?? payload.arguments })
-        : undefined)
-    }
-  }
+  reportActiveTool(ctx)
 
   if (event.type === 'tool.start') {
     if (!sessionId) {
