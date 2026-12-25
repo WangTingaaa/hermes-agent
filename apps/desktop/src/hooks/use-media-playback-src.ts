@@ -20,7 +20,7 @@ interface ResumePoint {
  *
  * Webapp sources are stream-ticket URLs that expire, and the element needs a
  * valid one for every later range request (a seek, or play after a long
- * pause). A video fetches nothing until it is played, so its first ticket can
+ * pause). An offscreen video waits to fetch its first frame, so its ticket can
  * expire unused. So a source that has loaded, or that waited unfetched, is
  * re-resolved on its next error and playback resumes where it stopped. Any
  * other source that fails before it loads, or one that resolves to the same
@@ -31,7 +31,8 @@ export function useMediaPlaybackSrc(path: string) {
 
   // A transcript in a background tile streams through the tile's owner, not the foreground.
   const owner = useMemo(
-    () => (scope.connectionId || scope.profile ? { connectionId: scope.connectionId, profile: scope.profile } : undefined),
+    () =>
+      scope.connectionId || scope.profile ? { connectionId: scope.connectionId, profile: scope.profile } : undefined,
     [scope.connectionId, scope.profile]
   )
 
@@ -140,16 +141,15 @@ export function useMediaPlaybackSrc(path: string) {
       }
 
       const neverLoaded = loadedSrc.current !== failing
-      // A source that never loaded can only have expired if its element waited to fetch it
-      // (preload="none" until played); it gets one fresh ticket. Blob sources never expire.
+      // A video may have waited offscreen long enough to expire even though
+      // its preload has already switched to metadata by the time we get an error.
       const reused = media.reused && media.src === failing
 
       if (reused) {
         forgetPlaybackSrc(cacheKey)
       }
 
-      const realFailure =
-        neverLoaded && !reused && (element.preload !== 'none' || retriedSrc.current === failing)
+      const realFailure = neverLoaded && !reused && (kind !== 'video' || retriedSrc.current === failing)
 
       if (failing.startsWith('blob:') || realFailure) {
         fail()
@@ -181,7 +181,7 @@ export function useMediaPlaybackSrc(path: string) {
         })
         .catch(fail)
     },
-    [cacheKey, media.reused, media.src, owner, path, sessionId]
+    [cacheKey, kind, media.reused, media.src, owner, path, sessionId]
   )
 
   // An element with preload="none" fetches nothing for a new source until asked, so one

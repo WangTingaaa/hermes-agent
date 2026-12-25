@@ -10,6 +10,7 @@ import { openExternalLink } from '@/lib/external-link'
 import {
   downloadGatewayMediaFile,
   filePathFromMediaPath,
+  isInlineMediaSrc,
   isLocalFilesystemImageTarget,
   isRemoteGateway,
   mediaExternalUrl,
@@ -175,6 +176,7 @@ export function MediaPlaybackAttachment({ path }: { path: string }) {
           controls
           onError={onError}
           onLoadedMetadata={onLoadedMetadata}
+          preload={isInlineMediaSrc(path) ? 'none' : undefined}
           src={src}
         />
       </span>

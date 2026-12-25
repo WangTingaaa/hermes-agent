@@ -18,7 +18,9 @@ function Player({ path }: { path: string }) {
 
   return (
     <>
-      {src && <video data-testid="video" onError={onError} onLoadedMetadata={onLoadedMetadata} preload="none" src={src} />}
+      {src && (
+        <video data-testid="video" onError={onError} onLoadedMetadata={onLoadedMetadata} preload="none" src={src} />
+      )}
       {failed && <span>failed</span>}
     </>
   )
@@ -68,10 +70,11 @@ it('a fresh source that also fails before loading is a real failure', async () =
   expect(video().getAttribute('src')).toMatch(/ticket=t2$/)
 })
 
-it('a paused video gets its fresh ticket without being started', async () => {
+it('a visible video gets a fresh ticket for its first frame without being started', async () => {
   render(<Player path="/srv/clip.mp4" />)
   await waitFor(() => expect(video().getAttribute('src')).toMatch(/ticket=t1$/))
 
+  video().preload = 'metadata'
   fireEvent.error(video())
 
   await waitFor(() => expect(video().getAttribute('src')).toMatch(/ticket=t2$/))

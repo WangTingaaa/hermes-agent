@@ -1,7 +1,7 @@
 // Ported from block/buzz#7336: a rate picked in one video persists and seeds
 // every later player; garbage stored values fall back to 1x.
 
-import { cleanup, fireEvent, render } from '@testing-library/react'
+import { act, cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const STORAGE_KEY = 'hermes.desktop.videoPlaybackSpeed'
@@ -30,13 +30,41 @@ describe('video playback speed preference', () => {
     expect(video.controls).toBe(true)
   })
 
+  it('requests the first frame only when visible and keeps explicit preload settings', async () => {
+    let show: () => void
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          show = () => callback([{ isIntersecting: true } as IntersectionObserverEntry], this as never)
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      }
+    )
+    try {
+      const { TranscriptVideo } = await loadComponent()
+      const { container, rerender } = render(<TranscriptVideo controls src="file:///tmp/agent.mp4" />)
+      const video = container.querySelector('video')!
+      expect(video.preload).toBe('none')
+      act(() => show())
+      expect(video.preload).toBe('metadata')
+      expect(video.paused).toBe(true)
+      expect(video.currentTime).toBe(0)
+      rerender(<TranscriptVideo controls preload="none" src="file:///tmp/agent.mp4" />)
+      expect(video.preload).toBe('none')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('persists a user rate change and seeds the next player from it', async () => {
     const { TranscriptVideo } = await loadComponent()
     const { container } = render(<TranscriptVideo src="file:///tmp/clip.mp4" />)
     const video = container.querySelector('video')!
 
     expect(video.playbackRate).toBe(1)
-    expect(video.preload).toBe('none')
 
     // The user picks 2x in the native controls' rate menu.
     video.playbackRate = 2

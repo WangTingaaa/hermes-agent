@@ -1,6 +1,7 @@
 import { useStore } from '@nanostores/react'
 import { type ComponentProps, useCallback, useEffect, useRef } from 'react'
 
+import { useSeenOnce } from '@/hooks/use-seen-once'
 import { $videoPlaybackSpeed, setVideoPlaybackSpeed } from '@/store/video-playback-speed'
 
 // Playback position per source, remembered across remounts. Transcript rows
@@ -39,6 +40,9 @@ export function recallVideoPosition(src: string): { paused: boolean; time: numbe
 // from. Ported from block/buzz#7336.
 export function TranscriptVideo(props: ComponentProps<'video'>) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  // Let Chromium paint the first frame without fetching every clip in a long transcript.
+  const seen = useSeenOnce(videoRef, props.preload == null && !props.poster)
+  const preload = props.preload ?? (seen && !props.poster ? 'metadata' : 'none')
   const speed = useStore($videoPlaybackSpeed)
   const src = typeof props.src === 'string' ? props.src : ''
 
@@ -105,5 +109,5 @@ export function TranscriptVideo(props: ComponentProps<'video'>) {
   }, [])
 
   // iPhone otherwise takes a transcript clip fullscreen when playback starts.
-  return <video onRateChange={onRateChange} playsInline ref={videoRef} {...props} preload={props.preload ?? 'none'} />
+  return <video onRateChange={onRateChange} playsInline ref={videoRef} {...props} preload={preload} />
 }
