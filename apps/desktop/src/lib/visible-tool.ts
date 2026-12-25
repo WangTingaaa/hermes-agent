@@ -1,5 +1,4 @@
-import { $activeSessionId } from '@/store/session'
-import { $sessionStates } from '@/store/session-states'
+import { $focusedRuntimeId, $sessionStates } from '@/store/session-states'
 
 import type { ToolCallLike } from './tool-media-renderers'
 
@@ -30,7 +29,7 @@ export function finishDesktopTurn(session: string, turn: string) {
 
 export function reportVisibleTool(session: string, turn: string, call: string, tool?: ToolCallLike) {
   const report = globalThis.window?.hermesDesktop?.reportVisibleTool
-  if (!report || turns.get(turn) !== session || $activeSessionId.get() !== session) {
+  if (!report || turns.get(turn) !== session || $focusedRuntimeId.get() !== session) {
     return
   }
   if (!tool) {
@@ -53,6 +52,13 @@ export function reportVisibleTool(session: string, turn: string, call: string, t
       operation[field] = value.trim()
     }
   }
+  if (
+    !operation.folder &&
+    typeof args.path === 'string' &&
+    ['connect_local', 'connect_and_sync', 'select_local', 'sync_location'].includes(args.action)
+  ) {
+    operation.folder = args.path.trim()
+  }
   const end = () => {
     if (active?.end !== end) {
       return
@@ -62,7 +68,7 @@ export function reportVisibleTool(session: string, turn: string, call: string, t
     offState()
     report({ session, turn, call })
   }
-  const offSession = $activeSessionId.listen(id => {
+  const offSession = $focusedRuntimeId.listen(id => {
     if (id !== session) {
       finishDesktopTurn(session, turn)
     }

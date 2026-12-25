@@ -142,10 +142,11 @@ function noteSkillManage({ event, fromActiveSource, payload }: GatewayEventConte
   }
 }
 
-function reportActiveTool({ deps, event, sessionId, isActiveEvent, payload }: GatewayEventContext) {
+// isActiveEvent tracks only the primary pane. reportVisibleTool checks the focused tab.
+function reportActiveTool({ deps, event, sessionId, payload }: GatewayEventContext) {
   const { sessionInterrupted } = deps
   const turn = event.admission_id == null ? payload?.turn_id : executionAdmission(event)
-  if (isActiveEvent && sessionId && event.session_id === sessionId && !event.replayed && turn && payload &&
+  if (sessionId && event.session_id === sessionId && !event.replayed && turn && payload &&
       (event.type === 'tool.start' || event.type === 'tool.complete')) {
     const call = payload.tool_id || payload.tool_call_id || payload.id
     if (call && !sessionInterrupted(sessionId)) {

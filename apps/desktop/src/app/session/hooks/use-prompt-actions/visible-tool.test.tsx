@@ -1,7 +1,11 @@
 import { cleanup } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 
+import { group } from '@/components/pane-shell/tree/model'
+import { $activeTreeGroup, $layoutTree } from '@/components/pane-shell/tree/store'
+import { rememberDesktopTurn } from '@/lib/visible-tool'
 import { $activeSessionId } from '@/store/session'
+import { $sessionTiles } from '@/store/session-states'
 
 import { handleToolEvent } from '../use-message-stream/gateway-event/tools'
 import type { GatewayEventContext } from '../use-message-stream/gateway-event/types'
@@ -46,5 +50,47 @@ it('matches a live folder connection to its inline submit receipt, excluding rep
     $activeSessionId.set(previous)
     vi.unstubAllGlobals()
     cleanup()
+  }
+})
+
+it('follows the selected chat tab and revokes it when the primary chat returns', () => {
+  const report = vi.fn()
+  const previous = $activeSessionId.get()
+  const tiles = $sessionTiles.get()
+  const tree = $layoutTree.get()
+  const focused = $activeTreeGroup.get()
+  vi.stubGlobal('hermesDesktop', { reportVisibleTool: report })
+  try {
+    $activeSessionId.set('primary')
+    $sessionTiles.set([{ storedSessionId: 'second', runtimeId: 'tile' }])
+    const tabs = ['workspace', 'session-tile:second']
+    $layoutTree.set(group(tabs, { id: 'chats', active: 'session-tile:second' }))
+    $activeTreeGroup.set('chats')
+    const operation = { action: 'connect_local', folder: '桌面/材料包' }
+    const start = (sessionId: string, turn: string, call: string) => handleToolEvent({
+      deps: { sessionInterrupted: () => false, flushQueuedDeltas: vi.fn(), upsertToolCall: vi.fn() },
+      event: { type: 'tool.start', session_id: sessionId },
+      sessionId,
+      isActiveEvent: sessionId === 'primary',
+      payload: {
+        turn_id: turn, tool_id: call, name: 'tool_call',
+        args: { name: 'mcp__mesoInsights__wenjing_operate', arguments: operation }
+      }
+    } as unknown as GatewayEventContext)
+    rememberDesktopTurn('primary', 'p')
+    rememberDesktopTurn('tile', 't')
+    start('primary', 'p', 'hidden')
+    start('tile', 't', 'connect')
+    $layoutTree.set(group(tabs, { id: 'chats', active: 'workspace' }))
+    expect(report.mock.calls).toEqual([
+      [{ session: 'tile', turn: 't', call: 'connect', operation }],
+      [{ session: 'tile', turn: 't', call: 'connect' }]
+    ])
+  } finally {
+    $layoutTree.set(tree)
+    $activeTreeGroup.set(focused)
+    $sessionTiles.set(tiles)
+    $activeSessionId.set(previous)
+    vi.unstubAllGlobals()
   }
 })

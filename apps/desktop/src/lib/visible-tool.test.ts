@@ -28,3 +28,23 @@ it('only forwards a locally admitted foreground action and revokes it on session
     vi.unstubAllGlobals()
   }
 })
+
+it('keeps the folder identity when a local tool sends path instead of folder', () => {
+  const report = vi.fn()
+  const previous = $activeSessionId.get()
+  vi.stubGlobal('hermesDesktop', { reportVisibleTool: report })
+  try {
+    $activeSessionId.set('one')
+    rememberDesktopTurn('one', 'sync')
+    const path = '/Users/example/Desktop/材料包'
+    reportVisibleTool('one', 'sync', 'connect', {
+      toolName: 'mcp__mesoInsights__wenjing_operate',
+      args: { action: 'connect_and_sync', path }
+    })
+    expect(report.mock.calls[0][0].operation).toEqual({ action: 'connect_and_sync', folder: path })
+  } finally {
+    reportVisibleTool('one', 'sync', 'connect')
+    $activeSessionId.set(previous)
+    vi.unstubAllGlobals()
+  }
+})
