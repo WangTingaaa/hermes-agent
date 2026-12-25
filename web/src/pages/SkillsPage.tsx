@@ -67,6 +67,7 @@ import { usePageHeader } from "@/contexts/usePageHeader";
 import { PluginSlot } from "@/plugins";
 import { errorMessage } from "@/lib/api-error";
 import { installedHubEntry } from "@/lib/skill-hub-installed";
+import { localizeHubSkill, localizeHubSkillDetail } from "@/lib/skill-hub-localization";
 
 /* ------------------------------------------------------------------ */
 /*  Types & helpers                                                    */

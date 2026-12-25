@@ -475,7 +475,7 @@ export function rebindPaneToResumedRuntime({
 
 /** The prompt submit pipeline, extracted from usePromptActions. */
 /** Canonical admission receipt; `user_row_id` binds the optimistic bubble to its durable row. */
-type SubmitReceipt = Pick<PromptSubmitResult, 'forwarded' | 'user_row_id'> & {
+type SubmitReceipt = Pick<PromptSubmitResult, 'forwarded' | 'user_row_id' | 'turn_id'> & {
   admission_id?: string
   submission_id?: string
   session_id?: string
@@ -574,10 +574,20 @@ function rememberAdmittedDesktopTurn(
   options: SubmitTextOptions | undefined,
   result: SubmitReceipt,
   receiptSessionId: string,
-  submissionId: string
+  submissionId: string,
+  legacy: boolean
 ) {
-  if (!options?.goalResume && options?.displayKind !== 'hidden' && !options?.surface &&
-      (result.status === 'queued' || result.status === 'started')) {
+  if (options?.goalResume || options?.displayKind === 'hidden' || options?.surface) {
+    return
+  }
+  if (legacy) {
+    // An inline prompt has no canonical admission. Only its server-issued cursor ties tools to this send.
+    if (result?.status === 'streaming' && result.turn_id) {
+      rememberDesktopTurn(receiptSessionId, result.turn_id)
+    }
+    return
+  }
+  if (result.status === 'queued' || result.status === 'started') {
     rememberDesktopTurn(receiptSessionId, result.admission_id ?? submissionId)
   }
 }
@@ -1607,8 +1617,8 @@ export function useSubmitPrompt(deps: SubmitPromptDeps) {
               return false
             }
 
+            rememberAdmittedDesktopTurn(options, result, receiptSessionId, submissionId, legacyAccepted)
             if ((result?.submission_id ?? result?.admission_id) === submissionId) {
-              rememberAdmittedDesktopTurn(options, result, receiptSessionId, submissionId)
               trackPendingSubmission(targetStoredSessionId ?? liveSessionId, {
                 id: submissionId,
                 text,

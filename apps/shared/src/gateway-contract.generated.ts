@@ -3166,6 +3166,7 @@ export interface VoiceAside {
 /** ``status`` is absent only on the typed-stop-phrase reply (``voice_stopped``). After a truncation the survivor row ids let the client rebind its cached ``rowId``s (``None`` map entries: drop the cached id). ``turn_isolation`` marks a compute-host dispatch. */
 export interface PromptSubmitResult {
   status?: PromptSubmitStatus | null
+  turn_id?: string | null
   voice_stopped?: boolean | null
   user_row_id?: number | null
   survivor_user_row_ids?: (number | null)[] | null
@@ -6709,6 +6710,7 @@ export interface MessageInterimPayload {
 }
 /** ``prompt_turn._complete_turn_payload`` / ``session_auto_continue._emit_terminal_turn_error`` / ``agent_callbacks._mirror_subagent_to_child`` (child watch mirror: ``text``, plus ``status`` for a completed child) / ``compute_host_bridge`` (``text`` + ``status``). */
 export interface MessageCompletePayload {
+  turn_id?: string | null
   text?: string | unknown
   usage?: Usage | null
   status?: TurnStatus | null
@@ -6813,6 +6815,7 @@ export interface AgentPrintPayload {
 }
 /** ``tool_progress._on_tool_start`` (+ ``agent_callbacks._mirror_subagent_to_child`` rows with ``preview`` and empty ``args``). ``todos``/``revision`` are NOT set by the emitter; kept optional because tool.start rows may pass through connector redaction unchanged. */
 export interface ToolStartPayload {
+  turn_id?: string | null
   tool_id: string
   name: string
   context?: string | null
@@ -6823,6 +6826,7 @@ export interface ToolStartPayload {
 }
 /** ``tool_progress._on_tool_complete``; ``todos``/``revision`` merged in for the todo tools. */
 export interface ToolCompletePayload {
+  turn_id?: string | null
   tool_id: string
   name: string
   args?: Record<string, unknown> | null

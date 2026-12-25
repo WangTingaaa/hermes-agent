@@ -64,7 +64,14 @@ def test_submit_ack_binds_the_written_row_even_if_worker_consumes_staging(monkey
         def start(self):
             self.target()
 
-    monkeypatch.setattr(server.threading, "Thread", InlineThread)
+    # Only prompt workers run inline. SQLite background workers need a separate thread.
+    real_thread = server.threading.Thread
+
+    def prompt_thread(*args, **kwargs):
+        factory = InlineThread if str(kwargs.get("name")).startswith(("prompt-submit-", "prompt-turn-")) else real_thread
+        return factory(*args, **kwargs)
+
+    monkeypatch.setattr(server.threading, "Thread", prompt_thread)
     monkeypatch.setattr(server, "_start_agent_build", lambda *args: None)
     monkeypatch.setattr(server, "_restart_completed_failed_agent_build", lambda *args: False)
     monkeypatch.setattr(server, "_run_after_agent_ready", lambda *args: session.pop("_submit_user_row", None))

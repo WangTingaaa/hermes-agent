@@ -72,4 +72,7 @@ def stamp_reply_frame(segments: TurnSegments | None, event: str, payload: dict |
 
 def stamp_session_frame(session: dict | None, event: str, payload: dict | None) -> dict | None:
     """:func:`stamp_reply_frame` with the cursor of the prompt turn ``session`` is running, if any."""
-    return stamp_reply_frame((session or {}).get(SESSION_KEY), event, payload)
+    segments = (session or {}).get(SESSION_KEY)
+    if segments is not None and event in {"tool.start", "tool.complete", "message.complete"}:
+        return {**(payload or {}), **segments.start()}
+    return stamp_reply_frame(segments, event, payload)

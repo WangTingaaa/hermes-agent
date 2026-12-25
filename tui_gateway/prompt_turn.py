@@ -1311,7 +1311,7 @@ def _reopen_routed_session_row(persistence, sid: str, session: dict) -> None:
 def _run_prompt_submit(
     rid, sid: str, session: dict, text: Any, *, display_kind: str | None = None,
     display_metadata: dict | None = None, image_paths: list[str] | None = None,
-    queued_prompt_generation: int | None = None,
+    queued_prompt_generation: int | None = None, segments=None,
     terminal_callback: Callable[[dict[str, Any]], None] | None = None,
     turn_author: dict | None = None, report_ownership_refusal: bool = True, goal_reply: Any = None) -> bool:
     # Every dispatch binds the session's own row (session_key, real source) before the turn writes:
@@ -1352,7 +1352,7 @@ def _run_prompt_submit(
     # The turn's wire identity: _emit stamps its message.* frames from it (stream_segments.py), so the
     # frames are the same here and in a compute-host child; dropped in run_body's finally.
     from tui_gateway.stream_segments import SESSION_KEY, TurnSegments  # bound functions run in server's globals
-    session[SESSION_KEY] = segments = TurnSegments()
+    session[SESSION_KEY] = segments = segments or TurnSegments()
     if not muted:
         _emit("message.start", sid)
 

@@ -1,9 +1,10 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { DEFAULT_LOCALE, TRANSLATIONS } from '@/i18n'
+import * as preview from '@/store/preview'
 
-import { MarkdownTextContent } from './markdown-text'
+import { MarkdownTextContent, MessageTextContent } from './markdown-text'
 
 // Regression for #82140: a plain filesystem href in assistant markdown
 // (`[report](/home/user/report.md)`) rendered as a bare dead anchor —
@@ -16,6 +17,42 @@ import { MarkdownTextContent } from './markdown-text'
 // player instead.
 describe('MarkdownLink filesystem hrefs', () => {
   afterEach(cleanup)
+
+  it('opens the exact generated path on click without probing it during render', async () => {
+    const target = '/Users/tina/老虎保护行动清单.md'
+    const previous = window.hermesDesktop
+    const open = vi.spyOn(preview, 'openPreview').mockImplementation(() => undefined)
+    const normalizePreviewTarget = vi.fn(async (path: string) => ({
+      kind: 'file',
+      label: path,
+      path,
+      previewKind: 'text',
+      source: path,
+      url: 'file://' + path
+    }))
+    window.hermesDesktop = { normalizePreviewTarget } as never
+    try {
+      render(<MarkdownTextContent isRunning={false} text={'已生成 `' + target + '`。'} />)
+      const path = await screen.findByRole('button', { name: target })
+      expect(normalizePreviewTarget).not.toHaveBeenCalled()
+      fireEvent.click(path)
+      await waitFor(() => expect(open).toHaveBeenCalledWith(expect.objectContaining({ path: target })))
+    } finally {
+      open.mockRestore()
+      window.hermesDesktop = previous
+    }
+  })
+
+  it('keeps commands, network shares, link labels and fenced examples inert', () => {
+    const text = '`cat /tmp/a.md` `//host/share/a.md` [`/tmp/a.md`](#here)\n\n```text\n/tmp/a.md\n```'
+    render(<MarkdownTextContent isRunning={false} text={text} />)
+    expect(screen.queryByRole('button', { name: /a\.md/ })).toBeNull()
+  })
+
+  it('keeps file paths inert in foreign history', async () => {
+    render(<MessageTextContent previewOnly text={'已生成 `/tmp/报告.md`。'} />)
+    expect((await screen.findByText('/tmp/报告.md')).closest('button, a')).toBeNull()
+  })
 
   it('routes an absolute file path link through the preview attachment', async () => {
     render(<MarkdownTextContent isRunning={false} text="Wrote it: [report](/home/user/report.md)" />)

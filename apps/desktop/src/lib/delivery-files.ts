@@ -1,9 +1,43 @@
+import { previewMarkdownHref } from '@/lib/preview-targets'
+import type { MdastNode } from '@/lib/remark-soft-breaks'
+
 // Some answers give a single output folder followed by backticked basenames.
 // Only join adjacent delivery bullets. Ordinary inline code stays literal.
 const DELIVERY_HEADING = /交付文件|输出目录|交付目录|生成文件|deliverables|output (?:files|directory|folder)/i
 const DELIVERY_FOLDER = /`((?:\/(?![\\/])|~\/|[a-z]:[\\/])[^\n`<>|?*:\p{Cc}]*)`/iu
-const DELIVERY_ITEM =
-  /^( {0,3}(?:[-*+]|\d+[.)]) +)`([\p{L}\p{N}_][\p{L}\p{N}_.() -]*\.(?:mp4|webm|mov|html?|pdf|png|jpe?g|webp|gif|json|srt|txt|md|csv|docx|xlsx|pptx))`/iu
+const DELIVERY_ITEM = /^( {0,3}(?:[-*+]|\d+[.)]) +)`([^`]+)`/
+const DELIVERY_NAME =
+  /^[\p{L}\p{N}_][\p{L}\p{N}_.() -]*\.(?:mp4|webm|mov|html?|pdf|png|jpe?g|webp|gif|json|srt|txt|md|csv|docx|xlsx|pptx)$/iu
+const LOCAL_PATH = /^(?:\/(?![\\/])|~\/|[a-z]:[\\/])[^<>|?*:\p{Cc}`]+$/iu
+
+// Parse after Markdown so examples in fences and authored link labels stay untouched.
+export function remarkDeliveryPaths() {
+  function visit(node: MdastNode) {
+    if (!node.children || node.type === 'link' || node.type === 'linkReference') {
+      return
+    }
+
+    node.children.forEach((child, index, children) => {
+      if (child.type !== 'inlineCode') {
+        visit(child)
+        return
+      }
+
+      const path = child.value
+      if (!path || !LOCAL_PATH.test(path)) {
+        return
+      }
+
+      const parts = path.split(/[\\/]/)
+      if (!parts.includes('..') && DELIVERY_NAME.test(parts.at(-1) || '')) {
+        const link = { type: 'link', url: previewMarkdownHref(path), children: [child] }
+        children[index] = link
+      }
+    })
+  }
+
+  return visit
+}
 
 function folderPath(line: string) {
   const path = DELIVERY_FOLDER.exec(line)?.[1]
@@ -60,7 +94,7 @@ export function mapDeliveryFiles(text: string, render: (name: string, target: st
           return line
         }
         const item = folder && DELIVERY_ITEM.exec(line)
-        if (item) {
+        if (item && DELIVERY_NAME.test(item[2])) {
           const [match, bullet, name] = item
           const target = folder + name
           return bullet + render(name, target) + line.slice(match.length)
@@ -74,7 +108,7 @@ export function mapDeliveryFiles(text: string, render: (name: string, target: st
           const match = DELIVERY_FOLDER.exec(line)
           const path = match?.[1]
           const name = path?.split(/[\\/]/).pop()
-          if (path && match && name && !path.split(/[\\/]/).includes('..') && DELIVERY_ITEM.test('- `' + name + '`')) {
+          if (path && match && name && !path.split(/[\\/]/).includes('..') && DELIVERY_NAME.test(name)) {
             return line.replace(match[0], () => render(name, path))
           }
         }

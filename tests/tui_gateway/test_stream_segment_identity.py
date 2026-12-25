@@ -21,11 +21,18 @@ class _ImmediateThread:
         self._target()
 
 
-def _submit_turns(monkeypatch, run_conversation, turns):
+def _submit_turns(monkeypatch, run_conversation, turns, receipts=None):
     """Client frames (``write_json``) of ``turns`` in-process prompt.submit turns, and the session."""
     frames = []
     monkeypatch.setattr(srv, "write_json", lambda obj: frames.append(obj["params"]) or True)
-    monkeypatch.setattr(srv.threading, "Thread", _ImmediateThread)
+    # Only prompt workers run inline. SQLite background workers need a separate thread.
+    real_thread = srv.threading.Thread
+
+    def prompt_thread(*args, **kwargs):
+        factory = _ImmediateThread if str(kwargs.get("name")).startswith(("prompt-submit-", "prompt-turn-")) else real_thread
+        return factory(*args, **kwargs)
+
+    monkeypatch.setattr(srv.threading, "Thread", prompt_thread)
     monkeypatch.setattr(srv, "_load_cfg", lambda: {"dashboard": {"turn_isolation": False}})
     monkeypatch.setattr(srv, "_load_interim_assistant_messages", lambda: True)
     monkeypatch.setattr(srv, "_ensure_session_db_row", lambda _session: None)
@@ -52,6 +59,8 @@ def _submit_turns(monkeypatch, run_conversation, turns):
             response = srv.handle_request(
                 {"id": f"turn-{n}", "method": "prompt.submit", "params": {"session_id": "sid", "text": "ping"}})
             assert response["result"]["status"] == "streaming"
+            if receipts is not None:
+                receipts.append(response["result"])
     finally:
         srv._sessions.pop("sid", None)
     return [(f["type"], f.get("payload") or {}) for f in frames if f.get("session_id") == "sid"], session
@@ -78,3 +87,19 @@ def test_deltas_and_seals_carry_turn_segment_and_utf16_offset(monkeypatch):
     assert len(first) == len(second) == 1 and None not in first | second and first != second
     # A finished turn leaves no cursor behind, so a later non-turn emitter's frame stays unstamped.
     assert srv.stream_segments.SESSION_KEY not in session
+
+
+def test_streaming_receipt_identifies_only_its_own_tool_frames(monkeypatch):
+    def run_conversation(agent, prompt, **kwargs):
+        args = {"action": "connect_local", "folder": "桌面/材料包"}
+        srv._on_tool_start("sid", "call", "tool", args)
+        srv._on_tool_complete("sid", "call", "tool", args, "ok")
+        return {"final_response": "Done.", "messages": [
+            {"role": "user", "content": prompt}, {"role": "assistant", "content": "Done."}]}
+
+    receipts = []
+    frames, _ = _submit_turns(monkeypatch, run_conversation, turns=2, receipts=receipts)
+    ids = [receipt.get("turn_id") for receipt in receipts]
+    assert all(ids) and ids[0] != ids[1]
+    for event in ("message.start", "tool.start", "tool.complete", "message.complete"):
+        assert [p.get("turn_id") for e, p in frames if e == event] == ids

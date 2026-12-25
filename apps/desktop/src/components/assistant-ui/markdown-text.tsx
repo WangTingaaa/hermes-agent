@@ -36,6 +36,7 @@ import { useMediaImage } from '@/hooks/use-media-image'
 import { useI18n } from '@/i18n'
 import { detectArtifact } from '@/lib/artifact-detect'
 import { renderMediaTags } from '@/lib/chat-messages/parts'
+import { remarkDeliveryPaths } from '@/lib/delivery-files'
 import { ExternalLink, normalizeExternalUrl, PrettyLink } from '@/lib/external-link'
 import { handleExternalAnchorAuxClick, handleExternalAnchorClick } from '@/lib/external-open'
 import { parseGithubPrUrl } from '@/lib/github-pr-links'
@@ -93,6 +94,7 @@ const PLUGINS = { math: mathPlugin }
 const REMARK_PLUGINS = [
   ...Object.values(defaultRemarkPlugins),
   remarkTranscriptDirectives,
+  remarkDeliveryPaths,
   remarkSoftBreaks,
   remarkWrittenListNumbers
 ]
@@ -276,7 +278,12 @@ function renderInternalMarkdownLink(href: string | undefined, children: ReactNod
   const previewTarget = previewTargetFromMarkdownHref(href)
 
   if (previewTarget) {
-    return <PreviewAttachment target={previewTarget} />
+    return (
+      <PreviewAttachment
+        inline={isValidElement(children) && childrenToText(children) === previewTarget}
+        target={previewTarget}
+      />
+    )
   }
 
   const sessionRef = sessionRefFromMarkdownHref(href)

@@ -315,6 +315,7 @@ class MessageCompletePayload(Payload):
     ``agent_callbacks._mirror_subagent_to_child`` (child watch mirror: ``text``, plus ``status`` for a completed child) /
     ``compute_host_bridge`` (``text`` + ``status``)."""
 
+    turn_id: str | None = None
     text: str | JsonValue = ""
     usage: Usage | None = None
     status: TurnStatus | None = None
@@ -456,6 +457,7 @@ class ToolStartPayload(Payload):
     ``preview`` and empty ``args``). ``todos``/``revision`` are NOT set by the emitter; kept optional
     because tool.start rows may pass through connector redaction unchanged."""
 
+    turn_id: str | None = None
     tool_id: str
     name: str
     context: str | None = None
@@ -471,6 +473,7 @@ event("tool.start", ToolStartPayload, doc="A tool call began (stable id + full a
 class ToolCompletePayload(Payload):
     """``tool_progress._on_tool_complete``; ``todos``/``revision`` merged in for the todo tools."""
 
+    turn_id: str | None = None
     tool_id: str
     name: str
     args: dict[str, JsonValue] | None = None  # mirrored child rows / room relays omit it

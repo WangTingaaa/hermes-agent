@@ -53,7 +53,7 @@ async function classifyLocalTarget(rawTarget: string, cwd?: string | null): Prom
   return null
 }
 
-export function PreviewAttachment({ target }: { target: string }) {
+export function PreviewAttachment({ inline = false, target }: { inline?: boolean; target: string }) {
   const { t } = useI18n()
   // This link lives in one session's transcript; resolve it against THAT
   // session's cwd, not the primary chat's.
@@ -96,6 +96,10 @@ export function PreviewAttachment({ target }: { target: string }) {
   // Classify the target against the local filesystem so the card offers the
   // native action instead of a Download this machine already has (#101683).
   useEffect(() => {
+    if (inline) {
+      return
+    }
+
     let current = true
     setLocalTarget(null)
 
@@ -108,7 +112,7 @@ export function PreviewAttachment({ target }: { target: string }) {
     return () => {
       current = false
     }
-  }, [cwd, target])
+  }, [cwd, inline, target])
 
   async function openInFileManager(path: string, directory: boolean) {
     if (opening) {
@@ -239,6 +243,22 @@ export function PreviewAttachment({ target }: { target: string }) {
         setDownloading(false)
       }
     }
+  }
+
+  if (inline) {
+    return (
+      <button
+        className="cursor-pointer text-left text-primary underline underline-offset-2 disabled:opacity-50"
+        disabled={opening}
+        onClick={() => void togglePreview()}
+        title={opening ? t.preview.opening : isActive ? t.preview.hide : t.preview.openPreview}
+        type="button"
+      >
+        <code className="wrap-anywhere text-inherit" dir="ltr">
+          {target}
+        </code>
+      </button>
+    )
   }
 
   // A local directory is not previewable: one native folder action — no
