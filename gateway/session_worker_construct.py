@@ -162,6 +162,9 @@ def route_runtime(policy, frozen, model, key, *, fallback=True):
     )
     from hermes_cli.runtime_provider_custom import _resolve_named_custom_runtime
     provider = (frozen.get('model') or {}).get('provider')
+    from agent.model_memo import UNAVAILABLE, reserved
+    if reserved(provider):
+        raise ValueError(UNAVAILABLE)  # a standalone worker has no Wenjing launch capability
     launch_url = json.loads(policy.request_json).get('base_url')
     if launch_url:
         # The creation request is immutable identity, not the current selection: once a canonical

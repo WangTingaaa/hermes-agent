@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { runInTerminal, terminalReaches } from '@/app/right-sidebar/terminal/run-in-terminal'
+import { MiraPlatforms } from '@/components/mira-platforms'
 import {
   FEATURED_ID,
   FeaturedProviderRow,
@@ -1087,8 +1088,8 @@ export function ProvidersSettings({
   const showApiKeys = view === 'keys' || (!hasOauth && !OWN_PANE_VIEW[view])
 
   const keyGroups = buildProviderKeyGroups(vars)
-  const viewTabs =
-    redesign && showViewSwitcher ? (
+  const viewTabs = <>
+    {redesign && showViewSwitcher ? (
       <SettingsSubviewTabs
         label={t.settings.nav.providers}
         onChange={onViewChange}
@@ -1100,7 +1101,9 @@ export function ProvidersSettings({
         ]}
         value={view}
       />
-    ) : null
+    ) : null}
+    {!OWN_PANE_VIEW[view] && <MiraPlatforms {...settingsMachine} />}
+  </>
 
   if (showApiKeys && redesign) {
     return (

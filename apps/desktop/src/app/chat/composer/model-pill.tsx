@@ -15,6 +15,7 @@ import { HOVERABLE_TIP_DELAY_MS, Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
 import { contextBudgetLabel, contextPickBase } from '@/lib/context-variant'
 import { ChevronDown } from '@/lib/icons'
+import { isMiraPlatform } from '@/lib/mira-platforms'
 import { formatModelPillLabel, providerDisplayName } from '@/lib/model-status-label'
 import { cn } from '@/lib/utils'
 import { $currentModelSource, setModelPickerOpen } from '@/store/session'
@@ -39,6 +40,17 @@ const PILL = cn(
   'h-(--composer-control-size) min-w-0 shrink gap-1 rounded-md px-2 text-xs font-normal',
   'text-(--ui-text-tertiary) hover:bg-(--chrome-action-hover) hover:text-foreground'
 )
+
+function modelProviderLabel(model: ChatBarState['model'], currentProvider: null | string | undefined, currentModel: string) {
+  // Only use a name from the current session's exact pair. Keep it out of
+  // model-id parsing so context variants and provider casing still work.
+  const accountModel = isMiraPlatform(currentProvider)
+  const alias = accountModel
+    ? model.quickModels?.find(row => row.provider === currentProvider && row.model === currentModel)?.providerName
+    : undefined
+  const providerLabel = alias && alias !== currentProvider ? alias : providerDisplayName(currentProvider || '')
+  return { providerLabel, platformLabel: accountModel ? providerLabel : undefined }
+}
 
 /**
  * Composer model selector — the relocated status-bar pill. Reuses the live
@@ -155,6 +167,7 @@ export function ModelPill({
   // (`data-caret-hidden`), never dropped from the DOM, so a narrow lane that folds Effort into
   // `…` can show it again.
   const hideCaret = portal && !compact && Boolean(model.reasoningMenuContent) && model.supportsReasoning !== false
+  const { providerLabel, platformLabel } = modelProviderLabel(model, currentProvider, currentModel)
   const label = (
     <ModelPillLabel
       compact={compact}
@@ -164,6 +177,7 @@ export function ModelPill({
       pillLabel={pillLabel}
       pinnedLabel={copy.modelPinned}
       pinnedOverride={pinnedOverride}
+      platformLabel={platformLabel}
       runtimeId={runtimeId}
       serviceTier={serviceTier}
     />
@@ -178,9 +192,7 @@ export function ModelPill({
       )
     : PILL
 
-  const baseTitle = currentProvider
-    ? copy.modelTitle(providerDisplayName(currentProvider), currentModel || copy.modelNone)
-    : copy.switchModel
+  const baseTitle = currentProvider ? copy.modelTitle(providerLabel, currentModel || copy.modelNone) : copy.switchModel
 
   const title = pinnedOverride ? `${baseTitle} — ${copy.modelPinned}` : baseTitle
 
@@ -279,6 +291,7 @@ function ModelPillLabel({
   pillLabel,
   pinnedLabel,
   pinnedOverride,
+  platformLabel,
   runtimeId,
   serviceTier
 }: {
@@ -289,6 +302,7 @@ function ModelPillLabel({
   pillLabel: null | string | undefined
   pinnedLabel: string
   pinnedOverride: boolean
+  platformLabel?: string
   runtimeId: null | string
   serviceTier: string
 }) {
@@ -311,6 +325,7 @@ function ModelPillLabel({
               supportsFast: model.supportsFast,
               supportsUltrafast: model.supportsUltrafast
             })}
+          {platformLabel && ` · ${platformLabel}`}
         </span>
       ) : (
         <GlyphSpinner className="opacity-50" spinner="braille" />

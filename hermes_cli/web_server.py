@@ -1550,6 +1550,11 @@ def _start_server_runtime(
     restore_user_proxy_env()  # a backend an update replayed keeps the user's proxy env, not the update's
     _apply_ssh_session_token(ssh_session_token or "")
     _apply_ssh_owner_nonce(ssh_owner_nonce)
+    if headless and isolated and host == "127.0.0.1" and not ssh_session_token:
+        from hermes_cli.web_server_session_relay import desktop_pool_backend
+        if desktop_pool_backend():
+            from agent.model_memo.desktop import bootstrap
+            bootstrap()
 
     # Dashboard-mode starts don't route through main.py's `serve` path, which
     # applies the same RLIMIT_NOFILE floor (policy in resource_limits, #81547).

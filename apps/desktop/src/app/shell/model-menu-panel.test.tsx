@@ -9,6 +9,12 @@ import { $activeSessionId, $currentModel, $currentProvider, setCurrentModelSourc
 
 import { ModelMenuPanel } from './model-menu-panel'
 
+// This suite asserts the English accessible names, independently of the distribution's default.
+vi.mock(import('@/i18n/languages'), async importOriginal => ({
+  ...(await importOriginal()),
+  DEFAULT_LOCALE: 'en' as const
+}))
+
 // Radix calls these on open; jsdom doesn't implement them.
 beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn()

@@ -48,6 +48,9 @@ export const PROVIDER_DISPLAY_NAMES: Readonly<Record<string, string>> = {
 }
 
 export function providerDisplayName(provider: string): string {
+  if (/^modelmemo-[a-f0-9]{32}$/.test(provider)) {
+    return `ModelMemo · ${provider.slice(-6)}`
+  }
   const normalized = provider.trim().toLowerCase()
 
   return PROVIDER_DISPLAY_NAMES[normalized] ?? provider.trim()

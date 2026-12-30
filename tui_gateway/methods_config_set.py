@@ -161,11 +161,51 @@ def _set_model(rid, params, key, value, session):
     """Live/deferred model switch; see _apply_model_switch and _apply_pending_model_switch."""
     if not value:
         return _err(rid, 4002, "model value required")
+    from agent.model_memo import UNAVAILABLE, account_switch
+    from hermes_cli.model_switch import parse_model_switch_args
+    parsed = parse_model_switch_args(str(value))
+    if not session or not account_switch(session, parsed.explicit_provider):
+        if session and session.get("_memo_switching"):
+            return _err(rid, 4009, "A model change is in progress.")
+        return _set_model_response(rid, params, key, value, session, parsed)
+
+    # The deferred builder can already be constructing A while the user
+    # selects B. Updating only model_override would acknowledge B but let A
+    # take the first turn. A concurrent submit must not enter that gap either.
+    if session.get("_compute_host_active") or parsed.is_once or parsed.is_global:
+        return _err(rid, 4002, UNAVAILABLE)
+    with session["history_lock"]:
+        if session.get("_memo_switching"):
+            return _err(rid, 4009, "A model change is in progress.")
+        if session.get("running"):
+            return _stash_pending_model_switch(
+                rid, key, value, session, bool(params.get("confirm_expensive_model")), parsed)
+        session["_memo_switching"] = True
+    try:
+        sid = params["session_id"]
+        ready = session.get("agent_ready")
+        if ready is not None and not ready.is_set():
+            _start_agent_build(sid, session)
+            if not ready.wait(timeout=30.0):
+                return _err(rid, 5032, AGENT_STILL_STARTING)
+        if (_sessions.get(sid) is not session or session.get("agent_ready") is not ready
+                or (session.get("agent") is None and not session.get("agent_error"))):
+            return _err(rid, 5032, UNAVAILABLE)
+        # A completed failed generation can still recover on a new pick
+        # through the existing retry path in _set_model_response.
+        reply = _set_model_response(rid, params, key, value, session, parsed)
+        if "result" in reply and not reply["result"].get("confirm_required"):
+            session.pop("pending_model_switch", None)
+        return reply
+    finally:
+        with session["history_lock"]:
+            session.pop("_memo_switching", None)
+
+
+def _set_model_response(rid, params, key, value, session, parsed_flags):
     confirmed = bool(params.get("confirm_expensive_model", False))
     if session:
-        from hermes_cli.model_switch import parse_model_switch_args
         sid = params.get("session_id", "")
-        parsed_flags = parse_model_switch_args(value)
         # Compute-host sessions ALWAYS defer, busy or idle. Their live agent is in
         # the child process — the direct path below would build a SECOND agent in
         # the server, switch that copy, and leave the child (which handles every
@@ -202,8 +242,7 @@ def _set_model(rid, params, key, value, session):
         # --once keeps its specific 5001; other sessionless model sets 4001 so
         # --global cannot persist profile defaults before session.create (#106397:
         # an older Desktop client sent a fresh-draft pick this way).
-        from hermes_cli.model_switch import parse_model_switch_args
-        if parse_model_switch_args(str(value)).is_once:
+        if parsed_flags.is_once:
             result = _apply_model_switch("", {"agent": None}, value, confirm_expensive_model=confirmed)
         else:
             # One string for every client: the Ink TUI (dashboard /chat, `hermes --tui`) has no

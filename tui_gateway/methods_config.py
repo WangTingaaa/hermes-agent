@@ -420,6 +420,10 @@ def _(rid, params: dict) -> dict:
         from hermes_cli.free_tier_bootstrap import wait_for_record
 
         def probe(profile, scoped):
+            from agent.model_memo.desktop import new_chat_default
+            if new_chat_default():
+                return {"provider_configured": True, "ready": True, "other_providers": True,
+                        "free_tier_route": False, **scoped}
             record = None if profile else wait_for_record()
             if record is None:
                 # ``ready`` = this process's boot bootstrap has settled (a named profile has no
@@ -461,6 +465,9 @@ def _(rid, params: dict) -> dict:
         requested = str(params.get("provider") or "").strip() or None
 
         def probe(profile, scoped):
+            from agent.model_memo.desktop import new_chat_default
+            if not requested and (selected := new_chat_default()):
+                return {"ok": True, "source": "model-memo", "free_tier_route": False, **selected, **scoped}
             startup_model, startup_provider = _resolve_startup_runtime()
             if requested:
                 model, runtime = startup_model, resolve_runtime_provider(

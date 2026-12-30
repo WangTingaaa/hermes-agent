@@ -18,6 +18,7 @@ import type { UserDeviceBridge } from '../electron/user-device/bridge-types'
 import type { WindowSizeMode } from '../electron/window-size-types'
 
 import type { DesktopPreviewApi } from './components/desktop-control/type'
+import type { MiraBridge } from './lib/mira-platforms'
 import type { DesktopSyncReceipt } from './lib/sync-receipt'
 import type { UiPreferencesBridge } from './lib/ui-preferences/sync'
 import type { WakeIndicatorState } from './lib/wake-indicator'
@@ -68,6 +69,7 @@ declare global {
 
   interface Window {
     hermesDesktop: {
+      modelMemo?: MiraBridge
       desktopPreview?: DesktopPreviewApi
       // Resolve a backend connection. Omit `profile` (or pass the primary) for
       // the window's backend; pass a named profile to dial/reuse that profile's

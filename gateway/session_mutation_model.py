@@ -70,7 +70,12 @@ def resolve_model_pick(**kwargs):
     from hermes_cli.model_switch_providers import expired_oauth_pools
     from hermes_cli.providers import normalize_provider, overlay_profile_id
 
+    from agent.model_memo import UNAVAILABLE, reserved
+    if reserved(kwargs.get("explicit_provider")):
+        raise AuthorityRefusal("model_resolution_failed", detail=UNAVAILABLE)
     result = switch_model(**kwargs)
+    if reserved(result.target_provider):
+        raise AuthorityRefusal("model_resolution_failed", detail=UNAVAILABLE)
     slug = result.target_provider or overlay_profile_id(normalize_provider(kwargs['explicit_provider']))
     if slug and (expiry := expired_oauth_pools(slug).get(slug)) and expiry.blocks(
             result.api_key if result.success else ''):

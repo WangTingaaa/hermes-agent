@@ -16,6 +16,7 @@ import hermes_time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from agent.model_memo import reserved
 from hermes_cli.runtime_provider_missing_key import NO_KEY_PLACEHOLDER
 from agent.served_model import install_llm_response_hook
 from hermes_cli.timeouts import get_provider_request_timeout
@@ -1763,15 +1764,14 @@ def _swap_switch_runtime(agent, new_model, new_provider, api_key, base_url, api_
     if hasattr(agent, "_transport_cache"):
         agent._transport_cache.clear()
     reset_route_verdicts(agent)
-    # Reload the credential pool on provider change: a pool with a mismatched provider makes
-    # recover_with_credential_pool short-circuit. Reload failure is non-fatal.
     if old_norm != new_norm or getattr(agent, "_credential_pool", None) is None:
         # A pool bound to the old provider is worse than none: the recovery guard rejects it.
         agent._credential_pool = None
         agent._credential_pool_entry_id = None
         try:
             from agent.custom_entry_pool import load_route_pool
-            agent._credential_pool = load_route_pool(new_provider, agent.base_url)
+            if not reserved(new_provider):
+                agent._credential_pool = load_route_pool(new_provider, agent.base_url)
         except Exception as _pool_exc:
             logger.warning(
                 "switch_model: credential pool reload failed for %s (%s); "

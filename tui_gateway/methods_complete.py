@@ -352,11 +352,13 @@ def _(rid, params: dict) -> dict:
         ctx = session_picker_context(None, session_requested=True, fallback_model=_resolve_model())
     else:
         ctx = _model_picker_context(agent)
-    return _ok(rid, build_model_options_payload(
+    from agent.model_memo.desktop import merge_options
+    payload = build_model_options_payload(
         ctx,
         explicit_only=bool(params.get("explicit_only")),
         picker_usage=params.get("picker_usage") is True,
-        include_unconfigured=bool(params.get("include_unconfigured")), refresh=bool(params.get("refresh"))))
+        include_unconfigured=bool(params.get("include_unconfigured")), refresh=bool(params.get("refresh")))
+    return _ok(rid, merge_options(payload, active_session=bool(session)))
 
 
 @method("model.save_key")

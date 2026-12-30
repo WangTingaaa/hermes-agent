@@ -12,14 +12,10 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
+from agent.model_memo import reserved
 from agent.image_eviction_policy import images_all_within_many_image_limit, latched_retire_count, outbound_image_retire_count, outbound_retired_image_ids
 from agent.audio_eviction_policy import AUDIO_PART_TYPES, audio_part_context_tokens, strip_stale_audio_and_video
-from agent.compression_marker import (
-    ELISION_MARKER_MAX_LEN,
-    _elision_marker,
-    elide,
-    elide_middle,
-)
+from agent.compression_marker import ELISION_MARKER_MAX_LEN, _elision_marker, elide, elide_middle
 from agent.anchors import _LEAN_ANCHOR_HEADING, build_anchor_index
 from agent.auxiliary_client import (
     CODEX_STREAM_STALL_MARKER,
@@ -3416,6 +3412,8 @@ Summary generation was unavailable, so this is a best-effort deterministic fallb
         memory_context: str = "", bypass_cooldown: bool = False,
     ) -> Optional[str]:
         """Structured summary of the turns (iterative update when a previous summary exists); None if all attempts fail."""
+        if reserved(getattr(self, "provider", "")):
+            return None  # use local deterministic compression, never an inherited billing route
         prompt_started_at = time.monotonic()
         if self._compression_cancelled():
             raise AuxiliaryExplicitCancellation()

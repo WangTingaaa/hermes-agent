@@ -43,6 +43,7 @@ import { ProfileI18nProvider as I18nProvider } from './i18n/profile-provider'
 import { installClipboardShim } from './lib/clipboard'
 import { listenForCloudSignIn } from './lib/cloud-signin'
 import { installImeEscapeGuard } from './lib/ime'
+import { connectMiraPlatforms } from './lib/mira-platforms'
 import { installPortalBootAttributes } from './lib/portal-boot'
 import { queryClient } from './lib/query-client'
 import { installRendererAnimationPauseState } from './lib/renderer-loop-pause'
@@ -132,6 +133,7 @@ if (winParam === 'overlay') {
   // CSS animations do not inherit Chromium's JS-loop pause policy. Mirror the
   // main window's visibility state to :root so decorative infinite
   // animations stop producing frames when nobody can see them.
+  void connectMiraPlatforms(queryClient)
   installRendererAnimationPauseState()
   startTerminalFontPrewarm()
   scheduleTerminalWorkspacePreload()

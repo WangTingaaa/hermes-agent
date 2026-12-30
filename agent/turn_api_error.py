@@ -87,6 +87,18 @@ def handle_api_error(
     if agent.thinking_callback:
         agent.thinking_callback("")
 
+    from agent.model_memo import UNAVAILABLE, reserved
+    provider = getattr(agent, "provider", "") or ""
+    status_code = getattr(api_error, "status_code", None)
+    if reserved(provider):
+        message = ("Mira model rate limit reached. Try again later."
+                   if status_code == 429 else UNAVAILABLE)
+        return _verdict("return", {
+            "final_response": message, "messages": messages, "api_calls": api_call_count,
+            "completed": False, "failed": True, "error": message,
+            "failure_reason": "model_authorization", "failure_retryable": False,
+        })
+
     _recovered, active_system_prompt = recover_before_classification(
         agent, api_error, messages=messages, api_messages=api_messages, api_kwargs=api_kwargs,
         active_system_prompt=active_system_prompt,
@@ -94,14 +106,13 @@ def handle_api_error(
     if _recovered:
         return _verdict("continue")
 
-    status_code = getattr(api_error, "status_code", None)
     error_context = agent._extract_api_error_context(api_error)
 
     # A Nous 402/403 carries the same x-nous-credits-* headers as a success, and a usage-window plan's
     # "ran out for this model" / "payment paused" state is only visible on the blocking response itself
     # (the stream path captures headers after the stream opens, which a 402 never does). Fail-open.
     # Usage-window responses only: every other account keeps main's behaviour (no capture here).
-    if status_code in (402, 403) and getattr(agent, "provider", "") == "nous":
+    if status_code in (402, 403) and provider == "nous":
         try:
             from agent.credits_tracker import response_is_usage_window
             response = getattr(api_error, "response", None)
@@ -130,7 +141,7 @@ def handle_api_error(
     _compressor = getattr(agent, "context_compressor", None)
     _ctx_len = getattr(_compressor, "context_length", 200000) if _compressor else 200000
     classified = classify_api_error(
-        api_error, provider=getattr(agent, "provider", "") or "",
+        api_error, provider=provider,
         model=getattr(agent, "model", "") or "", approx_tokens=approx_tokens,
         context_length=_ctx_len, num_messages=len(api_messages) if api_messages else 0,
         base_url=str(getattr(agent, "base_url", "") or ""),

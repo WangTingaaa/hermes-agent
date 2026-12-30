@@ -17,6 +17,7 @@ import weakref
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from agent.model_memo import reserved
 from utils import is_truthy_value
 
 logger = logging.getLogger(__name__)
@@ -650,6 +651,8 @@ def delegate_task(
         return tool_error(refusal)
 
     normalized_action = (action or "").strip().lower()
+    if reserved(getattr(parent_agent, "provider", "")) and normalized_action not in {"list", "stop"}:
+        return tool_error("Wenjing chat authorization does not cover delegated agents.")
     if normalized_action == "continue":
         from agent.subagents.continuation import continue_subagent
         return continue_subagent(subagent_id, message, parent_agent, background=is_truthy_value(background, default=False))
