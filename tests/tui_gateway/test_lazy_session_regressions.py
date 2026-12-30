@@ -145,28 +145,34 @@ class TestPendingTitleValueError:
         persistence.runtime.pending_ledger_status.return_value = None  # no ledger holds work
         persistence.sessions.set_title.side_effect = TitleConflict("My Title", "other-session")
         monkeypatch.setattr(server, "_persistence_for", lambda _db: contextlib.nullcontext(persistence))
-        monkeypatch.setattr(server, "_emit", lambda *a, **kw: None)
+        completed = threading.Event()
+
+        def emitted(event, *args, **kwargs):
+            if event == "message.complete":
+                completed.set()
+
+        monkeypatch.setattr(server, "_emit", emitted)
         monkeypatch.setattr(server, "make_stream_renderer", lambda cols: None)
         monkeypatch.setattr(server, "render_message", lambda raw, cols: None)
         monkeypatch.setattr(
             server, "_sync_session_key_after_compress", lambda *a, **kw: None
         )
 
-        class _ImmediateThread:
-            def __init__(self, target=None, daemon=None, **kw):
-                self._target = target
-            def start(self):
-                self._target()
-
+        # Use the real submit and turn workers. Replacing threading.Thread
+        # process-wide deadlocks the macOS SQLite sidecar scanner under its lock.
         server._sessions["sid"] = session
-        monkeypatch.setattr(server.threading, "Thread", _ImmediateThread)
-
         try:
-            server.handle_request({
+            reply = server.handle_request({
                 "id": "1",
                 "method": "prompt.submit",
                 "params": {"session_id": "sid", "text": "hello"},
             })
+
+            assert "error" not in reply, reply
+            assert completed.wait(10)
+            session["_run_thread"].join(timeout=5)
+            assert not session["_run_thread"].is_alive()
+            persistence.sessions.set_title.assert_called()
 
             # pending_title should be cleared on ValueError, not left wedged
             assert session.get("pending_title") is None, (

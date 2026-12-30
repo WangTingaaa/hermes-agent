@@ -1,12 +1,13 @@
 import type { ModelOptionsResult } from '@hermes/shared'
 import { type QueryClient, type QueryKey } from '@tanstack/react-query'
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 import type { ModelSelection } from '@/app/shell/model-menu-panel'
 import { getGlobalModelInfo } from '@/hermes'
 import { useI18n } from '@/i18n'
 import { isBusySessionModelSwitch } from '@/lib/gateway-rpc'
 import { surfaceModelSwitchConfirm } from '@/lib/guarded-model-switch'
+import { $miraCatalogEpoch, $miraPlatformsReady, isMiraPlatform, miraDefault } from '@/lib/mira-platforms'
 import {
   customDefaultSupersedesPick,
   findCatalogProvider,
@@ -85,6 +86,10 @@ interface ModelSwitchResponse {
   model?: string
   provider?: string
   revision?: number
+}
+
+function sessionOnlyProvider(provider: ModelSelection['provider']) {
+  return provider?.toLowerCase() === 'moa' || isMiraPlatform(provider)
 }
 
 function readLiveAuthoritative(liveSessionId: null | string): AuthoritativeModelState | undefined {
@@ -459,7 +464,8 @@ export function useModelControls({
           }
         }
 
-        const result = await getGlobalModelInfo(profile)
+        const shared = $miraPlatformsReady.get() ? await miraDefault(cacheOwnerConnectionId, cacheProfile || profile) : undefined
+        const result = shared ?? await getGlobalModelInfo(profile)
 
         if (
           shouldDiscardModelRefresh({
@@ -491,6 +497,13 @@ export function useModelControls({
     },
     [cacheOwnerConnectionId, cacheProfile, queryClient, requestGateway]
   )
+
+  // A catalog notification must never move an active session or a manual draft.
+  useEffect(() => $miraCatalogEpoch.listen(() => {
+    if ($miraPlatformsReady.get() && !$activeSessionId.get() && getComposerModelSelection().source !== 'manual') {
+      void refreshCurrentModel()
+    }
+  }), [refreshCurrentModel])
 
   // Drop a sticky composer pick so new chats follow Settings → Model again,
   // without making the user re-apply the default they already have (#107410).
@@ -773,7 +786,7 @@ export function useModelControls({
       //    profile default (the cross-session-contamination guard).
       //  - MoA (mixture-of-agents) presets: a transient orchestration choice
       //    that must never become the persisted global gateway default.
-      const isSessionOnlyPreset = (selection.provider || '').toLowerCase() === 'moa'
+      const isSessionOnlyPreset = sessionOnlyProvider(selection.provider)
       const scope = touchesPrimary && !isSessionOnlyPreset ? '' : ' --session'
 
       const requestSwitch = (confirmExpensiveModel = false) => {

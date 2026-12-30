@@ -823,6 +823,8 @@ def _lock_in_submit_turn(
     with _session_turn_admission(session) as admitted:
         if not admitted:
             return _err(rid, 5035, "backend is retiring; reconnect to continue"), fields
+        if session.get("_memo_switching"):
+            return _err(rid, 4009, "Wait for the model change to finish before sending."), fields
         # The ownership check above ran before this lock: the idle reaper (which releases under it) may have
         # freed the lease since, and another surface claimed and extended the transcript. Re-claim here,
         # before the cut and the turn's writes; a refusal (an ActiveSessionRefusal str) writes nothing.

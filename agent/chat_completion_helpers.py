@@ -1,10 +1,5 @@
-"""API-call helpers extracted from :class:`AIAgent`: non-streaming and streaming
-request drivers, request kwargs builder, assistant-message materializer,
-provider-fallback activator, max-iterations handler, per-turn resource cleanup.
-
-Each function takes the parent ``AIAgent`` as ``agent``; AIAgent keeps thin
-forwarders. Symbols tests patch on ``run_agent`` (``cleanup_vm`` /
-``cleanup_browser``) are resolved through :func:`_ra` at call time.
+"""AIAgent request drivers, fallback, response assembly and turn cleanup.
+Resolve patched run_agent symbols through _ra at call time.
 """
 
 from __future__ import annotations
@@ -26,6 +21,7 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Any, Callable, Dict, Optional
 
+from agent.model_memo import reserved
 from hermes_cli.timeouts import get_provider_default_stale_timeout, get_provider_request_timeout, get_provider_stale_timeout, get_stream_read_timeout
 from hermes_constants import PARTIAL_STREAM_STUB_ID, FINISH_REASON_LENGTH
 from agent.error_classifier import (
@@ -1988,7 +1984,7 @@ def try_activate_fallback(agent, reason: FailoverReason | None = None, reset_at=
         _arm_rate_limit_cooldown, _fallback_chain_exhausted, switch_deferred_by_reset,
     )
     from agent.fallback_notice import announce_fallback_switch, fallback_trigger_text
-    if switch_deferred_by_reset(agent, reason, reset_at):
+    if reserved(getattr(agent, "provider", "")) or switch_deferred_by_reset(agent, reason, reset_at):
         return False
     cooldown_seconds = _arm_rate_limit_cooldown(agent, reason, reset_at=reset_at)
     while True:
@@ -3497,6 +3493,10 @@ class _StreamingCall(StreamingWaitMonitor):
         if self._request_cancelled["value"]:
             logger.debug("Streaming worker caught %s after request cancellation — exiting without retry.", type(e).__name__)
             return False
+        if reserved(getattr(self.agent, "provider", "")):
+            # A paid request may already have reached its owner. Never replay it.
+            self.result["error"] = e
+            return False
         e = self._as_lifetime_error(e)  # a cap kill: transient, and its copy names the setting
         _is_timeout = isinstance(e, (_httpx.ReadTimeout, _httpx.ConnectTimeout, _httpx.PoolTimeout, StreamLifetimeExceeded))
         # ReadError: abort/reset mid-body (stale-kill shutdown under a parked reader, ECONNRESET) — retry loop owns it.
@@ -3823,7 +3823,7 @@ class _StreamingCall(StreamingWaitMonitor):
             error, response = self._abandon_error, None
             self._forget_invisible_deltas(error)  # nothing visible: retry, not a stub
         if error is not None:
-            if self.deltas_were_sent["yes"]:
+            if self.deltas_were_sent["yes"] and not reserved(getattr(self.agent, "provider", "")):
                 return self._partial_stream_stub(error)
             raise error
         if response is not None:

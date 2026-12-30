@@ -1,7 +1,7 @@
 ---
 name: meso-insights
-description: "文镜文件、阅读、知识库、Wiki、组织与归档，只连接用 connect_local，连接并同步用 connect_and_sync。"
-version: 1.1.1
+description: "文镜文件、阅读、知识库、Wiki、组织与模型，连接 connect_local，同步 connect_and_sync."
+version: 1.1.2
 author: Tina
 license: MIT
 platforms: [linux, macos, windows]
@@ -25,7 +25,7 @@ metadata:
 
 ## When to Use
 
-用户要求创建或查询文镜知识库、添加知识库文件、管理个人云端文件夹、查看本地连接、导入或读取文档，或管理知识卡片时使用。
+用户要求创建或查询文镜知识库、添加知识库文件、管理个人云端文件夹、查看本地连接、导入或读取文档，管理知识卡片或查看模型平台设置时使用。
 
 已启用文镜默认归档的宿主在交付本轮新生成的文件时也使用本 Skill，即使用户只说“生成一份 HTML 报告”。
 
@@ -76,6 +76,13 @@ metadata:
 | Wiki | 只打开空间用 `wiki_space`，打开维基百科用 `wiki_home`。另有 `wiki_files`、`wiki_import`、`wiki_tasks`、`wiki_preview`、`wiki_chat`、`wiki_notes`、`wiki_models`、`wiki_manage_models`、`wiki_defaults`、`wiki_model_test`。用 `file` 指定分类名或文档全名。`wiki_chat` 会新建会话。 |
 
 用户希望在文镜里看到操作时，优先使用可见操作。用用户明确指定的名称，重名交给用户选择。密钥仅由用户在原设置页填写。组织上传、订阅、创建、发布、权限和模型设置等确认页由用户核对后提交。不要在操作停留于表单时声称已保存或再调用接口代为提交。
+
+### 模型平台的引导范围
+
+- `reader_models` 和 `reader_model_guide` 打开 AI 阅读设置与接入说明。`folder` 只接受公开模板名，例如 `OpenAI`。自定义或同名平台请留空，由用户在文镜核对名称与服务地址。账户中已保存的平台可供用户选用。
+- `wiki_models`、`wiki_manage_models`、`wiki_defaults` 和 `wiki_model_test` 只传 `action`。测试可能计费，停在测试按钮处，由用户自行点击。不得替用户启用、修改或删除连接。
+- 要查看或添加平台，请引导用户打开文镜底栏的「模型平台 → 全部平台」，也可从「设置 → 模型平台」进入。不要调用通用桌面操作、截图、剪贴板、日志、配置文件或终端获取或代填凭据。不要把密钥粘贴进对话和工具参数。
+- Mira 当前对话、AI 阅读任务、Wiki 任务分别使用各自的明确选择和额度。界面引导本身不执行模型测试。不要为判断设置意图额外请求推理。
 
 ### 业务接口
 

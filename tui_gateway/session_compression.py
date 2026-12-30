@@ -272,14 +272,16 @@ def _sync_agent_compression_with_config(sid: str, session: dict) -> None:
 def _apply_pending_model_switch(sid: str, session: dict) -> None:
     """Apply a model switch queued (``session["pending_model_switch"]``) while a turn was running. Runs on
     the TURN thread at turn start — nothing in flight — so the in-place swap (client rebuild) is safe. A
-    failed switch keeps the current model and never blocks the turn.
+    failed native switch keeps the current model. A delegated pick must fail closed.
 
-    A dropped pick is a warning notice, not an ``error``: clients paint ``error`` as a failed turn
+    A dropped native pick is a warning notice, not an ``error``: clients paint ``error`` as a failed turn
     (Desktop's red retry card under the user's message) while this turn runs normally on the old model.
     The session.info re-sync moves the pill off the pick the session never adopted."""
     pending = session.pop("pending_model_switch", None)
     if not pending or session.get("agent") is None:
         return
+    from agent.model_memo import UNAVAILABLE, account_switch
+    delegated = account_switch(session, pending.get("display_provider"))
     model = pending.get("display_model") or pending["raw"]
     try:
         result = _apply_model_switch(sid, session, pending["raw"], confirm_expensive_model=bool(pending.get("confirm_expensive_model")))
@@ -296,6 +298,11 @@ def _apply_pending_model_switch(sid: str, session: dict) -> None:
     except Exception as e:
         logger.warning("Queued model switch to %s failed for session %s: %s", model, sid, e)
         text = f"Could not switch model: {e}"
+    if delegated:
+        # A failed/expired approval must never send the pending prompt to
+        # another provider. The turn error releases ownership and permits retry.
+        _emit_session_info(sid, session)
+        raise ValueError(UNAVAILABLE)
     _emit("notification.show", sid, {
         "text": text.rstrip(), "level": "warn", "kind": "ttl", "ttl_ms": 12000,
         "key": "model_switch.dropped", "id": "model_switch.dropped"})

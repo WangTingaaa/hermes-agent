@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PRIMARY_SESSION_VIEW } from '@/app/chat/session-view'
 import type { ClientSessionState } from '@/app/types'
 import { getGlobalModelInfo } from '@/hermes'
+import { DEFAULT_LOCALE, setRuntimeI18nLocale } from '@/i18n'
 import { modelOptionsQueryKey } from '@/lib/model-options'
 import { getComposerReasoningEffort, setComposerReasoningEffort } from '@/store/composer-reasoning-effort'
 import { composerSpeed } from '@/store/composer-speed'
@@ -123,6 +124,7 @@ function sliceBackedTileDelegate() {
 
 describe('useModelControls', () => {
   beforeEach(() => {
+    setRuntimeI18nLocale('en')
     confirmMock.mockReset()
     notifyError.mockReset()
     $activeGatewayProfile.set('default')
@@ -134,6 +136,7 @@ describe('useModelControls', () => {
   })
 
   afterEach(() => {
+    setRuntimeI18nLocale(DEFAULT_LOCALE)
     cleanup()
     vi.restoreAllMocks()
     $activeGatewayProfile.set('default')

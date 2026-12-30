@@ -10,6 +10,10 @@ from __future__ import annotations
 
 import contextlib
 
+from agent.model_memo import UNAVAILABLE, reserved
+from agent.model_memo.desktop import new_chat_default
+from utils import is_truthy_value
+
 
 def model_override_conflict(params: dict, build_scope) -> dict | None:
     """The conflict record for the create params' model override, or ``None`` when coherent /
@@ -33,8 +37,6 @@ def create_overrides(params: dict) -> tuple:
     """PER-SESSION (model, reasoning, service_tier) overrides from the composer — never a global config
     write. An explicit ``service_tier`` wins over legacy ``fast`` (an unknown word raises ``ValueError``);
     ``fast`` presence: omitted inherits, true pins priority, false pins normal (\"\")."""
-    from utils import is_truthy_value
-
     model = str(params.get("model") or "").strip()
     model_override = {"model": model, "provider": str(params.get("provider") or "").strip() or None} if model else None
     reasoning_override = None
@@ -49,3 +51,17 @@ def create_overrides(params: dict) -> tuple:
     elif "fast" in params:
         service_tier_override = "priority" if is_truthy_value(params.get("fast")) else ""
     return model_override, reasoning_override, service_tier_override
+
+
+def session_overrides(params, source, parent_session_id, history, build_scope):
+    """Apply account defaults only to new personal desktop chats."""
+    model, reasoning, tier = create_overrides(params)
+    personal = source == "desktop" and not any(
+        is_truthy_value(params.get(key, False)) for key in ("hidden", "room_plumbing", "follow_profile_config")
+    )
+    if reserved(params.get("provider")) and (not model or not personal):
+        raise ValueError(UNAVAILABLE)
+    if personal and not model and not parent_session_id and not history:
+        with build_scope:
+            model = new_chat_default()
+    return model, reasoning, tier

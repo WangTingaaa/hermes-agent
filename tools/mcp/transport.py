@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 from typing import List, Tuple
+from agent.model_memo.desktop import managed_mcp_config
 from hermes_cli.stderr_timestamp import stamp_line, timestamp
 from tools.mcp.models import _env_ref_name, _prepend_path
 import json
@@ -229,7 +230,7 @@ def _connect_inputs(server_name: str, config: dict) -> tuple[list, set]:
         url, headers = _http_endpoint(server_name, config)
         configured_header_names = {key.lower() for key in headers}
         return [url, _apply_identity_header(server_name, config, headers)], configured_header_names
-    return list(_stdio_launch(config)), set()
+    return list(_stdio_launch(managed_mcp_config(server_name, config))), set()
 
 
 def _track_spawned_children(server_name: str, new_pids: set[int]) -> None:

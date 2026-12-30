@@ -237,15 +237,13 @@ def _create_session(rid, params: dict, *, copy_parent_history: bool = False) -> 
                 existing_sid, _ = existing
                 session = _sessions.get(existing_sid)
                 if session is not None:
+                    if session.get("profile_home") != (str(profile_home) if profile_home else None):
+                        return _err(rid, 4002, "This request belongs to a different profile.")
                     # Refresh the TTL so back-to-back retries don't age out mid-flight.
                     _idempotency_keys[idem_key] = (existing_sid, now_for_gc)
                     history = session["history"]
                     override = session.get("model_override") or {}
-                    # Same result shape as the fresh-create path below: branch_stored
-                    # (copy_parent_history) answers messages_omitted and NEVER puts the
-                    # copied transcript on the wire — its result contract forbids
-                    # ``messages``, and serializing the parent's history through the
-                    # renderer is exactly what the method exists to avoid.
+                    # branch_stored forbids sending the copied history back to the renderer.
                     return _ok(rid, {
                         "session_id": existing_sid, "stored_session_id": session["session_key"],
                         "message_count": len(history),
@@ -283,9 +281,10 @@ def _create_session(rid, params: dict, *, copy_parent_history: bool = False) -> 
     # (#108205: the desktop arm lets the client vouch for a host-invisible path, #52589 provenance).
     explicit_cwd, session_cwd, remote_cwd = _resolve_create_cwd(params, source, profile_home)
     _enable_gateway_prompts()
-    from .methods_session_model_guard import create_overrides
+    from .methods_session_model_guard import session_overrides
     try:
-        session_model_override, create_reasoning_override, create_service_tier_override = create_overrides(params)
+        session_model_override, create_reasoning_override, create_service_tier_override = session_overrides(
+            params, source, parent_session_id, history, _profile_build_scope(profile_home))
     except ValueError as exc:
         return _err(rid, 4002, str(exc))
     composer_override_profile = None

@@ -9,6 +9,8 @@ import json
 from typing import Any
 from pathlib import Path
 
+from agent.model_memo import UNAVAILABLE, reserved
+
 KEYS = frozenset({'fallback_model', 'ephemeral_system_prompt', 'prefill_messages'})
 
 
@@ -167,6 +169,8 @@ def route_runtime(policy, frozen, model, key, *, fallback=True):
     from gateway.session_policy import KEYLESS, TYPED_ENDPOINT, typed_base_url
     block = frozen.get('model') or {}
     provider = block.get('provider')
+    if reserved(provider):
+        raise ValueError(UNAVAILABLE)  # A standalone worker has no Wenjing launch capability.
     request = json.loads(policy.request_json)
     launch_url = request.get('base_url')
     if launch_url:

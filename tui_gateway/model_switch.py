@@ -256,7 +256,7 @@ def _expensive_model_confirm(result, current_base_url: str, current_api_key, age
     return {"value": result.new_model, "warning": msg, "confirm_required": True, "confirm_message": msg}
 
 
-def _commit_agent_switch(sid: str, session: dict, agent, result, current_model: str, snapshot):
+def _commit_agent_switch(sid: str, session: dict, agent, result, current_model: str, snapshot, selection=None):
     """Swap the live agent in place, then restart/persist/mark/announce; a failed swap aborts. The transcript
     claim is held for the whole commit (the marker writes the chat's transcript), so the idle reaper cannot
     release the lease between the ownership check and the marker."""
@@ -276,6 +276,8 @@ def _commit_agent_switch(sid: str, session: dict, agent, result, current_model: 
             logger.warning("In-place model switch failed for TUI agent: %s", exc)
             raise ValueError(f"Model switch to {result.new_model} failed ({exc}); "
                              f"staying on {getattr(agent, 'model', current_model)}.") from exc
+        if selection or getattr(agent, "_memo_selection", None):
+            agent._memo_selection = selection
         _restart_slash_worker(sid, session)
         _persist_live_session_runtime(session)
         _persist_live_session_system_prompt(session)
@@ -287,19 +289,59 @@ def _commit_agent_switch(sid: str, session: dict, agent, result, current_model: 
             session.pop("one_turn_model_restore", None)
 
 
+def _switch_provider_config():
+    user_provs = custom_provs = cfg = None
+    with contextlib.suppress(Exception):
+        from hermes_cli.config import get_compatible_custom_providers, load_config
+        cfg = load_config()
+        user_provs = cfg.get("providers")
+        custom_provs = get_compatible_custom_providers(cfg)
+    return cfg, user_provs, custom_provs
+
+
+def _chat_selection(session, provider, model, flags, one_turn):
+    from agent.model_memo import UNAVAILABLE, reserved
+    from agent.model_memo.desktop import prepare
+    if not reserved(provider):
+        return None
+    if flags.is_global or one_turn or any(session.get(key) for key in (
+        "_compute_host_active", "pending_hidden", "room_plumbing", "follow_profile_config",
+    )):
+        raise ValueError(UNAVAILABLE)
+    return prepare(session.get("session_key"), session.get("source"), provider, model)
+
+
+def _resolve_switch_target(selection, one_turn, *, current_provider, explicit_provider, **options):
+    """Never resolve a bound account through a native provider with the same model name."""
+    from agent.model_memo import UNAVAILABLE, reserved
+    from hermes_cli.model_switch import switch_model
+
+    if selection:
+        return selection.switch_result(current_provider)
+    if reserved(current_provider) and (not explicit_provider or one_turn):
+        raise ValueError(UNAVAILABLE)
+    result = switch_model(current_provider=current_provider, explicit_provider=explicit_provider, **options)
+    if reserved(result.target_provider):
+        raise ValueError(UNAVAILABLE)
+    return result
+
+
 def _apply_model_switch(
     sid: str, session: dict, raw_input: str, *, confirm_expensive_model: bool = False,
     pin_session_override: bool = True, parsed_flags: Any | None = None,
     persist_override: bool | None = None, count_switch: bool = True) -> dict:
     """``count_switch=False``: an internal swap (config adoption, MoA one-shot and its restore), not a
     user's /model pick, so it stays out of the shared-metrics switch count."""
-    from hermes_cli.model_switch import parse_model_switch_args, switch_model
+    from hermes_cli.model_switch import parse_model_switch_args
     if parsed_flags is None:
         parsed_flags = parse_model_switch_args(raw_input)
     if getattr(parsed_flags, "is_reset", False):
         return _reset_session_model_override(sid, session)
     model_input, explicit_provider, one_turn, persist_global, reasoning_effort = _switch_request(
         raw_input, parsed_flags, persist_override)
+    selection = _chat_selection(session, explicit_provider, model_input, parsed_flags, one_turn)
+    if selection:
+        persist_global = False
     if persist_global:  # refused before switch_model() touches the live session
         _refuse_managed_model_pick(reasoning_effort)
     agent = session.get("agent")
@@ -307,19 +349,11 @@ def _apply_model_switch(
         raise ValueError("/model --once requires a live session")
     current_provider, current_model, current_base_url, current_api_key = _current_model_runtime(
         agent, explicit_provider)
-    # User-defined providers let switch_model resolve named custom endpoints
-    # (e.g. "ollama-launch") and validate against saved model lists.
-    user_provs = custom_provs = cfg = None
-    with contextlib.suppress(Exception):
-        from hermes_cli.config import get_compatible_custom_providers, load_config
-        cfg = load_config()
-        user_provs = cfg.get("providers")
-        custom_provs = get_compatible_custom_providers(cfg)
-    result = switch_model(
-        raw_input=model_input, current_provider=current_provider, current_model=current_model,
+    cfg, user_provs, custom_provs = _switch_provider_config()
+    result = _resolve_switch_target(
+        selection, one_turn, raw_input=model_input, current_provider=current_provider, current_model=current_model,
         current_base_url=current_base_url, current_api_key=current_api_key, is_global=persist_global,
-        explicit_provider=explicit_provider, user_providers=user_provs,
-        custom_providers=custom_provs)
+        explicit_provider=explicit_provider, user_providers=user_provs, custom_providers=custom_provs)
     if not result.success:
         raise ValueError(result.error_message or "model switch failed")
     if persist_global:  # the exact plan, incl. conditional clears: still before any confirm or commit
@@ -343,7 +377,7 @@ def _apply_model_switch(
     try:
         if agent:
             # Provenance must exist before this transaction persists the switched runtime.
-            _commit_agent_switch(sid, session, agent, result, current_model, restore_snapshot)
+            _commit_agent_switch(sid, session, agent, result, current_model, restore_snapshot, selection)
     except Exception:
         if records_composer_override:
             if had_composer_profile:
@@ -484,6 +518,9 @@ def _sync_agent_model_with_config(sid: str, session: dict) -> None:
     agent = session.get("agent")
     if agent is None:
         return
+    from agent.model_memo import reserved
+    if reserved(getattr(agent, "provider", "")):
+        return  # profile edits only affect new chats, never silently replace a bound route
     target = _config_model_target()
     if not target[0]:
         return

@@ -17,6 +17,7 @@ import weakref
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from agent.model_memo import reserved
 from utils import is_truthy_value
 
 logger = logging.getLogger(__name__)
@@ -728,6 +729,8 @@ def delegate_task(
 
     requested = {k: v for k, v in (("model", model), ("provider", provider)) if v is not None}
     normalized_action = (action or "").strip().lower()
+    if reserved(getattr(parent_agent, "provider", "")) and normalized_action not in {"list", "stop"}:
+        return tool_error("Wenjing chat authorization does not cover delegated agents.")
     if normalized_action == "continue":
         if refusal := continue_route_refusal(requested, tasks):
             return tool_error(refusal)

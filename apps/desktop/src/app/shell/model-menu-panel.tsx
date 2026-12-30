@@ -7,6 +7,8 @@ import { useSessionView } from '@/app/chat/session-view'
 import { Codicon } from '@/components/ui/codicon'
 import { DropdownMenuItem, dropdownMenuRow } from '@/components/ui/dropdown-menu'
 import { useI18n } from '@/i18n'
+import { platformCopy } from '@/i18n/mira-platforms'
+import { $miraPlatformsReady, isLocalOwner } from '@/lib/mira-platforms'
 import { modelOptionsQueryKey, requestModelOptions } from '@/lib/model-options'
 import { cn } from '@/lib/utils'
 import { $composerReasoningEffort } from '@/store/composer-reasoning-effort'
@@ -32,7 +34,8 @@ interface ModelMenuPanelProps extends ModelMenuHostProps {
  */
 export function ModelMenuPanel({ onFollowDefaultModel, ...props }: ModelMenuPanelProps) {
   const { gateway, ownerConnectionId, profile = 'default', requestGateway } = props
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const platformsReady = useStore($miraPlatformsReady)
   const copy = t.shell.modelMenu
   const [refreshing, setRefreshing] = useState(false)
   const queryClient = useQueryClient()
@@ -86,6 +89,13 @@ export function ModelMenuPanel({ onFollowDefaultModel, ...props }: ModelMenuPane
       controller={controller}
       footer={
         <>
+          {platformsReady && isLocalOwner(ownerConnectionId) && view.kind === 'primary' && (
+            <DropdownMenuItem className={dropdownMenuRow}
+              onSelect={() => { window.location.hash = '#/settings?tab=providers&pview=accounts' }}>
+              <Codicon name="settings-gear" size="0.75rem" />
+              {platformCopy(locale).title}
+            </DropdownMenuItem>
+          )}
           {pinnedDraft && onFollowDefaultModel && (
             <DropdownMenuItem
               className={cn(dropdownMenuRow, 'text-(--ui-text-tertiary)')}

@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, Sele
 import { useI18n } from '@/i18n'
 import { Plus, X } from '@/lib/icons'
 import { isSubmitEnter } from '@/lib/ime'
+import { isMiraPlatform } from '@/lib/mira-platforms'
 import { cn } from '@/lib/utils'
 import { addCustomModel, customModelSlug } from '@/store/custom-models'
 
@@ -152,6 +153,7 @@ export function ModelSelect({
             {model}
           </SelectItem>
         ))}
+        {!isMiraPlatform(providerSlug) && <>
         <SelectSeparator />
         <SelectItem className="text-muted-foreground" value={CUSTOM_ITEM}>
           <span className="inline-flex items-center gap-1.5">
@@ -159,6 +161,7 @@ export function ModelSelect({
             {m.customModel}
           </span>
         </SelectItem>
+        </>}
       </SelectContent>
     </Select>
   )

@@ -446,7 +446,9 @@ export function quickModelOptions(
   }
 
   if (currentProvider && currentModel) {
-    add(currentProvider, currentProvider, currentModel)
+    const platform = providers.find(row => row.slug === currentProvider && row.source === 'model-memo')
+    const label = platform?.memo_label
+    add(currentProvider, typeof label === 'string' && label.trim() ? label : currentProvider, currentModel)
   }
 
   for (const provider of providers) {

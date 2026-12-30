@@ -24,6 +24,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Optional
 
+from agent.model_memo import reserved
 from agent.auxiliary_client import (
     CODEX_STREAM_STALL_MARKER,
     AuxiliaryExplicitCancellation,
@@ -1276,6 +1277,8 @@ Summary generation was unavailable, so this is a best-effort deterministic fallb
         memory_context: str = "", bypass_cooldown: bool = False,
     ) -> Optional[str]:
         """Structured summary of the turns (iterative update when a previous summary exists); None if all attempts fail."""
+        if reserved(self.provider):
+            return None  # Use deterministic compression without charging an inherited route.
         prompt_started_at = self._summary_monotonic()
         if self._compression_cancelled():
             raise AuxiliaryExplicitCancellation()

@@ -1,12 +1,5 @@
-"""Shared auxiliary client router for side tasks (compression, search, vision, ...).
-
-Text auto chain: main provider+model → OpenRouter → Nous Portal → custom endpoint →
-native Anthropic → direct API-key providers → None. Vision auto chain: main
-provider (if a supported vision backend) → OpenRouter → Nous → Anthropic → custom.
-``auxiliary.free_only`` restricts the OpenRouter lane to ``:free`` SKUs. Codex OAuth is
-in neither chain (undocumented, shifting allow-list): main provider or explicit
-``auxiliary.<task>.provider`` only. HTTP 402 in call_llm() falls through the chain.
-"""
+"""Side-task router for text and vision. Codex OAuth requires an explicit pick or the main route.
+OpenRouter honors auxiliary.free_only. HTTP 402 falls through to the next eligible provider."""
 
 import contextlib
 import contextvars
@@ -24,6 +17,7 @@ from types import SimpleNamespace
 from typing import Any, Callable, Dict, Iterable, List, NamedTuple, Optional, Tuple, TYPE_CHECKING, Union
 from urllib.parse import urlparse, parse_qs, urlunparse
 
+from agent.model_memo import UNAVAILABLE, reserved
 from agent.served_model import install_llm_response_hook
 from agent.compaction.persistence.locks import compression_call_clock
 from agent.local_prompt_progress import (
@@ -5105,6 +5099,8 @@ def resolve_provider_client(
     "anthropic_messages" instead of auto-detect. ``pool_choice`` (a ``PoolChoice``): a registry API-key
     provider takes its key from its credential pool the way a direct pick does, and the pick is left
     on it. Returns (client, resolved_model) or (None, None)."""
+    if reserved(provider) or reserved(_normalize_main_runtime(main_runtime).get("provider")):
+        return None, None  # a desktop chat binding has no auxiliary authorization
     _validate_proxy_env_urls()
     # Keep the pre-alias name so a custom_providers entry named like a built-in alias
     # (e.g. "kimi" → "kimi-coding") is still reachable via the named-custom branch.
@@ -5367,6 +5363,8 @@ def resolve_vision_provider_client(
     experimental backends; auto mode only tries backends known to work.
     """
     runtime = _normalize_main_runtime(main_runtime)
+    if reserved(provider) or reserved(runtime.get("provider")):
+        return None, None, None
     requested, resolved_model, resolved_base_url, resolved_api_key, resolved_api_mode = _resolve_task_provider_model(
         "vision", provider, model, base_url, api_key
     )
@@ -7794,6 +7792,8 @@ def _plan_aux_call(
     runtime snapshot for keying/resolution/retries/fallbacks, so a concurrent /model switch
     can't mix key and client from different runtimes."""
     main_runtime = _normalize_main_runtime(main_runtime)
+    if reserved(provider) or reserved(main_runtime.get("provider")):
+        raise ValueError(UNAVAILABLE)
     req = _prepare_aux_request(
         task, provider=provider, model=model, base_url=base_url, api_key=api_key,
         main_runtime=main_runtime, messages=messages, temperature=temperature,

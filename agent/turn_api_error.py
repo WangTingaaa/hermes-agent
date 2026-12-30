@@ -20,6 +20,7 @@ from agent.codex_persistent_turn import (
     PERSISTENT_REJECTED, leave_refused_persistent, refused_persistent_result, refused_request_status,
 )
 from agent.error_classifier import RETRYABLE_CLIENT_REASONS, FailoverReason, _extract_status_code, classify_api_error
+from agent.model_memo import UNAVAILABLE, reserved
 from agent.route_verdicts import count_failed_route_attempt, route_visit
 from agent.turn_retry_state import RouteAttemptTally
 from agent.turn_overflow import recover_from_overflow
@@ -90,6 +91,16 @@ def handle_api_error(
     if agent.thinking_callback:
         agent.thinking_callback("")
 
+    provider = getattr(agent, "provider", "") or ""
+    if reserved(provider):
+        message = ("Mira model rate limit reached. Try again later."
+                   if _extract_status_code(api_error) == 429 else UNAVAILABLE)
+        return _verdict("return", {
+            "final_response": message, "messages": messages, "api_calls": api_call_count,
+            "completed": False, "failed": True, "error": message,
+            "failure_reason": "model_authorization", "failure_retryable": False,
+        })
+
     # A Persistent request whose reasoning setting the endpoint refused ends the turn before any
     # recovery: resending it would be refused again, and another effort or provider is not what was asked.
     if (_refused := leave_refused_persistent(agent, api_error, api_kwargs)) is not None:
@@ -119,7 +130,7 @@ def handle_api_error(
     # "ran out for this model" / "payment paused" state is only visible on the blocking response itself
     # (the stream path captures headers after the stream opens, which a 402 never does). Fail-open.
     # Usage-window responses only: every other account keeps main's behaviour (no capture here).
-    if status_code in (402, 403) and getattr(agent, "provider", "") == "nous":
+    if status_code in (402, 403) and provider == "nous":
         try:
             from agent.credits_tracker import response_is_usage_window
             response = getattr(api_error, "response", None)
@@ -148,7 +159,7 @@ def handle_api_error(
     _compressor = getattr(agent, "context_compressor", None)
     _ctx_len = getattr(_compressor, "context_length", 200000) if _compressor else 200000
     classified = classify_api_error(
-        api_error, provider=getattr(agent, "provider", "") or "",
+        api_error, provider=provider,
         model=getattr(agent, "model", "") or "", approx_tokens=approx_tokens,
         context_length=_ctx_len, num_messages=len(api_messages) if api_messages else 0,
         base_url=str(getattr(agent, "base_url", "") or ""),

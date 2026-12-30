@@ -523,6 +523,10 @@ class ClientLifecycleMixin:
 
     def _create_request_openai_client(self, *, reason: str, api_kwargs: Optional[dict] = None) -> Any:
         from unittest.mock import Mock
+        from agent.model_memo import reserved
+        if reserved(self.provider):
+            from agent.model_memo.desktop import request_client
+            return request_client(self)
         primary_client = self._ensure_primary_openai_client(reason=reason)
         if self.provider == "moa" or isinstance(primary_client, Mock):
             return primary_client
@@ -916,6 +920,9 @@ class ClientLifecycleMixin:
         runtime provider's config lookup instead.
         """
         if self.api_mode != "chat_completions" or getattr(self, "_fallback_activated", False):
+            return False
+        from agent.model_memo import reserved
+        if reserved(self.provider):
             return False
         resolved = self._resolve_env_credentials()
         if resolved is None:

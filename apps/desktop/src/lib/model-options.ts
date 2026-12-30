@@ -3,6 +3,7 @@ import type { QueryFunctionContext } from '@tanstack/react-query'
 
 import { getGlobalModelOptions, type HermesGateway } from '@/hermes'
 import { contextPickBase } from '@/lib/context-variant'
+import { isMiraPlatform } from '@/lib/mira-platforms'
 import { queryClient } from '@/lib/query-client'
 
 type CatalogProviderIdentity = Partial<Pick<ModelOptionProvider, 'aliases' | 'name'>> &
@@ -13,6 +14,10 @@ type CatalogProviderIdentity = Partial<Pick<ModelOptionProvider, 'aliases' | 'na
 export function catalogProviderMatches(provider: CatalogProviderIdentity, currentProvider: string): boolean {
   if (!currentProvider) {
     return false
+  }
+
+  if (isMiraPlatform(currentProvider) || isMiraPlatform(provider.slug)) {
+    return provider.slug === currentProvider
   }
 
   return (

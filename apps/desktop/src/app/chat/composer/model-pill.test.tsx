@@ -8,6 +8,7 @@ import { type SessionView, SessionViewProvider } from '@/app/chat/session-view'
 import { ModelMenuCloseContext } from '@/app/shell/model-menu-panel'
 import { PaneVisibleContext } from '@/components/pane-shell/pane-visibility'
 import { registry } from '@/contrib/registry'
+import { quickModelOptions } from '@/lib/chat-runtime'
 import { formatModelPillLabel } from '@/lib/model-status-label'
 import { composerSpeed } from '@/store/composer-speed'
 import {
@@ -312,6 +313,38 @@ describe('ModelPill speed-tier gating', () => {
 
     expect(screen.getByText('GPT-6.1-sol · Ultrafast')).toBeTruthy()
   })
+})
+
+it('shows the correct saved platform without modifying the context variant or using another owner', () => {
+  const provider = `modelmemo-${'a'.repeat(32)}`
+  const other = `modelmemo-${'b'.repeat(32)}`
+  const model = 'gpt-6.2-sol-900k'
+  const quickModels = quickModelOptions(
+    {
+      providers: [
+        { slug: other, name: 'Other', source: 'model-memo', models: [model], memo_label: 'Other' },
+        {
+          slug: provider,
+          name: 'Platform C · example.test',
+          source: 'model-memo',
+          models: [model],
+          memo_label: 'Platform C'
+        }
+      ]
+    },
+    provider,
+    model
+  )
+  const state = modelState({ contextWindow: 872_000, model, provider, quickModels })
+  const { rerender } = render(<ModelPill disabled={false} model={state} />)
+
+  expect(screen.getByText(`${formatModelPillLabel('gpt-6.2-sol')} · Platform C`)).toBeTruthy()
+  expect(screen.getByTestId('model-pill-context').textContent).toBe('872K')
+  rerender(
+    <ModelPill disabled={false} model={{ ...state, quickModels: quickModels.filter(row => row.provider === other) }} />
+  )
+  expect(screen.queryByText(/Platform C|Other|modelmemo-/)).toBeNull()
+  expect(screen.getByText(/ModelMemo · aaaaaa/)).toBeTruthy()
 })
 
 // A `-900k` pick is the base model with the larger window: the pill names the base and chips the window.

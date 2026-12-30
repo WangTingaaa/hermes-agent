@@ -82,6 +82,9 @@ def _resolve_startup_runtime() -> tuple[str, str | None]:
 
 
 def _is_routable_provider(provider: str) -> bool:
+    from agent.model_memo import reserved
+    if reserved(provider):
+        return True  # preserve on resume; authenticated by prepare, never heal to a local route
     with contextlib.suppress(Exception):
         from hermes_cli.runtime_provider import is_routable_provider
         return is_routable_provider(provider)
@@ -138,7 +141,7 @@ def _stored_session_runtime_overrides(row: dict | None) -> dict:
         str(composer_profile.get("model") or "").strip(),
         str(composer_profile.get("provider") or "").strip(),
     ) == _config_model_target()
-    if room_plumbing or (_row_follows_profile(row) and not composer_profile_matches):
+    if room_plumbing:
         return {}
     overrides: dict = {}
     # Canonical model + route readers shared with CLI --resume: the pick, not a fallback that rewrote the
@@ -148,6 +151,11 @@ def _stored_session_runtime_overrides(row: dict | None) -> dict:
     model, route = resume_route(model_config, model=row.get("model"), billing_provider=row.get("billing_provider"),
                                 billing_base_url=row.get("billing_base_url"))
     provider, base_url, api_mode = (str(value or "").strip() for value in (route.provider, route.base_url, route.api_mode))
+    from agent.model_memo import reserved
+    # A user-renamed chat titled "Bot Chat" can match the legacy heuristic.
+    # Its persisted delegated route must never turn into a native paid route.
+    if _row_follows_profile(row) and not composer_profile_matches and not reserved(provider):
+        return {}
     service_tier = str(model_config.get("service_tier") or "").strip()
     reasoning_config = model_config.get("reasoning_config")
     from hermes_cli.runtime_provider import is_foreign_provider_endpoint
@@ -580,6 +588,9 @@ def _resolve_agent_model_runtime(model_override, provider_override) -> tuple[str
             requested_provider = provider_override
         resolve_kwargs = {"requested": requested_provider, "target_model": model or None}
         overrides = {}
+    from agent.model_memo import UNAVAILABLE, reserved
+    if reserved(requested_provider):
+        raise ValueError(UNAVAILABLE)  # never obtain a shared route via CLI/env/config
     resolution = _resolve_runtime_with_fallback(resolve_kwargs)
     if resolution.used_fallback:
         if not resolution.selected_model:
@@ -668,7 +679,17 @@ def _make_agent(
     from agent.shell_hooks import register_from_config
     register_from_config(cfg)
     system_prompt = _startup_system_prompt(cfg, session_id or key)
-    model, runtime = _resolve_agent_model_runtime(model_override, provider_override)
+    from agent.model_memo import reserved
+    from agent.model_memo.desktop import prepare
+    picked = model_override if isinstance(model_override, dict) else {}
+    provider = picked.get("provider") or provider_override
+    selection = None
+    if reserved(provider):
+        selection = prepare(session_id or key, _resolve_agent_platform(platform_override), provider,
+                            picked.get("model") or (model_override if isinstance(model_override, str) else None))
+        model, runtime = selection.model, selection.runtime()
+    else:
+        model, runtime = _resolve_agent_model_runtime(model_override, provider_override)
     fallback_notice = runtime.pop("_fallback_notice", None)
     _pr = _load_provider_routing()
     platform = _resolve_agent_platform(platform_override)
@@ -704,12 +725,14 @@ def _make_agent(
             ephemeral_system_prompt=system_prompt or None,
             checkpoints_enabled=_resolve_checkpoints_enabled(cfg),
             pass_session_id=is_truthy_value(os.environ.get("HERMES_TUI_PASS_SESSION_ID")),
-            skip_context_files=ignore_rules, skip_memory=ignore_rules, fallback_model=_load_fallback_model(),
+            skip_context_files=ignore_rules, skip_memory=ignore_rules, fallback_model=None if selection else _load_fallback_model(),
             # The resolved provider's request body (a custom entry's extra_body), as the CLI/cron/gateway pass it.
             request_overrides=runtime.get("request_overrides"),
             prefill_messages=_load_prefill_messages() or None, **_agent_cbs(sid))
     agent.reasoning_started_callback = lambda: _emit("reasoning.started", sid, {})  # ty: ignore[unresolved-reference] -- bound from server.py
     agent.turn_finishing_callback = lambda: _emit("turn.finishing", sid, {})  # ty: ignore[unresolved-reference] -- bound from server.py
+    if selection:
+        agent._memo_selection = selection
     if context_cwd_is_launch_artifact is None:
         context_cwd_is_launch_artifact = _context_cwd_is_launch_artifact(session)
     agent._context_cwd_is_launch_artifact = bool(context_cwd_is_launch_artifact)
