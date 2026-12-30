@@ -23,6 +23,7 @@
  */
 
 import { isChinese } from './native-copy'
+import { previousAppImage } from './previous-appimage'
 
 export interface RendererLoadErrorDetails {
   locale?: string
@@ -45,6 +46,8 @@ export interface RendererLoadErrorDetails {
    * place (harmless: the caller's load-failure policy re-surfaces).
    */
   reloadUrl?: string
+  /** The AppImage this version replaced, while it has never opened. */
+  previousAppImage?: string | null
 }
 
 /**
@@ -109,6 +112,14 @@ function missingAssetsList(missingAssets: string[] | undefined, zh: boolean): st
   )
 }
 
+function previousAppImageHelp(file?: string | null): string {
+  return file
+    ? `<p>The version you had is still at <code>${escapeHtml(file)}</code>. To go back, quit Mira and ` +
+        'open that file. To quit, choose <b>Quit Mira</b> in its tray menu, or press Alt+F4 if it has no tray ' +
+        'icon. If it says a newer version is already installed, choose <b>Continue without changing links</b>.</p>'
+    : ''
+}
+
 /**
  * Build the self-contained error page. Deliberately dependency-free: no
  * stylesheets, no images, no fetch — a data: URL must render from a blank
@@ -119,7 +130,7 @@ export function buildRendererLoadErrorPage(details: RendererLoadErrorDetails = {
     details.errorCode === undefined || details.errorCode === null ? '' : ` (${escapeHtml(details.errorCode)})`
 
   const zh = isChinese(details.locale ?? 'en')
-  const title = escapeHtml(details.title || (zh ? '无法启动 Mira 桌面端' : 'Hermes couldn\u2019t start the desktop UI'))
+  const title = escapeHtml(details.title || (zh ? '无法启动 Mira 桌面端' : 'Mira couldn\u2019t start the desktop UI'))
   const description = escapeHtml(details.errorDescription || (zh ? '桌面界面加载失败。' : 'The desktop renderer failed to load.'))
   const url = details.url ? `<p><code>${escapeHtml(details.url)}</code></p>` : ''
   const repair = details.repairHint ? `<p>${zh ? '修复命令' : 'Repair with:'} <code>${escapeHtml(details.repairHint)}</code></p>` : ''
@@ -184,6 +195,7 @@ export function buildRendererLoadErrorPage(details: RendererLoadErrorDetails = {
   ${url}
   ${missingAssetsList(details.missingAssets, zh)}
   ${repair}
+  ${previousAppImageHelp(details.previousAppImage)}
   <p>${zh ? `如果问题仍然存在，请查看 <code>logs/desktop.log</code>${details.repairHint ? '，尝试运行上方的修复命令' : ''}，然后重启应用。` : `If this keeps happening, ${retry}`}</p>
   ${reloadButtonJs(details)}
 </main>
@@ -242,7 +254,7 @@ export async function loadRendererLoadErrorPage(
   win: LoadErrorWindowLike,
   details: RendererLoadErrorDetails = {}
 ): Promise<void> {
-  const url = `${DATA_URL_PREFIX}${encodeURIComponent(buildRendererLoadErrorPage(details))}`
+  const url = `${DATA_URL_PREFIX}${encodeURIComponent(buildRendererLoadErrorPage({ previousAppImage: previousAppImage(), ...details }))}`
 
   if (details.reloadUrl) {
     armMainProcessReload(win, details.reloadUrl)

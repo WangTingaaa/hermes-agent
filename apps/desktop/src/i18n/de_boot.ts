@@ -36,10 +36,13 @@ export const deBoot = {
         'Im Hintergrund wird weiterhin versucht, die Verbindung herzustellen. Sie können weiterlesen und weiterschreiben – öffnen Sie die Gateway-Einstellungen, falls das anhält.',
       reconnectNow: 'Jetzt neu verbinden',
       connectionSettings: 'Verbindungseinstellungen',
+      machineUpdating: machine => `Mira auf ${machine} wird aktualisiert`,
+      machineUpdatingDetail: 'Die Chats dort öffnen sich wieder, sobald das Update fertig ist. Mira verbindet sich von selbst neu.',
       gatewaySignInRequired: 'Gateway-Sign-in erforderlich',
       gatewaySignInRequiredDetail:
         'Melden Sie sich erneut an, um die Verbindung wiederherzustellen. Ihre Chats und Einstellungen sind sicher.',
       signInAgain: 'Erneut anmelden',
+      machineSignedOut: machine => `Von ${machine} abgemeldet`,
       ipcBridgeUnavailable: 'Der Desktop-IPC-Bridge ist nicht verfügbar.'
     },
     causes: {
@@ -49,7 +52,9 @@ export const deBoot = {
       diskFull: 'Die Festplatte ist voll, deshalb konnte Mira nicht starten.',
       portInUse: 'Ein anderes Programm verwendet den Netzwerkport, den Mira braucht.',
       installMissing:
-        'Ein Teil der Mira-Installation fehlt. Wählen Sie „Installation reparieren“, um sie wiederherzustellen.'
+        'Ein Teil der Mira-Installation fehlt. Wählen Sie „Installation reparieren“, um sie wiederherzustellen.',
+      savedState:
+        'Diese Version von Mira kann einen Teil Ihrer gespeicherten Arbeit nicht lesen und wurde deshalb nicht gestartet.'
     },
     failure: {
       title: 'Mira konnte nicht gestartet werden',
@@ -67,6 +72,9 @@ export const deBoot = {
       openLogs: 'Logs öffnen',
       repairHint:
         'Die Reparatur führt den Installer erneut aus und kann auf einem frischen Computer ein paar Minuten dauern.',
+      savedStateGuide: 'Anleitung zur Wiederherstellung öffnen',
+      savedStateHint:
+        'Wenn Sie kürzlich zu einer älteren Version von Mira gewechselt sind, installieren Sie die neuere wieder. Andernfalls stellen Sie Ihre Chats mit der Anleitung auf den Stand vor dem Update zurück.',
       remoteSignInHint: signInLabel =>
         `Meldet Sie von der gespeicherten Remote-Browser-Session ab und öffnet dann ${signInLabel}. Verwenden Sie das lokale Gateway, um stattdessen zum integrierten Backend zu wechseln.`,
       signOutAndSignIn: 'Abmelden & anmelden',

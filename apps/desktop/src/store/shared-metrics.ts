@@ -1,6 +1,7 @@
 import type { SharedMetricsConsentResult } from '@hermes/shared'
 import { atom } from 'nanostores'
 
+import { refusesParams } from '@/api/method-wire-rules'
 import { isWenjingEmbeddedDesktop } from '@/lib/platform'
 
 import { captureDesktopMetricsGate, recordOnboarding } from './desktop-metrics'
@@ -136,7 +137,14 @@ export async function reportPendingUpdateRun(request: SharedMetricsRequester): P
     let sent = false
 
     try {
-      await request('shared_metrics.update_run', { ...run })
+      await request('shared_metrics.update_run', { ...run }).catch((error: unknown) => {
+        if (!refusesParams(error) || run.failure_class === undefined) {
+          throw error
+        }
+
+        // A gateway older than `failure_class` refuses the whole call; count the run without it.
+        return request('shared_metrics.update_run', { ...run, failure_class: undefined })
+      })
       sent = true
     } finally {
       await updates?.ackPendingRun?.(sent)

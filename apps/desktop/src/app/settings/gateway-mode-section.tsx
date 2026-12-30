@@ -1,10 +1,10 @@
-import { useTheme } from '@/themes/context'
 import { Tip } from '@/components/ui/tooltip'
 import { useI18n } from '@/i18n'
 import { Check, Cloud, Globe, HelpCircle, Monitor, Terminal } from '@/lib/icons'
 import { selectableCardClass } from '@/lib/selectable-card'
 import { cn } from '@/lib/utils'
 import { usePortalShell } from '@/store/shell-variant'
+import { useTheme } from '@/themes/context'
 
 import { SettingsGroup } from './settings-card'
 import { SETTING_IDS, settingElementId } from './settings-manifest'
@@ -110,7 +110,7 @@ export function GatewayModeSection({ mode, disabled, onSelect }: GatewayModeSect
     ssh: { description: g.sshDesc, hint: g.sshTrustHint, icon: Terminal, title: g.sshTitle }
   }
 
-  const render = (id: GatewayMode) => isWenjingHost && id === 'cloud' ? null : (
+  const render = (id: GatewayMode) => (isWenjingHost && id === 'cloud') || (id === 'local' && window.hermesDesktop?.remoteOnlyBackend) ? null : (
     <ModeCard
       {...cards[id]}
       active={mode === id}

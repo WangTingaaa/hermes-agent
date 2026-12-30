@@ -36,10 +36,13 @@ export const frBoot = {
         'Nouvelle tentative en arrière-plan. Vous pouvez continuer à lire et rédiger — ouvrez les paramètres du gateway si le problème persiste.',
       reconnectNow: 'Se reconnecter maintenant',
       connectionSettings: 'Paramètres de connexion',
+      machineUpdating: machine => `Mira sur ${machine} est en cours de mise à jour`,
+      machineUpdatingDetail: 'Ses discussions s’ouvriront à nouveau une fois la mise à jour terminée. Mira se reconnecte tout seul.',
       gatewaySignInRequired: 'Connexion au gateway requise',
       gatewaySignInRequiredDetail:
         'Reconnectez-vous pour rétablir la connexion. Vos conversations et paramètres sont en sécurité.',
       signInAgain: 'Se reconnecter',
+      machineSignedOut: machine => `Déconnecté de ${machine}`,
       ipcBridgeUnavailable: 'Le pont IPC du desktop est indisponible.'
     },
     causes: {
@@ -49,7 +52,9 @@ export const frBoot = {
       diskFull: "Le disque est plein ; Mira n'a donc pas pu démarrer.",
       portInUse: 'Un autre programme utilise le port réseau nécessaire à Mira.',
       installMissing:
-        "Une partie de l'installation de Mira est manquante. Choisissez Réparer l'installation pour la restaurer."
+        "Une partie de l'installation de Mira est manquante. Choisissez Réparer l'installation pour la restaurer.",
+      savedState:
+        "Cette version de Mira ne peut pas lire une partie de votre travail enregistré ; elle n'a donc pas démarré."
     },
     failure: {
       title: "Mira n'a pas pu démarrer",
@@ -66,6 +71,9 @@ export const frBoot = {
       back: 'Retour',
       openLogs: 'Ouvrir les journaux',
       repairHint: "La réparation relance l'installateur et peut prendre quelques minutes sur une machine neuve.",
+      savedStateGuide: 'Ouvrir le guide de récupération',
+      savedStateHint:
+        "Si vous êtes récemment revenu à une version plus ancienne de Mira, réinstallez la plus récente. Sinon, suivez le guide pour restaurer vos conversations d'avant la mise à jour.",
       remoteSignInHint: signInLabel =>
         `Déconnecte la session navigateur distante enregistrée, puis ouvre ${signInLabel}. Utilisez le gateway local pour passer au backend intégré.`,
       signOutAndSignIn: 'Se déconnecter et se reconnecter',

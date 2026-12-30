@@ -5,29 +5,32 @@ import { useStore } from '@nanostores/react'
 import { useEffect, useRef, useState } from 'react'
 
 import { useIsCloudPrimary } from '@/app/gateway/hooks/cloud-primary'
+import { $firstRunRemoteSetupOpen } from '@/components/shell-modal-hosts'
 import { Button } from '@/components/ui/button'
 import { prefersReducedMotion } from '@/hooks/use-media-query'
 import { useI18n } from '@/i18n'
 import { bootLoadingHeadline } from '@/lib/boot-copy'
 import { wakingMessage } from '@/lib/cloud-waking'
 import { cn } from '@/lib/utils'
-import { $desktopBoot, type DesktopBootState } from '@/store/boot'
+import { $desktopBoot, type DesktopBootState, triggerInPlaceBootRetry } from '@/store/boot'
 import { $gatewaySwitching } from '@/store/gateway-switch'
+import { $windowMachineUpdating } from '@/store/machine-updating'
 import { $notifications } from '@/store/notifications'
 import { $decideExit, $introStartExit, $introView } from '@/store/onboarding-intro'
-import { $onboardingDecided } from '@/store/onboarding-presence'
+import { $onboardingDecided, onboardingWasNotDue } from '@/store/onboarding-presence'
+import { $remoteLaunchActive } from '@/store/remote-launch'
 import { $gatewayState } from '@/store/session'
 import { $decideExit as $guideDecideExit } from '@/store/setup-guide'
 import { $setupGuideOnboarding } from '@/store/shell-policy'
 import { isMainWindow } from '@/store/windows'
 
-const OVERLAY_OUT_MS = 450
+const EXIT_MS = 450
 // Preview-only: how long to "connect" for, and the pause before replaying.
 const PREVIEW_CONNECT_MS = 2600
 const PREVIEW_REPLAY_MS = 1100
 
-type Phase = 'live' | 'overlay-out' | 'gone'
-/** Dev affordance: `?connecting=1` loops the exit; `?connecting=still` holds the loading screen for a look. */
+type Phase = 'live' | 'leaving' | 'gone'
+/** Dev affordance: `?connecting=1` loops the exit; `?connecting=still` holds the wing for a look. */
 type Preview = 'loop' | 'still'
 
 // Dev affordance: a warm Cmd+R reconnects almost instantly, so the screen would only flash. Load with
@@ -66,6 +69,7 @@ function isInitialConnect(
 
 interface ConnectingOverlayViewProps {
   headline: string
+  waitingForRemote: boolean
   onExit: (() => void) | null
   phase: Phase
   subtitle: string
@@ -86,27 +90,95 @@ function SlowSetupStart({ onExit }: { onExit: () => void }) {
   )
 }
 
-function ConnectingOverlayView({ headline, onExit, phase, subtitle }: ConnectingOverlayViewProps) {
-  const overlayHidden = phase === 'overlay-out' || phase === 'gone'
-  const waking = wakingMessage(useStore($notifications))
+// Leave automatic recovery running. Only a slow first dial needs an escape hatch;
+// after boot the shell already owns reconnection and unsent drafts.
+function SlowRemoteActions() {
+  const { t } = useI18n()
+  const [slow, setSlow] = useState(false)
+  const [editable, setEditable] = useState(false)
+  const [retrying, setRetrying] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setSlow(true)
+      void window.hermesDesktop?.getConnectionConfig()
+        .then(config => setEditable(!config.envOverride))
+        .catch(() => setError(t.boot.errors.ipcBridgeUnavailable))
+    }, 5000)
+
+    return () => window.clearTimeout(timer)
+  }, [t])
+
+  if (!slow) {
+    return null
+  }
+
+  const retry = async () => {
+    setRetrying(true)
+    setError(null)
+
+    try {
+      // A new renderer dial alone would join the same pending primary.
+      const { ok } = await window.hermesDesktop.resetBootstrap()
+
+      if (!ok) {
+        throw new Error(t.boot.errors.ipcBridgeUnavailable)
+      }
+
+      if (!triggerInPlaceBootRetry()) {
+        window.location.reload()
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.boot.errors.ipcBridgeUnavailable)
+    } finally {
+      setRetrying(false)
+    }
+  }
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+      <Button data-remote-boot-retry="" disabled={retrying} onClick={() => void retry()} size="sm">
+        {t.boot.failure.retry}
+      </Button>
+      {editable && (
+        <Button disabled={retrying} onClick={() => $firstRunRemoteSetupOpen.set(true)} size="sm" variant="secondary">
+          {t.install.connectExistingTitle}
+        </Button>
+      )}
+      {error && <p role="alert">{error}</p>}
+    </div>
+  )
+}
+
+function ConnectingOverlayView({ headline, onExit, phase, subtitle, waitingForRemote }: ConnectingOverlayViewProps) {
+  const leaving = phase !== 'live'
+  const { t } = useI18n()
+  const updating = useStore($windowMachineUpdating)
+  const waking = wakingMessage(useStore($notifications)) ?? (updating && t.boot.errors.machineUpdating(updating.machine))
   return (
     <div
+      aria-hidden={leaving || undefined}
       className={cn(
         'fixed inset-0 z-(--z-connecting) grid place-items-center bg-(--ui-chat-surface-background) transition-opacity duration-[450ms] ease-out',
-        overlayHidden ? 'pointer-events-none opacity-0' : 'opacity-100'
+        leaving ? 'pointer-events-none opacity-0' : 'opacity-100'
       )}
       // Masks the whole app while booting — must stay filled under window
       // glass or the shell shows through. Contract: `[data-glass-opaque]`
       // in styles.css.
       data-glass-opaque=""
+      inert={leaving || undefined}
     >
       {onExit ? (
         <SlowSetupStart onExit={onExit} />
       ) : (
-        <div className="portal-connecting-copy" role="status">
-          <h1 className="portal-connecting-headline">{headline}</h1>
-          <p className="portal-connecting-subtitle">{subtitle}</p>
-          {waking && <p className="text-xs text-muted-foreground">{waking}</p>}
+        <div className="portal-connecting-stack">
+          <div className="portal-connecting-copy" role="status">
+            <h1 className="portal-connecting-headline">{headline}</h1>
+            <p className="portal-connecting-subtitle">{subtitle}</p>
+            {waking && <p className="text-xs text-muted-foreground">{waking}</p>}
+          </div>
+          {waitingForRemote && !leaving && <SlowRemoteActions />}
         </div>
       )}
     </div>
@@ -118,9 +190,10 @@ function ConnectingOverlayView({ headline, onExit, phase, subtitle }: Connecting
  * has no deadline: past its budget (`decideOnboarding`) this overlay offers Continue, which releases the
  * app for this launch. Once onboarding runs, the first-run intro's `starting` screen is this overlay and
  * stays up until its chat is open, offering a way out when the start is slow. A rerun from Settings
- * brings that screen back after boot.
+ * brings that screen back after boot. A `returning` client, last told that onboarding is not due, holds
+ * nothing.
  */
-function useOnboardingHold(preview: Preview | null) {
+function useOnboardingHold(preview: Preview | null, returning: boolean) {
   const setupGuide = useStore($setupGuideOnboarding)
   const onboardingDecided = useStore($onboardingDecided)
   const introView = useStore($introView)
@@ -130,7 +203,7 @@ function useOnboardingHold(preview: Preview | null) {
 
   const watching = !preview && isMainWindow()
   const introStarting = watching && !setupGuide && introView === 'starting'
-  const deciding = watching && !onboardingDecided
+  const deciding = watching && !onboardingDecided && !returning
 
   return {
     holds: introStarting || deciding,
@@ -139,12 +212,31 @@ function useOnboardingHold(preview: Preview | null) {
   }
 }
 
+/**
+ * A returning user's launch opens the app itself, gateway up or still starting, as a Cloud primary's does:
+ * the last sidebar page is there and the composer takes a draft (#114122) while its placeholder says
+ * Hermes is starting. A start that failed once goes on behind the loading screen.
+ */
+function useShellFirst(returning: boolean, returningRemote: boolean, boot: DesktopBootState): boolean {
+  const failedRef = useRef(false)
+
+  if (boot.error || (returningRemote && boot.phase === 'renderer.boot.retry')) {
+    failedRef.current = true
+  }
+
+  return (returning || returningRemote) && !failedRef.current
+}
+
 export function GatewayConnectingOverlay() {
   const gatewayState = useStore($gatewayState)
   const boot = useStore($desktopBoot)
   const gatewaySwitching = useStore($gatewaySwitching)
+  const returningRemote = useStore($remoteLaunchActive)
+  const [startedReturningRemote] = useState(() => $remoteLaunchActive.get())
   const [preview] = useState(forcedPreview)
-  const { holds: onboardingHolds, introStarting, onExit } = useOnboardingHold(preview)
+  // Read once: this launch's own answer is for the next one.
+  const [returning] = useState(onboardingWasNotDue)
+  const { holds: onboardingHolds, introStarting, onExit } = useOnboardingHold(preview, returning || startedReturningRemote)
   const reduce = prefersReducedMotion()
   const { t } = useI18n()
   // Under reduced motion the exit is skipped outright — no fade — so the screen unmounts
@@ -162,12 +254,16 @@ export function GatewayConnectingOverlay() {
 
   // A Cloud primary is available asleep or waking: the app start renders the shell at once.
   const cloudPrimary = useIsCloudPrimary()
-  const connecting = !cloudPrimary && isInitialConnect(boot, gatewaySwitching, gatewayState, coldBootDoneRef.current)
+  const initialConnect =
+    !cloudPrimary && isInitialConnect(boot, gatewaySwitching, gatewayState, coldBootDoneRef.current)
 
   // Latches once we've actually shown the overlay, so the brief frame where
   // gatewayState flips to "open" (connecting -> false) before the exit phase
   // kicks in doesn't unmount us and cause a flash.
   const shownRef = useRef(false)
+
+  const shellFirst = useShellFirst(returning, returningRemote, boot)
+  const connecting = initialConnect && !shellFirst
 
   // Run onboarding again (Settings) brings the starting screen back over an app that already booted.
   if (preview || connecting || introStarting) {
@@ -188,7 +284,7 @@ export function GatewayConnectingOverlay() {
     }
 
     if (preview) {
-      const id = window.setTimeout(() => setPhase('overlay-out'), PREVIEW_CONNECT_MS)
+      const id = window.setTimeout(() => setPhase('leaving'), PREVIEW_CONNECT_MS)
 
       return () => window.clearTimeout(id)
     }
@@ -200,17 +296,18 @@ export function GatewayConnectingOverlay() {
     const ready = gatewayState === 'open' || bootDone || cloudPrimary
 
     if (ready && shownRef.current && !onboardingHolds) {
-      setPhase(reduce ? 'gone' : 'overlay-out')
+      setPhase(reduce ? 'gone' : 'leaving')
     }
   }, [phase, preview, gatewayState, bootDone, cloudPrimary, onboardingHolds, reduce])
 
   useEffect(() => {
-    if (phase === 'overlay-out') {
-      const id = window.setTimeout(() => setPhase('gone'), OVERLAY_OUT_MS)
+    if (phase !== 'leaving') { return }
+    const id = window.setTimeout(() => setPhase('gone'), EXIT_MS)
+    return () => window.clearTimeout(id)
+  }, [phase])
 
-      return () => window.clearTimeout(id)
-    }
-
+  useEffect(() => {
+    // Preview replays so we can keep watching the transition, from the loading screen.
     if (phase === 'gone' && preview === 'loop') {
       const id = window.setTimeout(() => setPhase('live'), PREVIEW_REPLAY_MS)
 
@@ -239,6 +336,7 @@ export function GatewayConnectingOverlay() {
       onExit={onExit}
       phase={phase}
       subtitle={t.boot.loadingSubtitle}
+      waitingForRemote={!preview && connecting && boot.phase === 'backend.remote' && window.hermesDesktop?.remoteOnlyBackend === true}
     />
   )
 }

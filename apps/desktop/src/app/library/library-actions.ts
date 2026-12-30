@@ -3,6 +3,7 @@ import type { NavigateFunction } from 'react-router'
 import { type ArtifactRecord, openArtifactRecord } from '@/app/artifacts/artifact-utils'
 import type { IndexedChat } from '@/app/artifacts/item-index-snapshot'
 import { translateNow } from '@/i18n'
+import type { FileOrigin } from '@/lib/local-file'
 import { downloadGatewayFileWithFeedback, isArtifactFilePath } from '@/lib/media'
 import { isWenjingEmbeddedDesktop } from '@/lib/platform'
 import { notifyError } from '@/store/notifications'
@@ -75,3 +76,10 @@ export async function openFileItem(item: ArtifactRecord, chat: IndexedChat | und
   }
   await openArtifactRecord(item, owner(item, chat), translateNow('artifacts.openFailed'))
 }
+
+/** Whether the item's file may be on this computer: by its chat's agent, or what the index read. */
+export const itemOrigin = (item: ArtifactRecord, chat: IndexedChat | undefined): FileOrigin => ({
+  connectionId: chat?.connectionId,
+  onUserDevice: Boolean(item.onUserDevice),
+  sessionId: item.sessionId
+})

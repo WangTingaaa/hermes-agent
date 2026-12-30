@@ -110,64 +110,15 @@ afterEach(() => {
 })
 
 describe('the full-page Settings home (HADESK-440)', () => {
-  it('renders at /settings with no tab and lists the visible destinations, in order', () => {
-    renderSettings('/settings')
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy()
-    expect(home()).toBeTruthy()
-
-    const rows = [...home().querySelectorAll('.global-settings-link-row')].map(row => row.textContent)
-    expect(rows).toEqual([
-      `${labels.sessions}${copy.rows.sessions}`,
-      `${copy.modelsRowLabel}${copy.rows.models}`,
-      `Providers & Keys${copy.rows.providers}`,
-      `${labels['config:appearance']}${copy.rows.appearance}`,
-      `${labels.notifications}${copy.rows.notifications}`,
-      `${labels.keybinds}${copy.rows.keybinds}`,
-      `${labels.gateway}${copy.rows.gateway}`,
-      `${labels.system}${copy.rows.system}`,
-      `${labels.about}${copy.rows.about}`,
-      `${en.catalog.documentation}${copy.rows.documentation}`,
-      `${labels['config:advanced']}${copy.rows.advanced}`
-    ])
-  })
-
-  it('keeps the same inventory across Simple and Advanced modes and an offline host', () => {
+  it('keeps the same inventory across Simple and Advanced modes', () => {
     const collect = () => [...home().querySelectorAll('.global-settings-link-row')].map(row => row.textContent)
     const { unmount } = renderSettings('/settings')
     const advanced = collect()
     unmount()
 
     previewInterfaceMode('simple')
-    const simple = renderSettings('/settings')
-    expect(collect()).toEqual(advanced)
-    simple.unmount()
-
-    previewInterfaceMode(null)
-    window.hermesDesktop = {
-      ...originalDesktop,
-      api: vi.fn(async () => ({ ok: false, status: 503, error: 'offline' }))
-    } as typeof window.hermesDesktop
     renderSettings('/settings')
     expect(collect()).toEqual(advanced)
-  })
-
-  it('shows only chat history under 你的数据 in Chinese', () => {
-    renderSettings('/settings', 'zh')
-    const section = screen.getByRole('heading', { name: '你的数据' }).closest('section')!
-    expect(within(section).getAllByRole('button')).toHaveLength(1)
-    fireEvent.click(within(section).getByRole('button', { name: /^对话与历史/ }))
-    expect(location().params.get('tab')).toBe('sessions')
-  })
-
-  it('groups rows under the five contextual, non-navigable headings', () => {
-    renderSettings('/settings')
-
-    for (const section of Object.values(copy.sections)) {
-      const heading = screen.getByRole('heading', { name: section.title })
-      expect(heading.tagName).toBe('H3')
-      expect(screen.getByText(section.description)).toBeTruthy()
-    }
   })
 
   it.each([

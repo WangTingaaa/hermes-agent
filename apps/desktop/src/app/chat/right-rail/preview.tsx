@@ -6,7 +6,7 @@ import { PageLoader } from '@/components/page-loader'
 import { useI18n } from '@/i18n'
 import { loadHtmlPreview } from '@/lib/local-preview'
 import { isWenjingEmbeddedDesktop } from '@/lib/platform'
-import { $previewReloadRequest, $previewTabs, adoptPersistedBrowserTab } from '@/store/preview'
+import { $previewReloadRequests, $previewTabs, adoptPersistedBrowserTab, previewTabInAnyProfile } from '@/store/preview'
 import { isBrowserWindow } from '@/store/windows'
 
 import { PreviewPane } from './preview-pane'
@@ -29,7 +29,7 @@ interface PreviewTilePaneProps {
  * props to thread.
  */
 export function PreviewTilePane({ onClose, tabId }: PreviewTilePaneProps) {
-  const previewReloadRequest = useStore($previewReloadRequest)
+  const reloadRequest = useStore($previewReloadRequests)[tabId]
   const previewTabs = useStore($previewTabs)
   const restartPreviewServer = useStore($restartPreviewServer)
 
@@ -43,7 +43,10 @@ export function PreviewTilePane({ onClose, tabId }: PreviewTilePaneProps) {
     }
   }, [previewTabs, tabId])
 
-  const tab = previewTabs.find(candidate => candidate.id === tabId)
+  // A hidden page of another profile's chat (the rail now shows the next bot's
+  // bucket) is still an open tab: read it from its own bucket, or this parked
+  // body would render nothing and tear its guest down.
+  const tab = previewTabs.find(candidate => candidate.id === tabId) ?? previewTabInAnyProfile(tabId)
   const target = tab?.target
   const sessionId = tab?.sessionId
   const { t } = useI18n()
@@ -85,7 +88,7 @@ export function PreviewTilePane({ onClose, tabId }: PreviewTilePaneProps) {
       embedded
       onClose={onClose}
       onRestartServer={target.kind === 'url' ? (restartPreviewServer ?? undefined) : undefined}
-      reloadRequest={previewReloadRequest}
+      reloadRequest={reloadRequest}
       sessionId={tab?.sessionId}
       tabId={tabId}
       target={target}

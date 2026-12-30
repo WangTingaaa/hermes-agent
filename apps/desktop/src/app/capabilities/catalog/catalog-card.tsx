@@ -107,7 +107,7 @@ export const CatalogCard = memo(function CatalogCard({ kind = 'skills', entry, a
           <RowButton
             aria-haspopup="dialog"
             aria-label={copy.name}
-            className="min-w-0 flex-1 text-left font-semibold leading-snug after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary focus-visible:after:-outline-offset-2"
+            className="catalog-card-trigger min-w-0 flex-1 text-left font-semibold leading-snug after:absolute after:inset-0 focus-visible:outline-none"
             onClick={() => onOpen(entry)}
             title={entry.name}
           >

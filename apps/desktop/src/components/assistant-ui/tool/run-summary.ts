@@ -1,6 +1,7 @@
-import { runtimeTranslations } from '@/i18n/runtime'
+import { runtimeTranslations, translateNow } from '@/i18n/runtime'
 import { summarizeShellCommand } from '@/lib/summarize-command'
 import { firstStringField } from '@/lib/text'
+import { externalServiceIdentity, resolveEffectiveToolNames } from '@/lib/tool-service-logo'
 
 import {
   compactPreview,
@@ -9,6 +10,7 @@ import {
   hostnameOf,
   isFileEditTool,
   parseMaybeObject,
+  toolCallBlocked,
   toolCallFailed
 } from './fallback-model'
 import { skillActivityTitle } from './skill-activity'
@@ -33,6 +35,7 @@ export function isToolCallPart<T extends { type: string }>(part: T): part is Ext
 
 type RunCategory =
   | 'analyze'
+  | 'blocked'
   | 'browse'
   | 'delegate'
   | 'edit'
@@ -54,6 +57,7 @@ const CATEGORY_ORDER: readonly RunCategory[] = [
   'interact',
   'analyze',
   'run',
+  'blocked',
   'delegate',
   'other'
 ]
@@ -61,7 +65,7 @@ const CATEGORY_ORDER: readonly RunCategory[] = [
 // Routed by name so a web search never counts as an explored file (#123085).
 // Browser tools other than navigation are interaction, not page loads: a
 // screenshot or a click fetches nothing, so they must not be counted as pages.
-const TOOL_CATEGORY: Record<string, RunCategory> = {
+const TOOL_CATEGORY: Record<string, Exclude<RunCategory, 'blocked'>> = {
   browser_navigate: 'browse',
   delegate_task: 'delegate',
   execute_code: 'run',
@@ -75,12 +79,18 @@ const TOOL_CATEGORY: Record<string, RunCategory> = {
   web_search: 'search'
 }
 
-function toolCategory(toolName: string): RunCategory {
+function toolCategory(toolName: string): Exclude<RunCategory, 'blocked'> {
   if (isFileEditTool(toolName)) {
     return 'edit'
   }
 
   return TOOL_CATEGORY[toolName] ?? (toolName.startsWith('browser_') ? 'interact' : 'other')
+}
+
+function callCategory(tool: ToolCallLike): RunCategory {
+  const category = toolCategory(tool.toolName)
+
+  return category === 'run' && toolCallBlocked(tool) ? 'blocked' : category
 }
 
 /**
@@ -115,12 +125,35 @@ export function toolPresentVerb(toolName: string, t = runtimeTranslations()): st
   return t.desktopUi.toolRun[toolCategory(toolName)].present
 }
 
+const DRAFTING_KEY: Record<RunCategory, string> = {
+  analyze: 'other',
+  blocked: 'command',
+  browse: 'page',
+  delegate: 'delegate',
+  edit: 'edit',
+  explore: 'lookup',
+  interact: 'browser',
+  other: 'other',
+  read: 'page',
+  run: 'command',
+  search: 'search'
+}
+
+/**
+ * How a call reads while the model is still writing it — "Writing command…".
+ * Nothing runs yet, so this never borrows the live verb ("Running"): that one
+ * belongs to the tool's own row, which appears when the tool starts.
+ */
+export function toolDraftingLabel(toolName: string): string {
+  return translateNow(`assistant.tool.drafting.${DRAFTING_KEY[toolCategory(toolName)]}`)
+}
+
 /** The thing a tool acted on, as the header should name it. */
 function toolTarget(tool: ToolCallLike): string {
   const args = parseMaybeObject(tool.args)
-  const category = toolCategory(tool.toolName)
+  const category = callCategory(tool)
 
-  if (category === 'run') {
+  if (category === 'run' || category === 'blocked') {
     return summarizeShellCommand(firstStringField(args, ['command', 'code']))
   }
 
@@ -159,8 +192,8 @@ function clause(
   live: boolean,
   t: ReturnType<typeof runtimeTranslations>
 ): string {
-  const copy = t.desktopUi.toolRun[category]
-  const verb = live ? copy.present : copy.past
+  const copy = t.desktopUi.toolRun[category === 'blocked' ? 'run' : category]
+  const verb = category === 'blocked' ? t.assistant.tool.actions.blocked : live ? copy.present : copy.past
   const count = tools.reduce((sum, tool) => sum + unitCount(tool), 0)
   const target = count === 1 && category !== 'interact' ? toolTarget(tools[0]) : ''
 
@@ -196,10 +229,12 @@ export function summarizeToolRun(tools: readonly ToolCallLike[], live: boolean, 
   // pending. The most recent call covers these, and it's the one the ticker is
   // showing anyway.
   const narrating = live ? (tools.find(isPending) ?? tools.at(-1)) : undefined
-  const liveCategory = narrating ? toolCategory(narrating.toolName) : null
+  const liveCategory = narrating ? callCategory(narrating) : null
 
   const byCategory = new Map<RunCategory, ToolCallLike[]>()
   const skillClauses: string[] = []
+  const integrationServices = new Map<string, string>()
+  const liveServices = new Set<string>()
 
   for (const tool of tools) {
     const skill = skillActivityTitle(tool, live, t.assistant.tool.skillActivity)
@@ -210,7 +245,26 @@ export function summarizeToolRun(tools: readonly ToolCallLike[], live: boolean, 
       continue
     }
 
-    const category = toolCategory(tool.toolName)
+    const effectiveNames = resolveEffectiveToolNames(tool.toolName, tool.args)
+    const identities = effectiveNames
+      .map(name => externalServiceIdentity(name))
+      .filter((item): item is NonNullable<typeof item> => item !== null)
+
+    if (identities.length > 0) {
+      for (const identity of identities) {
+        if (!integrationServices.has(identity.key)) {
+          integrationServices.set(identity.key, identity.title)
+        }
+
+        if (live && tool === narrating) {
+          liveServices.add(identity.key)
+        }
+      }
+
+      continue
+    }
+
+    const category = callCategory(tool)
     const group = byCategory.get(category)
 
     if (group) {
@@ -220,6 +274,9 @@ export function summarizeToolRun(tools: readonly ToolCallLike[], live: boolean, 
     }
   }
 
+  const integrationClauses = [...integrationServices.entries()].map(([key, title]) =>
+    translateNow(liveServices.has(key) ? 'assistant.tool.usingIntegration' : 'assistant.tool.usedIntegration', title)
+  )
   const clauses = CATEGORY_ORDER.flatMap(category => {
     const group = byCategory.get(category)
 
@@ -232,7 +289,7 @@ export function summarizeToolRun(tools: readonly ToolCallLike[], live: boolean, 
     clauses.push(t.assistant.tool.failedCalls(failed))
   }
 
-  return [...skillClauses, ...clauses]
+  return [...integrationClauses, ...skillClauses, ...clauses]
     .map((text, index) => (index === 0 ? text : lowerFirst(text)))
     .join(t.desktopUi.toolRun.separator)
 }

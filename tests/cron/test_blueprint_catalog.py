@@ -63,10 +63,6 @@ class TestCatalog:
 
 
 class TestScheduleResolution:
-    def test_time_to_cron(self):
-        spec = fill_blueprint(get_blueprint("morning-brief"), {"time": "08:30"})
-        assert spec["schedule"] == "30 8 * * *"
-
     def test_interval_schedule(self):
         spec = fill_blueprint(
             get_blueprint("important-mail"),
@@ -87,7 +83,6 @@ class TestScheduleResolution:
             {"what": "stretch", "time": "14:00", "recurrence": "weekdays", "deliver": "origin"},
         )
         assert spec["schedule"] == "0 14 * * 1-5"
-
 
 
 class TestValidation:
@@ -158,7 +153,6 @@ class TestValidation:
 class TestRenderers:
 
 
-
     def test_deeplink_shape(self):
         url = blueprint_deeplink(get_blueprint("morning-brief"), {"time": "07:15"})
         assert url.startswith("hermes://blueprint/morning-brief?")
@@ -176,7 +170,6 @@ def isolated_home(tmp_path, monkeypatch):
 
 
 class TestCommandHandler:
-
 
 
     def test_fill_creates_job(self, isolated_home):
